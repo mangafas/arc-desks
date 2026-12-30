@@ -33,6 +33,7 @@ import ranges from "./ranges/spec.ts";
 import reader from "./reader/spec.ts";
 import record from "./record/spec.ts";
 import reply from "./reply/spec.ts";
+import scripts from "./scripts/spec.ts";
 import scrubber from "./scrubber/spec.ts";
 import send from "./send/spec.ts";
 import settings from "./settings/spec.ts";
@@ -50,6 +51,7 @@ import words from "./words/spec.ts";
 
 export const COMPONENTS = {
 	builder,
+	scripts,
 	cells,
 	words,
 	send,

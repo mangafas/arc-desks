@@ -16,6 +16,7 @@ export const messages = arcPlugin.messages({
 		arcs: "Arcs",
 		kit: "The kit",
 		builder: "Desk builder",
+		scripts: "Scripts",
 		dev: "Developer controls",
 		share: "Share",
 		shareDesk: "Share this desk",

@@ -1,0 +1,16 @@
+{
+	"title": "Scripts",
+	"full": true,
+	"layout": { "gap": 0, "columns": "1fr", "rows": "1fr", "areas": ["scripts"] },
+	"tiles": [
+		{
+			"title": "Scripts",
+			"component": "scripts",
+			"area": "scripts",
+			"bare": true,
+			"live": true,
+			"ask": { "arc": "kit", "key": "scripts" },
+			"options": { "back": true }
+		}
+	]
+}

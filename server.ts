@@ -20,7 +20,9 @@ import {
 import type { ModelChoice } from "@earendil-works/pi-roam/v1/harness";
 import { callerKey, Http, makeWorkspace, ServerRuntime, Things, thingServer } from "@earendil-works/pi-roam/v1/server";
 import { SessionControl, SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
+import type { Say } from "./arc/scripts.ts";
 import type { Reply, Run, Sent } from "./arc/work.ts";
+import { DECIDE } from "./components/scripts/decide.ts";
 import { BoardKind, type Room, type Shown, WorldAppId } from "./contract.ts";
 import { INTRO_ROUTE, introPage } from "./intro.ts";
 import { messages } from "./messages.ts";
@@ -95,6 +97,31 @@ export default defineFacet((host) => {
 				}
 				return requested;
 			};
+			/** Whether a person runs this place: what they approve runs with this computer's permissions. */
+			const runs = async (ctx: Ctx<PiRoamPrincipal>) => {
+				if (ctx.principal?.kind !== "person") return false;
+				const at =
+					workspace === PI_WORKSPACE
+						? await as(async (root) => (await root.get(Things, {})).pi({}, root))
+						: workspace;
+				return (await access(at, ctx))?.ticks.includes("share") === true;
+			};
+			/** What a person says of a script. Then `kit scripts` answers as it stands, and the agent that wrote it is told. */
+			const decided = async (args: Readonly<Record<string, unknown>>, ctx: Ctx<PiRoamPrincipal>) => {
+				if (!(await runs(ctx))) throw forbidden("Only a person who is an admin here can decide on a script.");
+				const { name, revision, say, source } = args;
+				const decision = { name, revision, say, source, ...named(ctx) };
+				const draft = await call<{ who: string; args: string }>({ do: "decide", decision }, ctx);
+				if (draft.who.startsWith("agent.")) {
+					const what = { approve: "approved", decline: "declined", off: "turned off" }[say as Say];
+					const how = `Ask the arc scripts for ${name}, with args such as ${draft.args}, and check the answer.`;
+					tellSession(as, draft.who.slice("agent.".length) as SessionId, {
+						text: `${decision.by} ${what} version ${revision} of your script ${name}.${say === "approve" ? ` ${how}` : ""}`,
+						id: `script.${name}.${revision}.${say}.${Date.now()}`,
+					}).catch(() => {}); // a conversation that is gone has nobody to tell
+				}
+				return call({ do: "ask", arc: "kit", key: "scripts", args: { name }, ...caller(ctx) }, ctx);
+			};
 			const authorize = async (room: WorkspaceId, ctx: Ctx<PiRoamPrincipal>) => {
 				const right = await access(room, ctx);
 				if (!right) throw forbidden("This desk is unavailable");
@@ -151,6 +178,8 @@ export default defineFacet((host) => {
 					{ arc: subject, key, args, source, call: id, room: requested, private: creating, model },
 					ctx,
 				) => {
+					// No key, though it is asked like one: neither a page nor another key can ask it (components/scripts/decide.ts).
+					if (subject === DECIDE.arc && key === DECIDE.key && id === DECIDE.call) return decided(args ?? {}, ctx);
 					const p = ctx.principal;
 					let room = await scope(requested, ctx);
 					if (creating) {
@@ -196,17 +225,19 @@ export default defineFacet((host) => {
 								"An editor must save the desk. Preview changes with kit desks {draft} and present the receipt for review.",
 							);
 						if (
-							(key === "present" || key === "saveSetup") &&
+							(key === "present" || key === "saveSetup" || key === "proposeScript") &&
 							!ticks.includes("request") &&
 							!ticks.includes("rename")
 						)
-							throw forbidden("Presenting and saving need Participant access.");
+							throw forbidden("Presenting, saving and putting scripts forward need Participant access.");
 					} else if (key === "publishDesk" && (p?.kind !== "person" || !granted.has("write")))
 						throw forbidden("Publishing to the world library needs a person with Pin permission.");
 					else if (key === "saveSetup" && subject === "kit" && !granted.has("write") && !granted.has("send"))
 						throw forbidden("Saving a setup needs the board’s Pin or Send permission.");
 					else if ((key === "saveDesk" || key === "present") && !granted.has("write"))
 						throw forbidden("Changing desks needs the board’s Pin permission.");
+					else if (key === "proposeScript" && !granted.has("write"))
+						throw forbidden("Putting a script forward needs the board’s Pin permission.");
 					if (source !== undefined && !granted.has("write"))
 						throw forbidden("arc: your own source needs Pin", { message: messages.message("ownSource") });
 					const by = caller(ctx);
@@ -308,12 +339,21 @@ async function tellSender(run: Run, as: AsServer): Promise<void> {
 	const text = [`The run "${run.title}" (${run.id}) is ${run.state}.`, run.answer ?? run.error]
 		.filter(Boolean)
 		.join("\n\n");
+	await tellSession(as, session, { text, id: run.id });
+}
+
+/** Says something to a conversation's agent, once by its `id`. */
+async function tellSession(
+	as: AsServer,
+	session: SessionId,
+	{ text, id }: { readonly text: string; readonly id: string },
+): Promise<void> {
 	await as(async (ctx) =>
 		(await ctx.get(SessionControl, { session })).send(
 			{
 				text,
 				author: { kind: "plugin", plugin: arcPlugin.name, name: "Arc" },
-				requestId: run.id,
+				requestId: id,
 				whenBusy: "followUp",
 			},
 			ctx,

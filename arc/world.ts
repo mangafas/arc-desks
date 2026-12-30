@@ -8,6 +8,7 @@ import { dirname, extname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { type HomeFile, readHomeFile, type SyncReport, sync } from "arc-object/src/core/sync.ts";
 import { REPO_ROOT as CORE, openWorld, type World } from "arc-object/src/core/world.ts";
+import { listScripts, scriptFolder, writeScripts } from "./scripts.ts";
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 /** Read when asked, as a test sets it after this file is loaded. */
@@ -24,13 +25,24 @@ function gather(target: string, want: ReadonlyMap<string, string>): string {
 	return target;
 }
 
+const folders = () => new Set([join(place(), "keys"), join(ROOT, "keys"), join(CORE, "keys")]);
+/** Whether it is a key of the world, the kit or the core. */
+export const shipped = (name: string) => [...folders()].some((folder) => existsSync(join(folder, name)));
+
 /** A world reads keys from one folder, so link everyone's keys into it. The world's own win a shared name, then the kit's. */
-function linkKeys(target: string): string {
+function linkKeys(dataDir: string): string {
 	const want = new Map<string, string>();
-	for (const from of new Set([join(place(), "keys"), join(ROOT, "keys"), join(CORE, "keys")]))
+	for (const from of [...folders(), scriptFolder(dataDir)])
 		for (const name of existsSync(from) ? readdirSync(from) : [])
 			if (!want.has(name)) want.set(name, join(from, name));
-	return gather(target, want);
+	return gather(join(dataDir, "keys"), want);
+}
+
+/** The approved scripts, as they stand now: when a world opens, and after a person decides. */
+export function syncScripts(world: World): void {
+	writeScripts(world.dataDir);
+	linkKeys(world.dataDir);
+	listScripts(world, shipped);
 }
 
 /** A backing is one folder too: the kit's own guides or examples, and the one each component has in its folder. */
@@ -53,7 +65,7 @@ export function open(
 	process.env.ARC_KIT_TOOL = existsSync(built) ? built : join(ROOT, "kit/tool.ts");
 	// Each of those asks starts a node of its own. With its compiled code kept, that takes about a third less.
 	process.env.NODE_COMPILE_CACHE ??= join(tmpdir(), "arc-roam-compiled");
-	return openWorld({ root: place(), dataDir, keysDir: linkKeys(join(dataDir, "keys")) });
+	return openWorld({ root: place(), dataDir, keysDir: linkKeys(dataDir) });
 }
 
 /** A home holds one backing per key name, so a second `check` would leave the kit's or the world's answering nothing, unsaid. */
@@ -101,6 +113,8 @@ export function syncRoam(world: World, file?: string, library = world.dataDir): 
 		"look",
 		"world",
 		"sidebar",
+		"scripts",
+		"proposeScript",
 	]); // the one arc that answers for all of them
 	for (const name of readdirSync(join(ROOT, "kit/designs"))) {
 		if (name.startsWith("template.") && existsSync(join(ROOT, "kit/designs", name, "data.ts")))
@@ -109,6 +123,7 @@ export function syncRoam(world: World, file?: string, library = world.dataDir): 
 	world.home.ensure("work");
 	world.home.addKeys("work", ["workRuns", "workAsks", "workReplies", "workTable", "workAnswer"]);
 	const second = sync(world, own);
+	syncScripts(world);
 	const redeclared = { ...first.redeclared, ...second.redeclared };
 	return {
 		arcs: second.arcs,

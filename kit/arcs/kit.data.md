@@ -1,5 +1,8 @@
 # Data for a tile
 
+From a conversation in Roam, write a script and have a person approve it: `ask kit.scripts kitGuide`. What follows is for
+someone at work in the world's own folder.
+
 A tile draws the answer of a key. In your world, a key is a folder and a line in `home.json`.
 
 ```

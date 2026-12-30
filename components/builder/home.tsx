@@ -109,6 +109,10 @@ export function DeskHome({
 								<Icon name="arcs" />
 								Arcs
 							</button>
+							<button type="button" onClick={() => navigate("kit.scripts/example")}>
+								<Icon name="formula" />
+								Scripts
+							</button>
 							<button type="button" onClick={() => navigate("kit/catalogue")}>
 								<Icon name="kit" />
 								The kit

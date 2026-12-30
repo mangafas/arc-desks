@@ -1,8 +1,8 @@
 import { createRequire as arcRequire } from "node:module"; import { dirname as arcDirname } from "node:path"; import { fileURLToPath as arcPath } from "node:url"; const require = arcRequire(import.meta.url); const arcFolder = (url) => arcDirname(arcPath(url));
 
 // plugin/arc/serve.ts
-import { existsSync as existsSync8, mkdirSync as mkdirSync7, writeFileSync as writeFileSync3 } from "node:fs";
-import { join as join8 } from "node:path";
+import { existsSync as existsSync9, mkdirSync as mkdirSync8, writeFileSync as writeFileSync4 } from "node:fs";
+import { join as join9 } from "node:path";
 import { createInterface as createInterface2 } from "node:readline";
 
 // arc-object/src/core/ask.ts
@@ -406,10 +406,10 @@ function needBacking(type, ctx) {
 var markdown = (source, arc, _args, ctx) => {
   assertId(arc);
   const root2 = needBacking("markdown", ctx).location;
-  const file = join(root2, source.trim().replaceAll("{arc}", arc));
-  const rel = relative(root2, file);
+  const file2 = join(root2, source.trim().replaceAll("{arc}", arc));
+  const rel = relative(root2, file2);
   if (rel.startsWith("..") || isAbsolute(rel)) throw new Error("a markdown key reads under its backing only");
-  return existsSync(file) ? readFileSync(file, "utf-8") : "";
+  return existsSync(file2) ? readFileSync(file2, "utf-8") : "";
 };
 var sqlite = (source, arcs, args, ctx) => {
   const backing = needBacking("sqlite", ctx);
@@ -675,9 +675,9 @@ var EXTENSIONS = {
   agent: ".agent",
   graph: ".graph"
 };
-function linkKeys(target, folders) {
+function linkKeys(target, folders2) {
   const want = /* @__PURE__ */ new Map();
-  for (const folder of folders) {
+  for (const folder of folders2) {
     for (const name of readdirSync(folder)) {
       const path = resolve2(folder, name);
       if (!statSync(path).isDirectory()) continue;
@@ -716,7 +716,7 @@ var KeySources = class {
     for (const root2 of [this.keys, this.variants]) {
       const folder = join2(root2, key);
       if (!existsSync2(folder)) continue;
-      const name = readdirSync(folder).find((file) => file.startsWith("source."));
+      const name = readdirSync(folder).find((file2) => file2.startsWith("source."));
       if (name) return readFileSync2(join2(folder, name), "utf-8");
     }
   }
@@ -757,8 +757,8 @@ function declare(world, decls) {
 function openWorld(options = {}) {
   const root2 = options.root ?? REPO_ROOT;
   const dataDir = resolve3(options.dataDir ?? process.env.ARC_DATA_DIR ?? join3(root2, "data"));
-  const folders = [options.keysDir ?? process.env.ARC_KEYS_DIR ?? join3(REPO_ROOT, "keys")].flat();
-  const keysDir = folders.length === 1 ? resolve3(folders[0]) : linkKeys(join3(dataDir, "keys"), folders);
+  const folders2 = [options.keysDir ?? process.env.ARC_KEYS_DIR ?? join3(REPO_ROOT, "keys")].flat();
+  const keysDir = folders2.length === 1 ? resolve3(folders2[0]) : linkKeys(join3(dataDir, "keys"), folders2);
   const home = new Home(join3(dataDir, "home.sqlite3"));
   const world = {
     home,
@@ -824,15 +824,15 @@ function enumerate(world, population) {
   if (!m) throw new Error(`a folder population's ids look like \`*.md\`: ${population.ids}`);
   return readdirSync2(location).filter((f) => f.endsWith(m[1])).map((f) => f.slice(0, -m[1].length)).sort();
 }
-function apply(world, file) {
-  const before = Object.keys(file.keys ?? {}).map((id) => [id, world.home.key(id)]);
-  declare(world, file);
+function apply(world, file2) {
+  const before = Object.keys(file2.keys ?? {}).map((id) => [id, world.home.key(id)]);
+  declare(world, file2);
   const report = { populations: {}, arcs: 0 };
   for (const [id, was] of before) {
     const now2 = world.home.key(id);
     if (was && (was.type !== now2.type || was.backing !== now2.backing)) (report.redeclared ??= {})[id] = { was, now: now2 };
   }
-  for (const [name, population] of Object.entries(file.populations ?? {})) {
+  for (const [name, population] of Object.entries(file2.populations ?? {})) {
     const ids = enumerate(world, population);
     let created = 0;
     let skipped = 0;
@@ -856,16 +856,16 @@ function lastSync(world) {
   return row ? JSON.parse(row.report) : null;
 }
 function sync(world, input) {
-  let file;
+  let file2;
   const path = typeof input === "string" ? input : null;
   const record = (result) => {
-    const report2 = JSON.stringify({ path, at: (/* @__PURE__ */ new Date()).toISOString(), selection: file?.populations, ...result });
+    const report2 = JSON.stringify({ path, at: (/* @__PURE__ */ new Date()).toISOString(), selection: file2?.populations, ...result });
     world.receipts.db.prepare("insert or replace into last_sync values (1, ?)").run(report2);
   };
   let report;
   try {
     const declarations = typeof input === "string" ? readHomeFile(input) : input;
-    file = declarations;
+    file2 = declarations;
     report = world.home.transaction(() => apply(world, declarations));
   } catch (error) {
     record({ status: "error", error: error instanceof Error ? error.message : String(error) });
@@ -1332,10 +1332,89 @@ function rooms(world) {
   });
 }
 
+// plugin/arc/scripts.ts
+import { existsSync as existsSync7, mkdirSync as mkdirSync6, readdirSync as readdirSync4, readFileSync as readFileSync5, renameSync as renameSync2, rmSync as rmSync3, writeFileSync as writeFileSync3 } from "node:fs";
+import { basename, dirname as dirname5, join as join6 } from "node:path";
+import { DatabaseSync as DatabaseSync7 } from "node:sqlite";
+var ARC = "scripts";
+var library = (dataDir) => basename(dirname5(dataDir)) === "rooms" ? dirname5(dirname5(dataDir)) : dataDir;
+var scriptFolder = (dataDir) => join6(library(dataDir), "scripts");
+var file = (dataDir) => join6(library(dataDir), "scripts.sqlite3");
+function approved(dataDir) {
+  if (!existsSync7(file(dataDir))) return [];
+  const db = new DatabaseSync7(file(dataDir), { readOnly: true });
+  try {
+    if (!db.prepare("select 1 from sqlite_master where name = 'decisions'").get()) return [];
+    return db.prepare(
+      `select d.* from decisions s join drafts d using (name, revision) where s.say = 'approve' and s.n =
+				 (select max(n) from decisions where name = s.name and say in ('approve', 'off')) order by name`
+    ).all();
+  } finally {
+    db.close();
+  }
+}
+function writeScripts(dataDir) {
+  const folder = scriptFolder(dataDir);
+  const want = approved(dataDir);
+  for (const name of existsSync7(folder) ? readdirSync4(folder) : [])
+    if (!want.some((draft) => draft.name === name)) rmSync3(join6(folder, name), { recursive: true, force: true });
+  for (const { name, source, meaning: meaning2 } of want) {
+    mkdirSync6(join6(folder, name), { recursive: true });
+    for (const [part, text] of [
+      ["source.py", source],
+      ["meaning.md", `${meaning2}
+`]
+    ]) {
+      const path = join6(folder, name, part);
+      if (existsSync7(path) && readFileSync5(path, "utf8") === text) continue;
+      const next2 = join6(folder, name, `.${part}.${process.pid}`);
+      writeFileSync3(next2, text);
+      renameSync2(next2, path);
+    }
+  }
+}
+function listScripts(world, taken) {
+  const names = approved(world.dataDir).map(({ name }) => name).filter((name) => !taken(name));
+  if (names.length === 0 && !world.home.has(ARC)) return;
+  declare(world, { keys: Object.fromEntries(names.map((name) => [name, { type: "code", backing: "kit.place" }])) });
+  world.home.ensure(ARC);
+  world.home.setKeys(ARC, names);
+}
+function decide(world, { name, revision, say, source, who, by }) {
+  if (!["approve", "decline", "off"].includes(say)) throw new Error("Approve it, decline it or turn it off");
+  const none = new Error(`There is no version ${revision} of the script ${name}`);
+  if (!existsSync7(file(world.dataDir))) throw none;
+  const db = new DatabaseSync7(file(world.dataDir), { timeout: 5e3 });
+  try {
+    db.exec("begin immediate");
+    const draft = db.prepare("select * from drafts where name = ? and revision = ?").get(name, revision);
+    if (!draft) throw none;
+    if (say !== "off") {
+      const { last } = db.prepare("select max(revision) last from drafts where name = ?").get(name);
+      if (last !== revision) throw new Error("There is a newer version. Read that one first");
+    }
+    if (say === "approve" && source !== draft.source) throw new Error("This is not the code that was put forward");
+    db.exec(`create table if not exists decisions(n integer primary key, name text, revision integer, say text,
+			who text, by_name text, at text)`);
+    db.prepare("insert into decisions(name, revision, say, who, by_name, at) values (?, ?, ?, ?, ?, ?)").run(
+      name,
+      revision,
+      say,
+      who,
+      by,
+      (/* @__PURE__ */ new Date()).toISOString()
+    );
+    db.exec("commit");
+    return draft;
+  } finally {
+    db.close();
+  }
+}
+
 // plugin/arc/work.ts
 import { randomUUID as randomUUID2 } from "node:crypto";
-import { join as join6 } from "node:path";
-import { DatabaseSync as DatabaseSync7 } from "node:sqlite";
+import { join as join7 } from "node:path";
+import { DatabaseSync as DatabaseSync8 } from "node:sqlite";
 var AT_ONCE = 4;
 var DEFAULT = { arc: "work", key: "workAnswer" };
 var OVER = ["done", "failed", "stopped"];
@@ -1350,7 +1429,7 @@ var Work = class {
   constructor(world, asks, tell) {
     this.#asks = asks;
     this.#tell = tell;
-    this.#db = new DatabaseSync7(join6(world.dataDir, "work.sqlite3"), { timeout: 5e3 });
+    this.#db = new DatabaseSync8(join7(world.dataDir, "work.sqlite3"), { timeout: 5e3 });
     this.#db.exec(`
 			pragma journal_mode = wal;
 			create table if not exists runs (
@@ -1480,46 +1559,53 @@ var Work = class {
 };
 
 // plugin/arc/world.ts
-import { existsSync as existsSync7, lstatSync as lstatSync2, mkdirSync as mkdirSync6, readdirSync as readdirSync4, readlinkSync as readlinkSync2, symlinkSync as symlinkSync2, unlinkSync as unlinkSync2 } from "node:fs";
+import { existsSync as existsSync8, lstatSync as lstatSync2, mkdirSync as mkdirSync7, readdirSync as readdirSync5, readlinkSync as readlinkSync2, symlinkSync as symlinkSync2, unlinkSync as unlinkSync2 } from "node:fs";
 import { tmpdir as tmpdir2 } from "node:os";
-import { dirname as dirname5, extname, join as join7, resolve as resolve4 } from "node:path";
+import { dirname as dirname6, extname, join as join8, resolve as resolve4 } from "node:path";
 import { fileURLToPath as fileURLToPath2 } from "node:url";
-var ROOT = resolve4(dirname5(fileURLToPath2(new URL("world.ts", import.meta.url).href)), "..");
+var ROOT = resolve4(dirname6(fileURLToPath2(new URL("world.ts", import.meta.url).href)), "..");
 var place2 = () => process.env.ARC_WORLD ? resolve4(process.env.ARC_WORLD) : ROOT;
 function gather(target, want) {
-  mkdirSync6(target, { recursive: true });
-  for (const name of readdirSync4(target)) {
-    const path = join7(target, name);
+  mkdirSync7(target, { recursive: true });
+  for (const name of readdirSync5(target)) {
+    const path = join8(target, name);
     if (lstatSync2(path).isSymbolicLink() && readlinkSync2(path) !== want.get(name)) unlinkSync2(path);
   }
-  for (const [name, path] of want) if (!existsSync7(join7(target, name))) symlinkSync2(path, join7(target, name));
+  for (const [name, path] of want) if (!existsSync8(join8(target, name))) symlinkSync2(path, join8(target, name));
   return target;
 }
-function linkKeys2(target) {
+var folders = () => /* @__PURE__ */ new Set([join8(place2(), "keys"), join8(ROOT, "keys"), join8(REPO_ROOT, "keys")]);
+var shipped = (name) => [...folders()].some((folder) => existsSync8(join8(folder, name)));
+function linkKeys2(dataDir) {
   const want = /* @__PURE__ */ new Map();
-  for (const from of /* @__PURE__ */ new Set([join7(place2(), "keys"), join7(ROOT, "keys"), join7(REPO_ROOT, "keys")]))
-    for (const name of existsSync7(from) ? readdirSync4(from) : [])
-      if (!want.has(name)) want.set(name, join7(from, name));
-  return gather(target, want);
+  for (const from of [...folders(), scriptFolder(dataDir)])
+    for (const name of existsSync8(from) ? readdirSync5(from) : [])
+      if (!want.has(name)) want.set(name, join8(from, name));
+  return gather(join8(dataDir, "keys"), want);
+}
+function syncScripts(world) {
+  writeScripts(world.dataDir);
+  linkKeys2(world.dataDir);
+  listScripts(world, shipped);
 }
 function linkKit(target, own, each) {
-  const want = new Map(readdirSync4(join7(ROOT, "kit", own)).map((name) => [name, join7(ROOT, "kit", own, name)]));
+  const want = new Map(readdirSync5(join8(ROOT, "kit", own)).map((name) => [name, join8(ROOT, "kit", own, name)]));
   for (const folder of ["components", "kit/designs"])
-    for (const name of readdirSync4(join7(ROOT, folder))) {
-      const file = join7(ROOT, folder, name, each);
-      if (existsSync7(file)) want.set(`kit.${name}${extname(each)}`, file);
+    for (const name of readdirSync5(join8(ROOT, folder))) {
+      const file2 = join8(ROOT, folder, name, each);
+      if (existsSync8(file2)) want.set(`kit.${name}${extname(each)}`, file2);
     }
   return gather(target, want);
 }
-function open(dataDir = process.env.ARC_DATA_DIR ?? join7(place2(), place2() === ROOT ? "../data" : "data")) {
+function open(dataDir = process.env.ARC_DATA_DIR ?? join8(place2(), place2() === ROOT ? "../data" : "data")) {
   process.env.ARC_NODE = process.execPath;
-  const built = join7(ROOT, "kit/tool.mjs");
-  process.env.ARC_KIT_TOOL = existsSync7(built) ? built : join7(ROOT, "kit/tool.ts");
-  process.env.NODE_COMPILE_CACHE ??= join7(tmpdir2(), "arc-roam-compiled");
-  return openWorld({ root: place2(), dataDir, keysDir: linkKeys2(join7(dataDir, "keys")) });
+  const built = join8(ROOT, "kit/tool.mjs");
+  process.env.ARC_KIT_TOOL = existsSync8(built) ? built : join8(ROOT, "kit/tool.ts");
+  process.env.NODE_COMPILE_CACHE ??= join8(tmpdir2(), "arc-roam-compiled");
+  return openWorld({ root: place2(), dataDir, keysDir: linkKeys2(dataDir) });
 }
 function refuseClash(kit, own) {
-  const folder = (name) => place2() !== ROOT && existsSync7(join7(place2(), "keys", name));
+  const folder = (name) => place2() !== ROOT && existsSync8(join8(place2(), "keys", name));
   const taken = [
     ...Object.keys(kit.keys ?? {}).filter((name) => own.keys?.[name] || folder(name)),
     ...Object.keys(kit.backings ?? {}).filter((name) => own.backings?.[name])
@@ -1527,17 +1613,17 @@ function refuseClash(kit, own) {
   if (taken.length > 0)
     throw new Error(`the kit already uses the name ${taken.join(", ")}: call this world's own something else`);
 }
-function syncRoam(world, file, library = world.dataDir) {
-  const kit = readHomeFile(join7(ROOT, "kit/home.json"));
+function syncRoam(world, file2, library2 = world.dataDir) {
+  const kit = readHomeFile(join8(ROOT, "kit/home.json"));
   kit.backings = {
     ...kit.backings,
-    "kit.arcs": { location: linkKit(join7(world.dataDir, "kit/arcs"), "arcs", "guide.md") },
-    "kit.examples": { location: linkKit(join7(world.dataDir, "kit/examples"), "examples", "example.json") },
+    "kit.arcs": { location: linkKit(join8(world.dataDir, "kit/arcs"), "arcs", "guide.md") },
+    "kit.examples": { location: linkKit(join8(world.dataDir, "kit/examples"), "examples", "example.json") },
     "kit.work": { location: world.dataDir },
-    "kit.library": { location: library },
-    "kit.workRows": { location: join7(world.dataDir, "work.sqlite3"), scope: { runs: "arc" } }
+    "kit.library": { location: library2 },
+    "kit.workRows": { location: join8(world.dataDir, "work.sqlite3"), scope: { runs: "arc" } }
   };
-  const own = file ?? process.env.ARC_HOME_FILE ?? join7(place2(), "home.json");
+  const own = file2 ?? process.env.ARC_HOME_FILE ?? join8(place2(), "home.json");
   refuseClash(kit, readHomeFile(own));
   const first = sync(world, kit);
   world.home.setKeys("kit", [
@@ -1558,15 +1644,18 @@ function syncRoam(world, file, library = world.dataDir) {
     "check",
     "look",
     "world",
-    "sidebar"
+    "sidebar",
+    "scripts",
+    "proposeScript"
   ]);
-  for (const name of readdirSync4(join7(ROOT, "kit/designs"))) {
-    if (name.startsWith("template.") && existsSync7(join7(ROOT, "kit/designs", name, "data.ts")))
+  for (const name of readdirSync5(join8(ROOT, "kit/designs"))) {
+    if (name.startsWith("template.") && existsSync8(join8(ROOT, "kit/designs", name, "data.ts")))
       world.home.addKeys(`kit.${name}`, ["illustrate"]);
   }
   world.home.ensure("work");
   world.home.addKeys("work", ["workRuns", "workAsks", "workReplies", "workTable", "workAnswer"]);
   const second = sync(world, own);
+  syncScripts(world);
   const redeclared = { ...first.redeclared, ...second.redeclared };
   return {
     arcs: second.arcs,
@@ -1642,6 +1731,13 @@ var openWork = (world, tell) => new Work(
 async function answer(world, r, work) {
   if (r.do === "rooms") return rooms(world);
   if (r.do === "room") return entry(world, r.room) ?? null;
+  if (r.do === "decide") {
+    const { name, say } = r.decision;
+    if (say === "approve" && shipped(name)) throw new Error(`There is a key called ${name} already`);
+    const draft = decide(world, r.decision);
+    syncScripts(world);
+    return draft;
+  }
   if (!r.room) return answered2(world, r, work);
   const desk = entry(world, r.room);
   if (!r.creating && !desk) throw new Error("Unknown desk session");
@@ -1654,7 +1750,7 @@ async function answer(world, r, work) {
     closeWorld(scoped);
   }
 }
-var CHANGES = ["present", "saveDesk", "publishDesk", "saveSetup"];
+var CHANGES = ["present", "saveDesk", "publishDesk", "saveSetup", "proposeScript"];
 var deskChange = (key) => CHANGES.includes(key ?? "");
 var signed = (key) => deskChange(key) && key !== "saveDesk";
 async function answered2(world, r, work) {
@@ -1704,26 +1800,26 @@ async function answered2(world, r, work) {
       throw new Error(`unknown request: ${r.do}`);
   }
 }
-function openServed(dataDir, library) {
+function openServed(dataDir, library2) {
   const world = open(dataDir);
   declare(world, {
     keys: { asked: { type: "graph", backing: "links" }, askedBy: { type: "graph", backing: "links" } }
   });
-  syncRoam(world, void 0, library);
+  syncRoam(world, void 0, library2);
   return world;
 }
 async function prepare(place3) {
-  for (const folder of ["keys", "pages"]) mkdirSync7(join8(place3, folder), { recursive: true });
-  const home = join8(place3, "home.json");
-  if (!existsSync8(home)) writeFileSync3(home, '{ "backings": {}, "keys": {}, "populations": {} }\n');
+  for (const folder of ["keys", "pages"]) mkdirSync8(join9(place3, folder), { recursive: true });
+  const home = join9(place3, "home.json");
+  if (!existsSync9(home)) writeFileSync4(home, '{ "backings": {}, "keys": {}, "populations": {} }\n');
   process.env.ARC_PYTHON ??= await ownPython(place3);
 }
 async function sample(world, place3) {
-  const made = join8(place3, "data", "sampled");
-  if (existsSync8(made)) return;
+  const made = join9(place3, "data", "sampled");
+  if (existsSync9(made)) return;
   const garden = { id: "sample", name: "Sample: garden", base: 0, template: "kit.template.garden" };
   const { status } = await asked(world, "kit", "saveDesk", garden, void 0, { who: "server" });
-  if (status === "ok") writeFileSync3(made, "");
+  if (status === "ok") writeFileSync4(made, "");
 }
 if (import.meta.main) {
   process.env.ARC_SERVED = "1";
@@ -1740,7 +1836,8 @@ if (import.meta.main) {
     let out;
     try {
       const ok = await answer(world, r, work);
-      if (r.do === "ask" && deskChange(r.key) && ok.status === "ok") write({ changed: null });
+      if (r.do === "decide" || r.do === "ask" && deskChange(r.key) && ok.status === "ok")
+        write({ changed: null });
       out = { n: r.n, ok };
     } catch (error) {
       out = { n: r.n, error: error instanceof Error ? error.message : String(error) };

@@ -27,6 +27,8 @@ type Entry = Library["desks"][number];
 type Desk = Entry & { pages: Page[]; history: Entry[] };
 const empty: Start = { held: {}, called: {} };
 const INFO = ["info"] as const;
+/** Said to the agent with the first message. */
+const NEW = "For data or a calculation no key here has, ask kit.scripts for kitGuide.";
 /** How this reader last left the agent beside a desk. It opens there by itself where there is room for both. */
 const BESIDE = "arc.desk.agent";
 function beside(): { open: boolean; share: number } {
@@ -239,11 +241,11 @@ function Builder({ value, ask: world, inner, doing, held, hold }: Props) {
 				name: desk.name,
 				desk: desk.name,
 				looking,
-				context: `Desk: ${desk.id}, revision ${desk.revision}. Open on it: ${looking.join(" · ")}`,
+				context: `Desk: ${desk.id}, revision ${desk.revision}. Open on it: ${looking.join(" · ")}. ${NEW}`,
 				room,
 				ask,
 			}
-		: { about: "desk-builder", name: "Create a desk", looking, context: "Asked from the desk builder.", ask };
+		: { about: "desk-builder", name: "Create a desk", looking, context: `Asked from the desk builder. ${NEW}`, ask };
 	const said = JSON.stringify({ ...subject, ask: undefined });
 	const tell = shell?.tell;
 	// biome-ignore lint/correctness/useExhaustiveDependencies: told again when it says something else; `ask` is a new function per render

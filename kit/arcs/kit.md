@@ -13,6 +13,7 @@ Every part of the kit is an arc of its own. An ask names the arc, then the key:
 | Ask | For |
 |---|---|
 | `ask kit.builder kitGuide` | Create and revise desks through the board or an agent |
+| `ask kit.scripts kitGuide` | Fetch or work out something no key here has: write a script, and a person approves it |
 | `ask kit library` | Discover published templates, patterns and live tiles in this world. See `kit.builder kitGuide` for imports and upgrades |
 | `ask kit catalogue` | The kit in Roam, with working examples and temporary configuration |
 | `ask kit choose` | search by question, with optional `query` and `kind` (component, pattern or template) |

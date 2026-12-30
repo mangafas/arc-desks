@@ -6,6 +6,7 @@
  *   {n, do: "ask", arc, key, args?, source?, who, session?, askId?}
  *   {n, do: "show", receipt}      a receipt with what it kept; leaves no receipt
  *   {n, do: "again", receipt, …}  the same ask once more
+ *   {n, do: "decide", decision}  what a person says of a script (scripts.ts). The host makes sure it is one
  *   {n, do: "send", …}            starts a run and answers at once with it; see work.ts for `stop`, `reply` and the rest
  *
  * Without `n`, a line it writes by itself: {changed: run | null}, when a run or a reply did.
@@ -20,8 +21,9 @@ import type { Args, Json } from "arc-object/src/core/runners.ts";
 import { closeWorld, declare, type World } from "arc-object/src/core/world.ts";
 import { ownPython } from "./python.ts";
 import { directory, entry, rooms } from "./rooms.ts";
+import { type Decision, decide } from "./scripts.ts";
 import { type Reply, type Run, type RunState, type Sent, Work } from "./work.ts";
-import { open, syncRoam } from "./world.ts";
+import { open, shipped, syncRoam, syncScripts } from "./world.ts";
 
 export interface Caller {
 	/** Who asks: a person, or a session's agent. */
@@ -140,6 +142,7 @@ type Request = {
 	state: RunState;
 	sent: Sent;
 	reply: Omit<Reply, "id" | "at">;
+	decision: Decision;
 } & Caller;
 
 /** The runs of a world, each one-off one an ask like any other: by who sent it, with its receipt. */
@@ -154,6 +157,13 @@ export const openWork = (world: World, tell: (run?: Run) => void): Work =>
 export async function answer(world: World, r: Partial<Request> & { do: string }, work?: Work): Promise<unknown> {
 	if (r.do === "rooms") return rooms(world);
 	if (r.do === "room") return entry(world, r.room!) ?? null;
+	if (r.do === "decide") {
+		const { name, say } = r.decision!;
+		if (say === "approve" && shipped(name)) throw new Error(`There is a key called ${name} already`);
+		const draft = decide(world, r.decision!);
+		syncScripts(world);
+		return draft;
+	}
 	if (!r.room) return answered(world, r as Request, work);
 	const desk = entry(world, r.room);
 	if (!r.creating && !desk) throw new Error("Unknown desk session");
@@ -168,7 +178,7 @@ export async function answer(world: World, r: Partial<Request> & { do: string },
 }
 
 /** What changes something everyone has. Never sent as a run or asked once more by itself, and others are told. */
-const CHANGES = ["present", "saveDesk", "publishDesk", "saveSetup"];
+const CHANGES = ["present", "saveDesk", "publishDesk", "saveSetup", "proposeScript"];
 const deskChange = (key?: string | null) => CHANGES.includes(key ?? "");
 /** Those of them that say who did it. The host knows, and the caller can't say otherwise. */
 const signed = (key: string) => deskChange(key) && key !== "saveDesk";
@@ -263,7 +273,8 @@ if (import.meta.main) {
 		let out: object;
 		try {
 			const ok = await answer(world, r, work);
-			if (r.do === "ask" && deskChange(r.key) && (ok as Shown).status === "ok") write({ changed: null });
+			if (r.do === "decide" || (r.do === "ask" && deskChange(r.key) && (ok as Shown).status === "ok"))
+				write({ changed: null });
 			out = { n: r.n, ok };
 		} catch (error) {
 			out = { n: r.n, error: error instanceof Error ? error.message : String(error) };

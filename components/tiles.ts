@@ -32,6 +32,7 @@ import ranges from "./ranges/tile.tsx";
 import reader from "./reader/tile.tsx";
 import record from "./record/tile.tsx";
 import reply from "./reply/tile.tsx";
+import scripts from "./scripts/tile.tsx";
 import scrubber from "./scrubber/tile.tsx";
 import send from "./send/tile.tsx";
 import settings from "./settings/tile.tsx";
@@ -50,6 +51,7 @@ import words from "./words/tile.tsx";
 
 export const TILES: Readonly<Record<ComponentName, Draw>> = {
 	builder,
+	scripts,
 	cells,
 	words,
 	send,

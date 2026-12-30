@@ -1,0 +1,94 @@
+.scripts {
+	box-sizing: border-box;
+	block-size: 100%;
+	inline-size: 100%;
+	max-inline-size: 960px;
+	margin-inline: auto;
+	padding: 24px;
+	overflow: auto;
+	font: var(--semantic-typography-ui-primary);
+	color: var(--semantic-color-text-primary);
+}
+.scripts h1 {
+	margin: 8px 0 4px;
+	font-size: 24px;
+	font-weight: 600;
+}
+.scripts h2 {
+	margin: 24px 0 8px;
+	font-size: 15px;
+	font-weight: 600;
+}
+.scripts p {
+	margin: 0;
+	overflow-wrap: anywhere;
+}
+.scripts small,
+.lead,
+.none {
+	color: var(--semantic-color-text-secondary);
+}
+.scripts .lead {
+	max-inline-size: 70ch;
+	margin-block-end: 20px;
+}
+.none {
+	padding-block: 32px;
+}
+.one {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 12px;
+	margin-block-end: 12px;
+	padding: 16px;
+	border: 1px solid var(--semantic-color-border-secondary);
+	border-radius: var(--semantic-dimension-radius-medium);
+	background: var(--semantic-color-background-surface);
+}
+.head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 4px 12px;
+	padding: 0;
+	border: 0;
+	font: inherit;
+	color: inherit;
+	text-align: start;
+	background: none;
+	cursor: pointer;
+}
+.head small {
+	margin-inline-start: auto;
+}
+/* Whole lines, never cut off to the side: what a reader approves has to be in sight. */
+.code pre {
+	margin: 0;
+	padding: 12px;
+	max-block-size: 480px;
+	overflow: auto;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	font:
+		13px / 1.5 ui-monospace,
+		monospace;
+	border: 1px solid var(--semantic-color-border-secondary);
+	border-radius: var(--semantic-dimension-radius-small);
+	background: var(--semantic-color-background-canvas);
+}
+.warn {
+	display: flex;
+	gap: 8px;
+}
+.warn svg {
+	flex: none;
+}
+.row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+.wrong {
+	color: var(--semantic-color-text-negative);
+}

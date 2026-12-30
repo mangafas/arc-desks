@@ -3093,9 +3093,9 @@ var EXTENSIONS = {
   agent: ".agent",
   graph: ".graph"
 };
-function linkKeys(target, folders) {
+function linkKeys(target, folders2) {
   const want = /* @__PURE__ */ new Map();
-  for (const folder of folders) {
+  for (const folder of folders2) {
     for (const name of readdirSync(folder)) {
       const path = resolve2(folder, name);
       if (!statSync(path).isDirectory()) continue;
@@ -3175,8 +3175,8 @@ function declare(world2, decls) {
 function openWorld(options = {}) {
   const root = options.root ?? REPO_ROOT;
   const dataDir = resolve3(options.dataDir ?? process.env.ARC_DATA_DIR ?? join3(root, "data"));
-  const folders = [options.keysDir ?? process.env.ARC_KEYS_DIR ?? join3(REPO_ROOT, "keys")].flat();
-  const keysDir = folders.length === 1 ? resolve3(folders[0]) : linkKeys(join3(dataDir, "keys"), folders);
+  const folders2 = [options.keysDir ?? process.env.ARC_KEYS_DIR ?? join3(REPO_ROOT, "keys")].flat();
+  const keysDir = folders2.length === 1 ? resolve3(folders2[0]) : linkKeys(join3(dataDir, "keys"), folders2);
   const home = new Home(join3(dataDir, "home.sqlite3"));
   const world2 = {
     home,
@@ -3592,32 +3592,41 @@ var askAsync = ask;
 // plugin/arc/world.ts
 import { existsSync as existsSync4, lstatSync as lstatSync2, mkdirSync as mkdirSync5, readdirSync as readdirSync2, readlinkSync as readlinkSync2, symlinkSync as symlinkSync2, unlinkSync as unlinkSync2 } from "node:fs";
 import { tmpdir as tmpdir2 } from "node:os";
-import { dirname as dirname5, extname, join as join4, resolve as resolve4 } from "node:path";
+import { dirname as dirname6, extname, join as join5, resolve as resolve4 } from "node:path";
 import { fileURLToPath as fileURLToPath2 } from "node:url";
-var ROOT = resolve4(dirname5(fileURLToPath2(new URL("../arc/world.ts", import.meta.url).href)), "..");
+
+// plugin/arc/scripts.ts
+import { basename, dirname as dirname5, join as join4 } from "node:path";
+import { DatabaseSync as DatabaseSync6 } from "node:sqlite";
+var library = (dataDir) => basename(dirname5(dataDir)) === "rooms" ? dirname5(dirname5(dataDir)) : dataDir;
+var scriptFolder = (dataDir) => join4(library(dataDir), "scripts");
+
+// plugin/arc/world.ts
+var ROOT = resolve4(dirname6(fileURLToPath2(new URL("../arc/world.ts", import.meta.url).href)), "..");
 var place2 = () => process.env.ARC_WORLD ? resolve4(process.env.ARC_WORLD) : ROOT;
 function gather(target, want) {
   mkdirSync5(target, { recursive: true });
   for (const name of readdirSync2(target)) {
-    const path = join4(target, name);
+    const path = join5(target, name);
     if (lstatSync2(path).isSymbolicLink() && readlinkSync2(path) !== want.get(name)) unlinkSync2(path);
   }
-  for (const [name, path] of want) if (!existsSync4(join4(target, name))) symlinkSync2(path, join4(target, name));
+  for (const [name, path] of want) if (!existsSync4(join5(target, name))) symlinkSync2(path, join5(target, name));
   return target;
 }
-function linkKeys2(target) {
+var folders = () => /* @__PURE__ */ new Set([join5(place2(), "keys"), join5(ROOT, "keys"), join5(REPO_ROOT, "keys")]);
+function linkKeys2(dataDir) {
   const want = /* @__PURE__ */ new Map();
-  for (const from of /* @__PURE__ */ new Set([join4(place2(), "keys"), join4(ROOT, "keys"), join4(REPO_ROOT, "keys")]))
+  for (const from of [...folders(), scriptFolder(dataDir)])
     for (const name of existsSync4(from) ? readdirSync2(from) : [])
-      if (!want.has(name)) want.set(name, join4(from, name));
-  return gather(target, want);
+      if (!want.has(name)) want.set(name, join5(from, name));
+  return gather(join5(dataDir, "keys"), want);
 }
-function open(dataDir = process.env.ARC_DATA_DIR ?? join4(place2(), place2() === ROOT ? "../data" : "data")) {
+function open(dataDir = process.env.ARC_DATA_DIR ?? join5(place2(), place2() === ROOT ? "../data" : "data")) {
   process.env.ARC_NODE = process.execPath;
-  const built = join4(ROOT, "kit/tool.mjs");
-  process.env.ARC_KIT_TOOL = existsSync4(built) ? built : join4(ROOT, "kit/tool.ts");
-  process.env.NODE_COMPILE_CACHE ??= join4(tmpdir2(), "arc-roam-compiled");
-  return openWorld({ root: place2(), dataDir, keysDir: linkKeys2(join4(dataDir, "keys")) });
+  const built = join5(ROOT, "kit/tool.mjs");
+  process.env.ARC_KIT_TOOL = existsSync4(built) ? built : join5(ROOT, "kit/tool.ts");
+  process.env.NODE_COMPILE_CACHE ??= join5(tmpdir2(), "arc-roam-compiled");
+  return openWorld({ root: place2(), dataDir, keysDir: linkKeys2(dataDir) });
 }
 
 // node_modules/@earendil-works/pi-schema/dist/builders.js
@@ -3638,6 +3647,9 @@ function unknown(options = {}) {
 }
 function union(schemas, options = {}) {
   return { anyOf: schemas, ...options };
+}
+function nullable(schema, options = {}) {
+  return { anyOf: [schema, { type: "null" }], ...options };
 }
 function arr(items, options = {}) {
   return { type: "array", items, ...options };
@@ -4570,8 +4582,33 @@ var spec_default32 = component()({
   misset: ({ about }) => about === void 0 ? "about: a reply is about something. Say what" : void 0
 });
 
-// plugin/components/scrubber/spec.ts
+// plugin/components/scripts/spec.ts
+var script = obj({
+  id: str(),
+  name: str(),
+  meaning: str(),
+  revision: int(),
+  args: map(unknown()),
+  by: str(),
+  at: str(),
+  /** The version that runs. */
+  on: nullable(int()),
+  state: one(["waiting", "on", "off", "declined"]),
+  decidedBy: nullable(str()),
+  decidedAt: nullable(str())
+});
 var spec_default33 = component()({
+  data: arr(script),
+  options: obj({ back: opt(bool({ description: "A way back to the desks" })) }),
+  whole: true,
+  writes: true,
+  /** What was pressed, and what came of it, would be gone. */
+  stays: true,
+  still: () => "scripts"
+});
+
+// plugin/components/scrubber/spec.ts
+var spec_default34 = component()({
   data: arr(obj({ id: str(), label: str({ minLength: 1 }) }, { open: true }), {
     description: "One object per stop, in order. Before them all stands \u201CAll\u201D, which sets nothing"
   }),
@@ -4580,7 +4617,7 @@ var spec_default33 = component()({
 });
 
 // plugin/components/send/spec.ts
-var spec_default34 = component()({
+var spec_default35 = component()({
   data: unsafe({
     type: ["object", "null"],
     properties: {
@@ -4630,7 +4667,7 @@ function wrongStart({ kind, start = null, min, max, options = [], from, to, comm
       return [start, from, to].some((day) => day !== null && day !== void 0 && !isMoment("date", day)) ? "a date is written 2026-10-14" : void 0;
   }
 }
-var spec_default35 = component()({
+var spec_default36 = component()({
   data: arr(
     obj({
       id: str({ minLength: 1 }),
@@ -4704,7 +4741,7 @@ var spec_default35 = component()({
 });
 
 // plugin/components/slope/spec.ts
-var spec_default36 = component()({
+var spec_default37 = component()({
   data: arr(obj({ id: str(), label: str({ minLength: 1 }), from: num(), to: num() }, { open: true }), {
     description: "One object per name, with its number at both ends"
   }),
@@ -4715,7 +4752,7 @@ var spec_default36 = component()({
 });
 
 // plugin/components/stack/spec.ts
-var spec_default37 = component()({
+var spec_default38 = component()({
   data: rows,
   options: obj({
     at: str({ minLength: 1, description: "The column that names a bar" }),
@@ -4740,7 +4777,7 @@ var spec_default37 = component()({
 });
 
 // plugin/components/stages/spec.ts
-var spec_default38 = component()({
+var spec_default39 = component()({
   data: arr(
     obj(
       {
@@ -4769,7 +4806,7 @@ var spec_default38 = component()({
 });
 
 // plugin/components/steps/spec.ts
-var spec_default39 = component()({
+var spec_default40 = component()({
   data: arr(
     obj(
       {
@@ -4817,7 +4854,7 @@ var firstOf = (tables) => tables.map((table) => ({ table, ways: relations(tables
 
 // plugin/components/tables/spec.ts
 var TRIED = 30;
-var spec_default40 = component()({
+var spec_default41 = component()({
   data: arr(
     obj(
       {
@@ -4901,7 +4938,7 @@ var spec_default40 = component()({
 });
 
 // plugin/components/text/spec.ts
-var spec_default41 = component()({
+var spec_default42 = component()({
   data: str({ description: "Markdown" }),
   options: obj({}),
   whole: true,
@@ -4910,7 +4947,7 @@ var spec_default41 = component()({
 });
 
 // plugin/components/timeline/spec.ts
-var spec_default42 = component()({
+var spec_default43 = component()({
   data: arr(
     obj(
       {
@@ -4938,7 +4975,7 @@ var spec_default42 = component()({
 });
 
 // plugin/components/trace/spec.ts
-var spec_default43 = component()({
+var spec_default44 = component()({
   data: arr(
     obj(
       {
@@ -4977,7 +5014,7 @@ var spec_default43 = component()({
 });
 
 // plugin/components/treemap/spec.ts
-var spec_default44 = component()({
+var spec_default45 = component()({
   data: rows,
   options: obj({
     name: str({ minLength: 1, description: "The column that names a box" }),
@@ -5003,7 +5040,7 @@ var spec_default44 = component()({
 
 // plugin/components/tubes/spec.ts
 var nullable2 = (type, description) => opt(unsafe({ type: [type, "null"], description }));
-var spec_default45 = component()({
+var spec_default46 = component()({
   data: obj({
     sources: arr(obj({ id: str(), label: str({ minLength: 1 }) }, { open: true }), {
       description: "Where data comes from. The first four have a colour each, the rest are grey"
@@ -5064,7 +5101,7 @@ var spec_default45 = component()({
 });
 
 // plugin/components/words/spec.ts
-var spec_default46 = component()({
+var spec_default47 = component()({
   data: rows,
   options: obj({ hint: opt(str({ description: "Said in the empty box" })) }),
   turned: "narrows",
@@ -5074,9 +5111,10 @@ var spec_default46 = component()({
 // plugin/components/index.ts
 var COMPONENTS = {
   builder: spec_default3,
+  scripts: spec_default33,
   cells: spec_default5,
-  words: spec_default46,
-  send: spec_default34,
+  words: spec_default47,
+  send: spec_default35,
   chat: spec_default8,
   press: spec_default26,
   part: spec_default25,
@@ -5089,36 +5127,36 @@ var COMPONENTS = {
   figures: spec_default13,
   record: spec_default31,
   compare: spec_default10,
-  stack: spec_default37,
+  stack: spec_default38,
   limits: spec_default20,
   bridge: spec_default2,
-  treemap: spec_default44,
+  treemap: spec_default45,
   members: spec_default21,
   flow: spec_default15,
-  slope: spec_default36,
+  slope: spec_default37,
   ranges: spec_default29,
   multiples: spec_default22,
   calendar: spec_default4,
   activity: spec_default,
   lanes: spec_default18,
-  trace: spec_default43,
-  stages: spec_default38,
-  steps: spec_default39,
+  trace: spec_default44,
+  stages: spec_default39,
+  steps: spec_default40,
   changes: spec_default6,
   diff: spec_default11,
   claims: spec_default9,
   reader: spec_default30,
   outcomes: spec_default24,
   filters: spec_default14,
-  scrubber: spec_default33,
+  scrubber: spec_default34,
   levers: spec_default19,
-  settings: spec_default35,
-  text: spec_default41,
+  settings: spec_default36,
+  text: spec_default42,
   distribution: spec_default12,
-  timeline: spec_default42,
+  timeline: spec_default43,
   network: spec_default23,
-  tubes: spec_default45,
-  tables: spec_default40
+  tubes: spec_default46,
+  tables: spec_default41
 };
 var NAMES = Object.keys(COMPONENTS);
 
@@ -5460,16 +5498,16 @@ function fits(tile, value) {
 import { execFileSync, spawn as spawn2 } from "node:child_process";
 import { existsSync as existsSync5, mkdirSync as mkdirSync6, mkdtempSync as mkdtempSync2, readFileSync as readFileSync3, rmSync as rmSync2, writeFileSync as writeFileSync2 } from "node:fs";
 import { tmpdir as tmpdir3 } from "node:os";
-import { join as join5, resolve as resolve5 } from "node:path";
+import { join as join6, resolve as resolve5 } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
-var world = process.env.ARC_WORLD ? resolve5(process.env.ARC_WORLD) : join5(ROOT, "..");
-var roamDir = join5(world, ".roam");
-var KEPT2 = join5(roamDir, "look-sign-in");
+var world = process.env.ARC_WORLD ? resolve5(process.env.ARC_WORLD) : join6(ROOT, "..");
+var roamDir = join6(world, ".roam");
+var KEPT2 = join6(roamDir, "look-sign-in");
 var STORAGE = "pi.sign-in";
 var PATIENCE = 8e3;
-var roam = (command) => execFileSync(join5(ROOT, "../node_modules/.bin/pi-roam"), [command, "--dir", roamDir], {
+var roam = (command) => execFileSync(join6(ROOT, "../node_modules/.bin/pi-roam"), [command, "--dir", roamDir], {
   encoding: "utf-8",
-  env: { ...process.env, PATH: `${join5(ROOT, "../node_modules/.bin")}:${process.env.PATH}` },
+  env: { ...process.env, PATH: `${join6(ROOT, "../node_modules/.bin")}:${process.env.PATH}` },
   stdio: ["ignore", "pipe", "ignore"]
 });
 function address() {
@@ -5494,7 +5532,7 @@ function chrome() {
   return found;
 }
 async function browser() {
-  const profile = mkdtempSync2(join5(tmpdir3(), "arc-look-"));
+  const profile = mkdtempSync2(join6(tmpdir3(), "arc-look-"));
   const forget = () => rmSync2(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
   const flags = ["--headless=new", "--remote-debugging-pipe", "--no-first-run"];
   const child = spawn2(chrome(), [...flags, `--user-data-dir=${profile}`, "about:blank"], {
@@ -5591,9 +5629,9 @@ var FIND_TAB = (title) => `(() => {
 	return { x: at.x + at.width / 2, y: at.y + at.height / 2 };
 })()`;
 function save(name, picture) {
-  mkdirSync6(join5(world, "looks"), { recursive: true });
+  mkdirSync6(join6(world, "looks"), { recursive: true });
   for (let n = 1; ; n++) {
-    const file = join5(world, "looks", `${name}${n > 1 ? `-${n}` : ""}.png`);
+    const file = join6(world, "looks", `${name}${n > 1 ? `-${n}` : ""}.png`);
     try {
       writeFileSync2(file, picture, { flag: "wx" });
       return file;
@@ -5747,7 +5785,7 @@ async function look(page, { narrow, dark, tall, tab: tab2, press }) {
 
 // plugin/kit/world.ts
 import { readFileSync as readFileSync4 } from "node:fs";
-import { join as join6 } from "node:path";
+import { join as join7 } from "node:path";
 
 // plugin/kit/home.json
 var home_default = {
@@ -5770,6 +5808,8 @@ var home_default = {
     library: { type: "code", backing: "kit.library" },
     shared: { type: "code", backing: "kit.library" },
     saveDesk: { type: "code", backing: "kit.work" },
+    scripts: { type: "code", backing: "kit.library" },
+    proposeScript: { type: "code", backing: "kit.library" },
     illustrate: { type: "code" },
     shape: { type: "code" },
     example: { type: "code", backing: "kit.examples" },
@@ -5929,7 +5969,7 @@ function said(world2, id2, key) {
 function titleOfPage(world2, id2) {
   try {
     const { location } = resolveBacking(world2, world2.home.backing("pages"));
-    return String(JSON.parse(readFileSync4(join6(location, `${id2}.json`), "utf-8")).title).replaceAll("$", "one ");
+    return String(JSON.parse(readFileSync4(join7(location, `${id2}.json`), "utf-8")).title).replaceAll("$", "one ");
   } catch {
     return id2;
   }

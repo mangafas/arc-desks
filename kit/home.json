@@ -18,6 +18,8 @@
 		"library": { "type": "code", "backing": "kit.library" },
 		"shared": { "type": "code", "backing": "kit.library" },
 		"saveDesk": { "type": "code", "backing": "kit.work" },
+		"scripts": { "type": "code", "backing": "kit.library" },
+		"proposeScript": { "type": "code", "backing": "kit.library" },
 		"illustrate": { "type": "code" },
 		"shape": { "type": "code" },
 		"example": { "type": "code", "backing": "kit.examples" },

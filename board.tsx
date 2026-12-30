@@ -242,6 +242,11 @@ function Contents({ held, address, beat }: BoardProps & { beat: number }) {
 					{t("builder")}
 				</Button>
 			)}
+			{hasCatalogue && here?.shown.arc !== "kit.scripts" && (
+				<Button hierarchy="tertiary" data-arc-scripts onClick={() => go("kit.scripts", "example", t("scripts"))}>
+					{t("scripts")}
+				</Button>
+			)}
 			{hasCatalogue && here?.shown.key !== "catalogue" && (
 				<Button hierarchy="tertiary" data-arc-catalogue onClick={() => go("kit", "catalogue", t("kit"))}>
 					{t("kit")}

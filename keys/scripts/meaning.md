@@ -1,0 +1,1 @@
+The scripts put forward in this world and where each stands: `waiting` for a person, `on` (approved, ask the arc `scripts` for it by name), `off` or `declined`. Give {name} for its code. Ask kit.scripts for kitGuide.
