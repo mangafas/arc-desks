@@ -1,0 +1,1 @@
+The setups people saved for one page's settings, newest first: `{page}` gives `[{id, name, values, by, who, at}]`. `values` holds only what differs from the usual. They are the team's: whoever has the board sees them.

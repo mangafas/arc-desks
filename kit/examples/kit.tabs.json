@@ -1,0 +1,268 @@
+{
+	"title": "Garden",
+	"note": "Made up. With `ask` in place of `data`, the filter would narrow every tab, and the plant pressed would be the one that opens",
+	"full": true,
+	"tiles": [
+		{
+			"title": "Show",
+			"component": "filters",
+			"bare": true,
+			"data": [
+				{
+					"id": "alder",
+					"name": "Alder",
+					"bed": "North",
+					"height": 420,
+					"change": -4
+				},
+				{
+					"id": "birch",
+					"name": "Birch",
+					"bed": "North",
+					"height": 310,
+					"change": 12
+				},
+				{
+					"id": "clover",
+					"name": "Clover",
+					"bed": "South",
+					"height": 18,
+					"change": 3
+				},
+				{
+					"id": "fern",
+					"name": "Fern",
+					"bed": "Pots",
+					"height": 35,
+					"change": 2
+				},
+				{
+					"id": "mint",
+					"name": "Mint",
+					"bed": "Pots",
+					"height": 41,
+					"change": -6
+				}
+			],
+			"options": {
+				"filters": [
+					{
+						"id": "bed",
+						"label": "Bed"
+					}
+				]
+			},
+			"sets": {
+				"bed": "bed"
+			}
+		},
+		{
+			"title": "The garden",
+			"component": "figures",
+			"bare": true,
+			"data": [
+				{
+					"id": "plants",
+					"label": "Plants",
+					"value": 5,
+					"kind": "number"
+				},
+				{
+					"id": "tallest",
+					"label": "Tallest",
+					"value": 420,
+					"unit": "cm",
+					"kind": "number"
+				}
+			]
+		}
+	],
+	"tabs": [
+		{
+			"id": "plants",
+			"title": "Plants",
+			"layout": {
+				"columns": "minmax(0, 3fr) minmax(0, 2fr)",
+				"rows": "1fr",
+				"areas": ["list change"]
+			},
+			"tiles": [
+				{
+					"title": "Every plant",
+					"note": "Press one to open it",
+					"component": "grid",
+					"area": "list",
+					"data": [
+						{
+							"id": "alder",
+							"name": "Alder",
+							"bed": "North",
+							"height": 420,
+							"change": -4
+						},
+						{
+							"id": "birch",
+							"name": "Birch",
+							"bed": "North",
+							"height": 310,
+							"change": 12
+						},
+						{
+							"id": "clover",
+							"name": "Clover",
+							"bed": "South",
+							"height": 18,
+							"change": 3
+						},
+						{
+							"id": "fern",
+							"name": "Fern",
+							"bed": "Pots",
+							"height": 35,
+							"change": 2
+						},
+						{
+							"id": "mint",
+							"name": "Mint",
+							"bed": "Pots",
+							"height": 41,
+							"change": -6
+						}
+					],
+					"options": {
+						"columns": [
+							{
+								"id": "name",
+								"label": "Plant"
+							},
+							{
+								"id": "bed",
+								"label": "Bed"
+							},
+							{
+								"id": "height",
+								"label": "Height",
+								"unit": "cm",
+								"kind": "number"
+							}
+						]
+					},
+					"sets": {
+						"plant": "id"
+					},
+					"opens": "one"
+				},
+				{
+					"title": "Change in a week",
+					"note": "Press one to open it",
+					"component": "chart",
+					"area": "change",
+					"data": [
+						{
+							"id": "alder",
+							"name": "Alder",
+							"bed": "North",
+							"height": 420,
+							"change": -4
+						},
+						{
+							"id": "birch",
+							"name": "Birch",
+							"bed": "North",
+							"height": 310,
+							"change": 12
+						},
+						{
+							"id": "clover",
+							"name": "Clover",
+							"bed": "South",
+							"height": 18,
+							"change": 3
+						},
+						{
+							"id": "fern",
+							"name": "Fern",
+							"bed": "Pots",
+							"height": 35,
+							"change": 2
+						},
+						{
+							"id": "mint",
+							"name": "Mint",
+							"bed": "Pots",
+							"height": 41,
+							"change": -6
+						}
+					],
+					"options": {
+						"mark": "bar",
+						"across": true,
+						"x": {
+							"id": "name",
+							"label": "Plant",
+							"scale": "category"
+						},
+						"y": {
+							"id": "change",
+							"label": "Change",
+							"unit": "cm",
+							"kind": "number",
+							"signed": true
+						}
+					},
+					"sets": {
+						"plant": "id"
+					},
+					"opens": "one"
+				}
+			]
+		},
+		{
+			"id": "one",
+			"title": "One plant",
+			"tiles": [
+				{
+					"title": "Height by month",
+					"component": "chart",
+					"wide": true,
+					"data": [
+						{
+							"date": "2026-05-01",
+							"height": 12
+						},
+						{
+							"date": "2026-06-01",
+							"height": 19
+						},
+						{
+							"date": "2026-07-01",
+							"height": 27
+						},
+						{
+							"date": "2026-08-01",
+							"height": 33
+						},
+						{
+							"date": "2026-09-01",
+							"height": 35
+						}
+					],
+					"options": {
+						"mark": "line",
+						"x": {
+							"id": "date",
+							"label": "Month",
+							"scale": "date"
+						},
+						"y": {
+							"id": "height",
+							"label": "Height",
+							"unit": "cm",
+							"kind": "number"
+						}
+					}
+				}
+			]
+		}
+	]
+}

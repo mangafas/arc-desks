@@ -1,0 +1,540 @@
+{
+	"title": "Data",
+	"note": "Invented ferry company · 30 November 2026",
+	"full": true,
+	"tabs": [
+		{
+			"id": "sources",
+			"title": "Sources",
+			"note": {
+				"arc": "kit.template.data",
+				"key": "illustrate",
+				"args": {
+					"view": "note",
+					"of": "sources"
+				}
+			},
+			"layout": {
+				"columns": "72fr 28fr",
+				"areas": ["figures figures", "register exceptions", "feeds missing"],
+				"rows": "auto auto 1fr"
+			},
+			"tiles": [
+				{
+					"title": "Sources in short",
+					"component": "figures",
+					"bare": true,
+					"area": "figures",
+					"ask": {
+						"arc": "kit.template.data",
+						"key": "illustrate",
+						"args": {
+							"view": "figures"
+						}
+					},
+					"options": {
+						"boxes": "plain"
+					}
+				},
+				{
+					"title": "Source register",
+					"component": "grid",
+					"area": "register",
+					"ask": {
+						"arc": "kit.template.data",
+						"key": "illustrate",
+						"args": {
+							"view": "sources"
+						}
+					},
+					"options": {
+						"marks": {
+							"column": "mark",
+							"kinds": [
+								{
+									"id": "real",
+									"label": "Real"
+								},
+								{
+									"id": "made",
+									"label": "Worked out"
+								},
+								{
+									"id": "own",
+									"label": "Own records"
+								}
+							]
+						},
+						"columns": [
+							{
+								"id": "source",
+								"label": "Source"
+							},
+							{
+								"id": "method",
+								"label": "Method"
+							},
+							{
+								"id": "signIn",
+								"label": "Sign-in"
+							},
+							{
+								"id": "terms",
+								"label": "Terms of use",
+								"flag": "noTerms"
+							},
+							{
+								"id": "files",
+								"label": "Files",
+								"kind": "number"
+							},
+							{
+								"id": "fetched",
+								"label": "Last fetched",
+								"kind": "date"
+							},
+							{
+								"id": "rows",
+								"label": "Rows",
+								"kind": "number"
+							},
+							{
+								"id": "reaches",
+								"label": "Types that need it",
+								"help": "Types of data filled from it or worked out from those",
+								"kind": "number"
+							},
+							{
+								"id": "failed",
+								"label": "Failed",
+								"flag": "anyFailed",
+								"help": "Fetches that failed since 1 October",
+								"kind": "number"
+							}
+						]
+					}
+				},
+				{
+					"title": "Exceptions",
+					"component": "queue",
+					"area": "exceptions",
+					"ask": {
+						"arc": "kit.template.data",
+						"key": "illustrate",
+						"args": {
+							"view": "troubles"
+						}
+					},
+					"options": {
+						"answers": [
+							{
+								"id": "accept",
+								"label": "Accept",
+								"key": "a"
+							},
+							{
+								"id": "repair",
+								"label": "Send for repair",
+								"key": "r"
+							}
+						]
+					},
+					"empty": "No exceptions are open."
+				},
+				{
+					"title": "Feeds",
+					"component": "grid",
+					"area": "feeds",
+					"ask": {
+						"arc": "kit.template.data",
+						"key": "illustrate",
+						"args": {
+							"view": "feeds"
+						}
+					},
+					"sets": {
+						"table": "table"
+					},
+					"opens": "data",
+					"options": {
+						"columns": [
+							{
+								"id": "feed",
+								"label": "Feed"
+							},
+							{
+								"id": "source",
+								"label": "Source"
+							},
+							{
+								"id": "address",
+								"label": "Address"
+							},
+							{
+								"id": "files",
+								"label": "Files",
+								"kind": "number"
+							},
+							{
+								"id": "size",
+								"label": "Size",
+								"unit": "kB",
+								"kind": "number"
+							},
+							{
+								"id": "fetched",
+								"label": "Last fetched",
+								"kind": "date"
+							},
+							{
+								"id": "fills",
+								"label": "Fills"
+							}
+						]
+					}
+				},
+				{
+					"title": "Not connected",
+					"component": "text",
+					"area": "missing",
+					"ask": {
+						"arc": "kit.template.data",
+						"key": "illustrate",
+						"args": {
+							"view": "missing"
+						}
+					}
+				}
+			]
+		},
+		{
+			"id": "flow",
+			"title": "Flow and audit",
+			"note": {
+				"arc": "kit.template.data",
+				"key": "illustrate",
+				"args": {
+					"view": "note",
+					"of": "flow"
+				}
+			},
+			"layout": {
+				"columns": "72fr 28fr",
+				"areas": ["boxes boxes", "register exceptions", "controls rows", "again rows", "map map"]
+			},
+			"tiles": [
+				{
+					"title": "From source to use",
+					"component": "figures",
+					"bare": true,
+					"area": "boxes",
+					"ask": {
+						"arc": "kit.template.data",
+						"key": "illustrate",
+						"args": {
+							"view": "boxes"
+						}
+					},
+					"options": {
+						"boxes": "steps"
+					},
+					"sets": {
+						"part": "part"
+					}
+				},
+				{
+					"title": "Data register",
+					"component": "grid",
+					"area": "register",
+					"ask": {
+						"arc": "kit.template.data",
+						"key": "illustrate",
+						"args": {
+							"view": "register",
+							"part": "$part"
+						}
+					},
+					"sets": {
+						"type": "id",
+						"table": "table"
+					},
+					"options": {
+						"marks": {
+							"column": "mark",
+							"kinds": [
+								{
+									"id": "real",
+									"label": "Real"
+								},
+								{
+									"id": "made",
+									"label": "Worked out"
+								},
+								{
+									"id": "own",
+									"label": "Own records"
+								}
+							]
+						},
+						"view": {
+							"groupBy": ["part"]
+						},
+						"groups": ["part"],
+						"columns": [
+							{
+								"id": "type",
+								"label": "Type of data"
+							},
+							{
+								"id": "part",
+								"label": "Part",
+								"hidden": true
+							},
+							{
+								"id": "from",
+								"label": "From"
+							},
+							{
+								"id": "rows",
+								"label": "Rows",
+								"kind": "number"
+							},
+							{
+								"id": "last",
+								"label": "As of",
+								"kind": "date"
+							},
+							{
+								"id": "complete",
+								"label": "Complete",
+								"unit": "%",
+								"digits": 1,
+								"flag": "gaps",
+								"kind": "number",
+								"help": "Days that have rows, of all days so far"
+							},
+							{
+								"id": "repeated",
+								"label": "Repeated",
+								"flag": "again",
+								"help": "Rows that are there more than once",
+								"kind": "number"
+							},
+							{
+								"id": "traced",
+								"label": "Traced",
+								"unit": "%",
+								"help": "Rows that say which file they were read from",
+								"kind": "number"
+							},
+							{
+								"id": "delay",
+								"label": "Delay",
+								"unit": "days",
+								"flag": "late",
+								"kind": "number"
+							},
+							{
+								"id": "controls",
+								"label": "Controls",
+								"kind": "number"
+							},
+							{
+								"id": "open",
+								"label": "Open",
+								"flag": "any",
+								"kind": "number",
+								"help": "Exceptions that nobody has settled"
+							}
+						]
+					}
+				},
+				{
+					"title": "Exceptions",
+					"component": "queue",
+					"area": "exceptions",
+					"ask": {
+						"arc": "kit.template.data",
+						"key": "illustrate",
+						"args": {
+							"view": "exceptions"
+						}
+					},
+					"sets": {
+						"exception": "id"
+					},
+					"options": {
+						"answers": [
+							{
+								"id": "accept",
+								"label": "Accept",
+								"key": "a"
+							},
+							{
+								"id": "repair",
+								"label": "Send for repair",
+								"key": "r"
+							}
+						]
+					},
+					"empty": "Every control passed."
+				},
+				{
+					"title": "Rows of the exception",
+					"component": "grid",
+					"area": "rows",
+					"ask": {
+						"arc": "kit.template.data",
+						"key": "illustrate",
+						"args": {
+							"view": "exceptionRows",
+							"id": "$exception"
+						}
+					},
+					"options": {
+						"columns": [
+							{
+								"id": "row",
+								"label": "Row"
+							},
+							{
+								"id": "day",
+								"label": "Day",
+								"kind": "date"
+							},
+							{
+								"id": "why",
+								"label": "What is wrong"
+							}
+						]
+					},
+					"empty": "Nothing is wrong."
+				},
+				{
+					"title": "Controls",
+					"component": "grid",
+					"area": "controls",
+					"ask": {
+						"arc": "kit.template.data",
+						"key": "illustrate",
+						"args": {
+							"view": "controls",
+							"run": "$run"
+						}
+					},
+					"options": {
+						"columns": [
+							{
+								"id": "control",
+								"label": "Control"
+							},
+							{
+								"id": "types",
+								"label": "Types of data",
+								"kind": "number"
+							},
+							{
+								"id": "checked",
+								"label": "Checked",
+								"kind": "number",
+								"help": "Rows, or days, that were looked at"
+							},
+							{
+								"id": "wrong",
+								"label": "Wrong",
+								"kind": "number",
+								"flag": "failed"
+							},
+							{
+								"id": "result",
+								"label": "Result",
+								"flag": "failed"
+							}
+						]
+					}
+				},
+				{
+					"title": "Run the controls",
+					"component": "press",
+					"area": "again",
+					"ask": {
+						"arc": "kit.template.data",
+						"key": "illustrate",
+						"args": {
+							"view": "run"
+						}
+					},
+					"options": {
+						"label": "Run again"
+					},
+					"sets": {
+						"run": "run"
+					},
+					"bare": true
+				},
+				{
+					"title": "Where it goes",
+					"component": "tubes",
+					"area": "map",
+					"ask": {
+						"arc": "kit.template.data",
+						"key": "illustrate",
+						"args": {
+							"view": "map"
+						}
+					},
+					"sets": {
+						"type": "id",
+						"table": "table"
+					},
+					"opens": "data"
+				}
+			]
+		},
+		{
+			"id": "data",
+			"title": "Data",
+			"note": {
+				"arc": "kit.template.data",
+				"key": "illustrate",
+				"args": {
+					"view": "note",
+					"of": "data"
+				}
+			},
+			"tiles": [
+				{
+					"title": "Tables",
+					"component": "tables",
+					"wide": true,
+					"ask": {
+						"arc": "kit.template.data",
+						"key": "illustrate",
+						"args": {
+							"view": "tables"
+						}
+					},
+					"sets": {
+						"table": "id"
+					},
+					"options": {
+						"marks": [
+							{
+								"id": "real",
+								"label": "Real"
+							},
+							{
+								"id": "made",
+								"label": "Worked out"
+							},
+							{
+								"id": "own",
+								"label": "Own records"
+							}
+						]
+					}
+				}
+			]
+		}
+	]
+}

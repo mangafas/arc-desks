@@ -1,0 +1,1 @@
+What was sent off to Arc from this desk, the newest first: who sent it, what it is about, where it stands and what it answered. Args {run?, about?, kind?: "once" | "lasting", state?}, each left out or null for all. `state` is waiting, running, idle, done, failed or stopped.

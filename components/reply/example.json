@@ -1,0 +1,24 @@
+{
+	"title": "Reply",
+	"note": "Made up: with `ask`, it would show the replies that were saved",
+	"tiles": [
+		{
+			"title": "Our reply",
+			"component": "reply",
+			"wide": true,
+			"about": "request-1",
+			"data": [
+				{
+					"id": "reply-1",
+					"about": "request-1",
+					"answer": "Agreed",
+					"text": "Cover North and East on Thursday evening.",
+					"by": "Ann",
+					"who": "person.ann",
+					"at": "2026-10-14T10:02:00Z"
+				}
+			],
+			"options": { "hint": "What do we say?" }
+		}
+	]
+}

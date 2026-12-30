@@ -1,0 +1,66 @@
+{
+	"title": "calendar",
+	"note": "Made up: a garden",
+	"tiles": [
+		{
+			"title": "What falls when",
+			"note": "Seen from 14 October",
+			"component": "calendar",
+			"wide": true,
+			"data": [
+				{
+					"id": "0",
+					"date": "2026-10-05",
+					"kind": "Water",
+					"title": "Pots",
+					"seen": "2026-10-14"
+				},
+				{
+					"id": "1",
+					"date": "2026-10-14",
+					"kind": "Water",
+					"title": "Pots",
+					"seen": "2026-10-14"
+				},
+				{
+					"id": "2",
+					"date": "2026-10-14",
+					"kind": "Prune",
+					"title": "Birch",
+					"seen": "2026-10-14"
+				},
+				{
+					"id": "3",
+					"date": "2026-10-14",
+					"kind": "Soil",
+					"title": "Mulch the north bed",
+					"seen": "2026-10-14"
+				},
+				{
+					"id": "4",
+					"date": "2026-10-22",
+					"kind": "Water",
+					"title": "Beds",
+					"seen": "2026-10-14"
+				},
+				{
+					"id": "5",
+					"date": "2026-10-27",
+					"kind": "Prune",
+					"title": "Alder",
+					"seen": "2026-10-14"
+				},
+				{
+					"id": "6",
+					"date": "2026-11-08",
+					"kind": "Soil",
+					"title": "Lime for the pots",
+					"seen": "2026-10-14"
+				}
+			],
+			"options": {
+				"today": "seen"
+			}
+		}
+	]
+}

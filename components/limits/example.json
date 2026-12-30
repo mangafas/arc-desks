@@ -1,0 +1,37 @@
+{
+	"title": "limits",
+	"note": "Made up: a garden",
+	"tiles": [
+		{
+			"title": "Room left in each bed",
+			"note": "Plants",
+			"component": "limits",
+			"data": [
+				{
+					"id": "pots",
+					"label": "Pots",
+					"value": 32,
+					"before": 27,
+					"limit": 29
+				},
+				{
+					"id": "north",
+					"label": "North",
+					"value": 46,
+					"limit": 50
+				},
+				{
+					"id": "south",
+					"label": "South",
+					"value": 40,
+					"limit": 80
+				}
+			],
+			"options": {
+				"value": {
+					"kind": "number"
+				}
+			}
+		}
+	]
+}

@@ -1,0 +1,383 @@
+{
+	"title": "multiples",
+	"note": "Made up: a garden",
+	"tiles": [
+		{
+			"title": "Height by plant",
+			"note": "Twelve weeks, up to 14 October",
+			"component": "multiples",
+			"wide": true,
+			"data": [
+				{
+					"plant": "Alder",
+					"week": 1,
+					"height": 30
+				},
+				{
+					"plant": "Alder",
+					"week": 2,
+					"height": 34
+				},
+				{
+					"plant": "Alder",
+					"week": 3,
+					"height": 39
+				},
+				{
+					"plant": "Alder",
+					"week": 4,
+					"height": 38
+				},
+				{
+					"plant": "Alder",
+					"week": 5,
+					"height": 43
+				},
+				{
+					"plant": "Alder",
+					"week": 6,
+					"height": 42
+				},
+				{
+					"plant": "Alder",
+					"week": 7,
+					"height": 46
+				},
+				{
+					"plant": "Alder",
+					"week": 8,
+					"height": 51
+				},
+				{
+					"plant": "Alder",
+					"week": 9,
+					"height": 50
+				},
+				{
+					"plant": "Alder",
+					"week": 10,
+					"height": 55
+				},
+				{
+					"plant": "Alder",
+					"week": 11,
+					"height": 54
+				},
+				{
+					"plant": "Alder",
+					"week": 12,
+					"height": 58
+				},
+				{
+					"plant": "Birch",
+					"week": 1,
+					"height": 26
+				},
+				{
+					"plant": "Birch",
+					"week": 2,
+					"height": 30
+				},
+				{
+					"plant": "Birch",
+					"week": 3,
+					"height": 33
+				},
+				{
+					"plant": "Birch",
+					"week": 4,
+					"height": 32
+				},
+				{
+					"plant": "Birch",
+					"week": 5,
+					"height": 35
+				},
+				{
+					"plant": "Birch",
+					"week": 6,
+					"height": 34
+				},
+				{
+					"plant": "Birch",
+					"week": 7,
+					"height": 38
+				},
+				{
+					"plant": "Birch",
+					"week": 8,
+					"height": 41
+				},
+				{
+					"plant": "Birch",
+					"week": 9,
+					"height": 40
+				},
+				{
+					"plant": "Birch",
+					"week": 10,
+					"height": 43
+				},
+				{
+					"plant": "Birch",
+					"week": 11,
+					"height": 42
+				},
+				{
+					"plant": "Birch",
+					"week": 12,
+					"height": 46
+				},
+				{
+					"plant": "Clover",
+					"week": 1,
+					"height": 8
+				},
+				{
+					"plant": "Clover",
+					"week": 2,
+					"height": 10
+				},
+				{
+					"plant": "Clover",
+					"week": 3,
+					"height": 13
+				},
+				{
+					"plant": "Clover",
+					"week": 4,
+					"height": 10
+				},
+				{
+					"plant": "Clover",
+					"week": 5,
+					"height": 13
+				},
+				{
+					"plant": "Clover",
+					"week": 6,
+					"height": 10
+				},
+				{
+					"plant": "Clover",
+					"week": 7,
+					"height": 12
+				},
+				{
+					"plant": "Clover",
+					"week": 8,
+					"height": 15
+				},
+				{
+					"plant": "Clover",
+					"week": 9,
+					"height": 12
+				},
+				{
+					"plant": "Clover",
+					"week": 10,
+					"height": 15
+				},
+				{
+					"plant": "Clover",
+					"week": 11,
+					"height": 12
+				},
+				{
+					"plant": "Clover",
+					"week": 12,
+					"height": 14
+				},
+				{
+					"plant": "Dill",
+					"week": 1,
+					"height": 12
+				},
+				{
+					"plant": "Dill",
+					"week": 2,
+					"height": 17
+				},
+				{
+					"plant": "Dill",
+					"week": 3,
+					"height": 22
+				},
+				{
+					"plant": "Dill",
+					"week": 4,
+					"height": 22
+				},
+				{
+					"plant": "Dill",
+					"week": 5,
+					"height": 27
+				},
+				{
+					"plant": "Dill",
+					"week": 6,
+					"height": 28
+				},
+				{
+					"plant": "Dill",
+					"week": 7,
+					"height": 33
+				},
+				{
+					"plant": "Dill",
+					"week": 8,
+					"height": 38
+				},
+				{
+					"plant": "Dill",
+					"week": 9,
+					"height": 38
+				},
+				{
+					"plant": "Dill",
+					"week": 10,
+					"height": 43
+				},
+				{
+					"plant": "Dill",
+					"week": 11,
+					"height": 43
+				},
+				{
+					"plant": "Dill",
+					"week": 12,
+					"height": 48
+				},
+				{
+					"plant": "Fern",
+					"week": 1,
+					"height": 20
+				},
+				{
+					"plant": "Fern",
+					"week": 2,
+					"height": 21
+				},
+				{
+					"plant": "Fern",
+					"week": 3,
+					"height": 23
+				},
+				{
+					"plant": "Fern",
+					"week": 4,
+					"height": 19
+				},
+				{
+					"plant": "Fern",
+					"week": 5,
+					"height": 21
+				},
+				{
+					"plant": "Fern",
+					"week": 6,
+					"height": null
+				},
+				{
+					"plant": "Fern",
+					"week": 7,
+					"height": 18
+				},
+				{
+					"plant": "Fern",
+					"week": 8,
+					"height": 20
+				},
+				{
+					"plant": "Fern",
+					"week": 9,
+					"height": 16
+				},
+				{
+					"plant": "Fern",
+					"week": 10,
+					"height": 18
+				},
+				{
+					"plant": "Fern",
+					"week": 11,
+					"height": 14
+				},
+				{
+					"plant": "Fern",
+					"week": 12,
+					"height": 15
+				},
+				{
+					"plant": "Mint",
+					"week": 1,
+					"height": 15
+				},
+				{
+					"plant": "Mint",
+					"week": 2,
+					"height": 18
+				},
+				{
+					"plant": "Mint",
+					"week": 3,
+					"height": 21
+				},
+				{
+					"plant": "Mint",
+					"week": 4,
+					"height": 20
+				},
+				{
+					"plant": "Mint",
+					"week": 5,
+					"height": 23
+				},
+				{
+					"plant": "Mint",
+					"week": 6,
+					"height": 21
+				},
+				{
+					"plant": "Mint",
+					"week": 7,
+					"height": 24
+				},
+				{
+					"plant": "Mint",
+					"week": 8,
+					"height": 27
+				},
+				{
+					"plant": "Mint",
+					"week": 9,
+					"height": 26
+				},
+				{
+					"plant": "Mint",
+					"week": 10,
+					"height": 29
+				},
+				{
+					"plant": "Mint",
+					"week": 11,
+					"height": 27
+				},
+				{
+					"plant": "Mint",
+					"week": 12,
+					"height": 30
+				}
+			],
+			"options": {
+				"series": "plant",
+				"value": {
+					"id": "height",
+					"label": "Height",
+					"kind": "number",
+					"unit": "cm"
+				}
+			}
+		}
+	]
+}

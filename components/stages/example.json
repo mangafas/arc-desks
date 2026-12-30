@@ -1,0 +1,52 @@
+{
+	"title": "stages",
+	"note": "Made up: a garden",
+	"tiles": [
+		{
+			"title": "Beds by stage",
+			"component": "stages",
+			"note": "Moves are temporary",
+			"wide": true,
+			"data": [
+				{
+					"id": "north bed",
+					"stage": "Dug",
+					"title": "North bed",
+					"note": "For dill",
+					"value": 12,
+					"unit": "m²",
+					"blocked": "The ground is frozen"
+				},
+				{
+					"id": "east bed",
+					"stage": "Dug",
+					"title": "East bed",
+					"note": "For clover",
+					"value": 8,
+					"unit": "m²"
+				},
+				{
+					"id": "pots",
+					"stage": "Sown",
+					"title": "Pots",
+					"note": "Ferns",
+					"value": 3,
+					"unit": "m²",
+					"from": "Ada, since 2 October"
+				},
+				{
+					"id": "south bed",
+					"stage": "Grown",
+					"title": "South bed",
+					"note": "Mint",
+					"value": 10,
+					"unit": "m²"
+				}
+			],
+			"options": {
+				"movable": true,
+				"stages": ["Dug", "Sown", "Grown", "Picked"]
+			}
+		}
+	]
+}

@@ -1,0 +1,49 @@
+{
+	"title": "claims",
+	"note": "Made up: a garden",
+	"tiles": [
+		{
+			"title": "What is said of plants",
+			"component": "claims",
+			"data": [
+				{
+					"id": "1",
+					"title": "Alder likes wet ground",
+					"state": "yes",
+					"note": "Both books say so"
+				},
+				{
+					"id": "2",
+					"title": "Clover needs feeding",
+					"state": "no",
+					"note": "It feeds the soil itself"
+				},
+				{
+					"id": "3",
+					"title": "Dill keeps slugs away",
+					"state": "open",
+					"note": "Nobody has looked"
+				}
+			],
+			"options": {
+				"states": [
+					{
+						"id": "yes",
+						"label": "Holds",
+						"look": "plain"
+					},
+					{
+						"id": "no",
+						"label": "Doesn't hold",
+						"look": "bad"
+					},
+					{
+						"id": "open",
+						"label": "Not known",
+						"look": "none"
+					}
+				]
+			}
+		}
+	]
+}

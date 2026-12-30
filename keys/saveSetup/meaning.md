@@ -1,0 +1,1 @@
+Keeps a page's settings under a name, for everyone who has the board: `{page, name, values}`. The same name again replaces it. Without `values` it is taken away, by whoever saved it. Answers with the setups of that page.

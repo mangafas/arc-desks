@@ -1,0 +1,40 @@
+{
+	"backings": {
+		"pages": { "location": "pages" },
+		"kit.place": { "location": "." }
+	},
+	"keys": {
+		"kitGuide": { "type": "markdown", "backing": "kit.arcs" },
+		"choose": { "type": "code", "backing": "kit.arcs" },
+		"compose": { "type": "code" },
+		"catalogue": { "type": "code" },
+		"receipts": { "type": "code", "backing": "kit.work" },
+		"setups": { "type": "code", "backing": "kit.work" },
+		"saveSetup": { "type": "code", "backing": "kit.work" },
+		"focus": { "type": "code", "backing": "kit.work" },
+		"present": { "type": "code", "backing": "kit.work" },
+		"desks": { "type": "code", "backing": "kit.work" },
+		"publishDesk": { "type": "code", "backing": "kit.library" },
+		"library": { "type": "code", "backing": "kit.library" },
+		"shared": { "type": "code", "backing": "kit.library" },
+		"saveDesk": { "type": "code", "backing": "kit.work" },
+		"illustrate": { "type": "code" },
+		"shape": { "type": "code" },
+		"example": { "type": "code", "backing": "kit.examples" },
+		"page": { "type": "code", "backing": "pages" },
+		"check": { "type": "code" },
+		"look": { "type": "code" },
+		"world": { "type": "code" },
+		"sidebar": { "type": "code", "backing": "kit.place" },
+		"workRuns": { "type": "code", "backing": "kit.work" },
+		"workAsks": { "type": "code", "backing": "kit.work" },
+		"workReplies": { "type": "code", "backing": "kit.work" },
+		"workTable": { "type": "sqlite", "backing": "kit.workRows" },
+		"workAnswer": { "type": "agent", "backing": "kit.work" }
+	},
+	"populations": {
+		"kit.guides": { "backing": "kit.arcs", "ids": "*.md", "keys": ["kitGuide"] },
+		"kit.components": { "backing": "kit.examples", "ids": "*.json", "keys": ["example", "shape"] },
+		"pages": { "backing": "pages", "ids": "*.json", "keys": ["page", "check"] }
+	}
+}

@@ -1,0 +1,93 @@
+{
+	"title": "lanes",
+	"note": "Made up: a garden",
+	"tiles": [
+		{
+			"title": "Who worked when",
+			"component": "lanes",
+			"wide": true,
+			"data": [
+				{
+					"id": "0",
+					"lane": "Ada",
+					"title": "Dug the north bed",
+					"start": "2026-10-01T08:00",
+					"end": "2026-10-01T11:30",
+					"state": "done"
+				},
+				{
+					"id": "1",
+					"lane": "Ada",
+					"title": "Sowed dill",
+					"start": "2026-10-02T09:00",
+					"end": "2026-10-02T12:00",
+					"state": "short"
+				},
+				{
+					"id": "2",
+					"lane": "Pump",
+					"title": "Watered",
+					"start": "2026-10-01T06:00",
+					"end": "2026-10-01T07:00",
+					"state": "done"
+				},
+				{
+					"id": "3",
+					"lane": "Pump",
+					"title": "Hose came off",
+					"start": "2026-10-02T06:00",
+					"end": "2026-10-02T06:40",
+					"state": "broken"
+				},
+				{
+					"id": "4",
+					"lane": "Pump",
+					"title": "Evening round",
+					"start": "2026-10-02T18:00",
+					"end": "2026-10-02T18:00",
+					"state": "skipped"
+				},
+				{
+					"id": "5",
+					"lane": "Bo",
+					"title": "Pruned the birch",
+					"start": "2026-10-01T10:00",
+					"end": "2026-10-01T15:00",
+					"state": "done"
+				},
+				{
+					"id": "6",
+					"lane": "Bo",
+					"title": "Turned the compost",
+					"start": "2026-10-02T13:00",
+					"end": "2026-10-02T16:30",
+					"state": "done"
+				}
+			],
+			"options": {
+				"states": [
+					{
+						"id": "done",
+						"label": "Done",
+						"look": "plain"
+					},
+					{
+						"id": "short",
+						"label": "Cut short",
+						"look": "hollow"
+					},
+					{
+						"id": "broken",
+						"label": "Went wrong",
+						"look": "bad"
+					},
+					{
+						"id": "skipped",
+						"label": "Skipped",
+						"look": "none"
+					}
+				]
+			}
+		}
+	]
+}

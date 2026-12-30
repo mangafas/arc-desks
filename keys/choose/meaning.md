@@ -1,0 +1,1 @@
+Which component, pattern or template answers a question, one row per question. Optional kind (component, pattern, template) and query (words in its name or guide). Ask the returned use for kitGuide, example or shape.

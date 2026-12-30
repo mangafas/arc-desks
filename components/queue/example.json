@@ -1,0 +1,46 @@
+{
+	"title": "queue",
+	"note": "Made up: a garden",
+	"tiles": [
+		{
+			"title": "Needs a gardener",
+			"note": "Answers are not kept",
+			"component": "queue",
+			"wide": true,
+			"data": [
+				{
+					"id": "1",
+					"kind": "Water",
+					"title": "The pots are dry",
+					"note": "Four days without rain",
+					"urgent": true
+				},
+				{
+					"id": "2",
+					"kind": "Prune",
+					"title": "The birch is over the path"
+				},
+				{
+					"id": "3",
+					"kind": "Question",
+					"title": "Which bed gets the ferns?",
+					"from": "Ada"
+				}
+			],
+			"options": {
+				"answers": [
+					{
+						"id": "done",
+						"label": "Done",
+						"key": "e"
+					},
+					{
+						"id": "later",
+						"label": "Tomorrow",
+						"key": "t"
+					}
+				]
+			}
+		}
+	]
+}

@@ -1,0 +1,179 @@
+{
+	"title": "outcomes",
+	"note": "Made up: a garden",
+	"tiles": [
+		{
+			"title": "Seeds that came up",
+			"note": "Four of each, by place",
+			"component": "outcomes",
+			"data": [
+				{
+					"id": "Dill|Shade|0",
+					"plant": "Dill",
+					"place": "Shade",
+					"came": "no"
+				},
+				{
+					"id": "Dill|Shade|1",
+					"plant": "Dill",
+					"place": "Shade",
+					"came": "up"
+				},
+				{
+					"id": "Dill|Shade|2",
+					"plant": "Dill",
+					"place": "Shade",
+					"came": "up"
+				},
+				{
+					"id": "Dill|Shade|3",
+					"plant": "Dill",
+					"place": "Shade",
+					"came": "waiting"
+				},
+				{
+					"id": "Dill|Sun|0",
+					"plant": "Dill",
+					"place": "Sun",
+					"came": "up"
+				},
+				{
+					"id": "Dill|Sun|1",
+					"plant": "Dill",
+					"place": "Sun",
+					"came": "up"
+				},
+				{
+					"id": "Dill|Sun|2",
+					"plant": "Dill",
+					"place": "Sun",
+					"came": "no"
+				},
+				{
+					"id": "Dill|Sun|3",
+					"plant": "Dill",
+					"place": "Sun",
+					"came": "waiting"
+				},
+				{
+					"id": "Clover|Shade|0",
+					"plant": "Clover",
+					"place": "Shade",
+					"came": "up"
+				},
+				{
+					"id": "Clover|Shade|1",
+					"plant": "Clover",
+					"place": "Shade",
+					"came": "up"
+				},
+				{
+					"id": "Clover|Shade|2",
+					"plant": "Clover",
+					"place": "Shade",
+					"came": "no"
+				},
+				{
+					"id": "Clover|Shade|3",
+					"plant": "Clover",
+					"place": "Shade",
+					"came": "up"
+				},
+				{
+					"id": "Clover|Sun|0",
+					"plant": "Clover",
+					"place": "Sun",
+					"came": "up"
+				},
+				{
+					"id": "Clover|Sun|1",
+					"plant": "Clover",
+					"place": "Sun",
+					"came": "no"
+				},
+				{
+					"id": "Clover|Sun|2",
+					"plant": "Clover",
+					"place": "Sun",
+					"came": "up"
+				},
+				{
+					"id": "Clover|Sun|3",
+					"plant": "Clover",
+					"place": "Sun",
+					"came": "up"
+				},
+				{
+					"id": "Mint|Shade|0",
+					"plant": "Mint",
+					"place": "Shade",
+					"came": "up"
+				},
+				{
+					"id": "Mint|Shade|1",
+					"plant": "Mint",
+					"place": "Shade",
+					"came": "no"
+				},
+				{
+					"id": "Mint|Shade|2",
+					"plant": "Mint",
+					"place": "Shade",
+					"came": "up"
+				},
+				{
+					"id": "Mint|Shade|3",
+					"plant": "Mint",
+					"place": "Shade",
+					"came": "up"
+				},
+				{
+					"id": "Mint|Sun|0",
+					"plant": "Mint",
+					"place": "Sun",
+					"came": "no"
+				},
+				{
+					"id": "Mint|Sun|1",
+					"plant": "Mint",
+					"place": "Sun",
+					"came": "up"
+				},
+				{
+					"id": "Mint|Sun|2",
+					"plant": "Mint",
+					"place": "Sun",
+					"came": "up"
+				},
+				{
+					"id": "Mint|Sun|3",
+					"plant": "Mint",
+					"place": "Sun",
+					"came": "no"
+				}
+			],
+			"options": {
+				"row": "plant",
+				"column": "place",
+				"result": "came",
+				"states": [
+					{
+						"id": "up",
+						"label": "Came up",
+						"look": "plain"
+					},
+					{
+						"id": "no",
+						"label": "Didn't",
+						"look": "hollow"
+					},
+					{
+						"id": "waiting",
+						"label": "Too early to say",
+						"look": "none"
+					}
+				]
+			}
+		}
+	]
+}

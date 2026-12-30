@@ -1,0 +1,15 @@
+{
+	"title": "Send",
+	"note": "Made up: with `ask`, the box would hold the request that was chosen",
+	"tiles": [
+		{
+			"title": "Send to Arc",
+			"component": "send",
+			"wide": true,
+			"about": "request-1",
+			"data": { "title": "Late frost", "text": "Which beds need cover if it freezes on Friday?", "kind": "once" },
+			"options": { "hint": "What do you want to know?" },
+			"sets": { "run": "id" }
+		}
+	]
+}

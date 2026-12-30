@@ -1,0 +1,18 @@
+{
+	"title": "Press",
+	"note": "Made up: it only reads the kit's own guide",
+	"tiles": [
+		{
+			"title": "Keep it",
+			"component": "press",
+			"wide": true,
+			"ask": {
+				"arc": "kit",
+				"key": "kitGuide"
+			},
+			"options": {
+				"label": "Keep this"
+			}
+		}
+	]
+}

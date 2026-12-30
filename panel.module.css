@@ -1,0 +1,406 @@
+/* The panel at the right of a page: a strip that is always there, and what it opens. */
+.side {
+	position: relative;
+	flex: none;
+	display: flex;
+	block-size: 100%;
+	overflow: clip;
+	font: var(--semantic-typography-ui-secondary);
+	color: var(--semantic-color-text-primary);
+}
+.side[data-over] {
+	overflow: visible;
+}
+.side button,
+.side input,
+.side select,
+.chips button {
+	font: inherit;
+	color: inherit;
+}
+.side button,
+.chips button {
+	cursor: pointer;
+}
+.side :is(button, input, select):focus-visible,
+.chips button:focus-visible {
+	outline: 2px solid var(--semantic-color-focus-ring);
+	outline-offset: -1px;
+}
+.strip {
+	flex: none;
+	inline-size: 78px;
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	overflow-y: auto;
+	border-inline-start: 1px solid var(--arc-edge);
+	background: var(--arc-side);
+}
+.strip button {
+	position: relative;
+	padding: 10px 6px;
+	border: 0;
+	border-block-end: 1px solid var(--semantic-color-border-secondary);
+	background: none;
+	text-align: center;
+	overflow-wrap: anywhere;
+	color: var(--semantic-color-text-secondary);
+}
+.strip button:last-child {
+	margin-block-start: 14px;
+	border-block-start: 1px solid var(--semantic-color-border-secondary);
+}
+.strip button:only-child {
+	margin-block-start: 0;
+}
+.strip button:hover {
+	color: var(--semantic-color-text-primary);
+}
+.strip button[aria-pressed="true"] {
+	background: var(--semantic-color-background-surface);
+	color: var(--semantic-color-text-primary);
+	font-weight: 600;
+	box-shadow: inset 3px 0 var(--semantic-color-background-fill-primary);
+}
+.strip i {
+	display: block;
+	inline-size: fit-content;
+	min-inline-size: 10px;
+	margin: 3px auto 0;
+	padding: 0 4px;
+	border-radius: 8px;
+	font-style: normal;
+	font-size: 11px;
+	line-height: 16px;
+	background: var(--semantic-color-background-fill-primary);
+	color: #ffffff;
+}
+.panel {
+	inline-size: 260px;
+	box-sizing: border-box;
+	overflow-y: auto;
+	padding: 12px 14px 20px;
+	border-inline-start: 1px solid var(--arc-edge);
+	background: var(--semantic-color-background-surface);
+	animation: slide 0.24s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.side[data-over] .panel {
+	position: absolute;
+	z-index: 5;
+	inset-block: 0;
+	inset-inline-end: 78px;
+	box-shadow: -8px 0 24px rgb(20 30 45 / 14%);
+}
+.side[data-narrow] {
+	position: absolute;
+	z-index: 5;
+	inset: 0;
+	pointer-events: none;
+}
+.side[data-narrow] .panel {
+	inset-inline: 0;
+	inline-size: 100%;
+	border: 0;
+	pointer-events: auto;
+}
+@keyframes slide {
+	from {
+		transform: translateX(100%);
+	}
+}
+.panel h2,
+.panel h3 {
+	margin: 0;
+	font: var(--semantic-typography-ui-primary);
+	font-weight: 600;
+}
+.panel section > h3 {
+	margin: 20px 0 10px;
+	padding: 0 0 4px;
+	border-block-end: 1px solid var(--semantic-color-border-secondary);
+}
+.panel section > div + div {
+	margin-block-start: 16px;
+}
+.panel p {
+	margin: 12px 0 0;
+	color: var(--semantic-color-text-secondary);
+}
+.panel p[role="alert"] {
+	color: var(--semantic-color-text-negative);
+}
+.panel :is(input:not([type="checkbox"]), select) {
+	box-sizing: border-box;
+	padding: 4px 6px;
+	border: 1px solid var(--semantic-color-border-primary);
+	border-radius: 3px;
+	background: var(--semantic-color-background-surface);
+}
+.panel > input[type="search"] {
+	inline-size: 100%;
+	margin-block-end: 12px;
+}
+.setups {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: end;
+	gap: 6px;
+}
+.setups label {
+	flex: 1 1 140px;
+	min-inline-size: 0;
+	display: grid;
+	gap: 3px;
+	color: var(--semantic-color-text-secondary);
+}
+.setups select {
+	inline-size: 100%;
+	color: var(--semantic-color-text-primary);
+}
+.setups form {
+	flex: 1 1 100%;
+	display: flex;
+	gap: 6px;
+}
+.setups form input {
+	flex: 1;
+	min-inline-size: 0;
+}
+.setups p {
+	flex-basis: 100%;
+	margin: 0;
+}
+.setups button:not(.icon),
+.look > button,
+.reset {
+	padding: 4px 10px;
+	border: 1px solid var(--semantic-color-border-primary);
+	border-radius: 3px;
+	background: var(--semantic-color-background-surface);
+}
+.side button:disabled {
+	opacity: 0.4;
+	cursor: default;
+}
+.icon {
+	flex: none;
+	display: grid;
+	place-items: center;
+	inline-size: 28px;
+	block-size: 28px;
+	padding: 0;
+	border: 0;
+	background: none;
+}
+.head {
+	display: flex;
+	align-items: start;
+	justify-content: space-between;
+	gap: 8px;
+}
+.head h2 {
+	overflow-wrap: anywhere;
+}
+.look {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin-block: 10px 4px;
+}
+.pair {
+	display: flex;
+	margin: 0;
+	padding: 0;
+	border: 1px solid var(--semantic-color-border-primary);
+	border-radius: 3px;
+	overflow: clip;
+}
+.pair button {
+	padding: 4px 10px;
+	border: 0;
+	background: none;
+}
+.pair button[aria-pressed="true"] {
+	background: var(--semantic-color-background-fill-primary);
+	color: #ffffff;
+}
+.arrows {
+	flex: none;
+	display: flex;
+}
+.arrows button {
+	inline-size: 28px;
+	block-size: 28px;
+	padding: 0;
+	border: 0;
+	background: none;
+}
+.cards {
+	margin: 0 0 14px;
+	padding: 0;
+	list-style: none;
+}
+.cards + .cards {
+	padding-block-start: 10px;
+	border-block-start: 1px solid var(--semantic-color-border-secondary);
+}
+.cards li {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-block-size: 32px;
+}
+.cards input {
+	flex: none;
+	margin: 0;
+	accent-color: var(--semantic-color-background-fill-primary);
+}
+.cards li > button {
+	flex: 1;
+	min-inline-size: 0;
+	padding: 4px 0;
+	border: 0;
+	background: none;
+	text-align: start;
+	overflow-wrap: anywhere;
+}
+.cards li > button:hover {
+	text-decoration: underline;
+}
+.close {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: -12px -14px 12px;
+	padding: 6px 8px 6px 14px;
+	border-block-end: 1px solid var(--arc-edge);
+	background: var(--arc-head);
+}
+.close .strip {
+	flex: 1;
+	min-inline-size: 0;
+	flex-direction: row;
+	overflow: auto hidden;
+	border: 0;
+	background: none;
+}
+.close .strip button,
+.close .strip button:last-child {
+	margin: 0;
+	padding: 10px;
+	border: 0;
+	white-space: nowrap;
+}
+.close .strip button[aria-pressed="true"] {
+	box-shadow: inset 0 -3px var(--semantic-color-background-fill-primary);
+}
+.close .strip i {
+	display: inline-block;
+	margin: 0 0 0 5px;
+	text-align: center;
+}
+
+/* What is not as usual, beside the page's title. */
+.chips {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	margin-block: -4px;
+	font: var(--semantic-typography-ui-secondary);
+}
+.chips button {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	padding: 2px 8px;
+	border: 1px solid var(--semantic-color-background-fill-primary);
+	border-radius: 3px;
+	background: var(--semantic-color-background-surface);
+	color: var(--semantic-color-text-primary);
+}
+.chips svg {
+	inline-size: 11px;
+	block-size: 11px;
+}
+.chips button[data-plain] {
+	border-color: transparent;
+	background: none;
+	color: var(--semantic-color-text-information);
+}
+.chips button:hover {
+	text-decoration: underline;
+}
+
+/* The figure at each value of a setting. */
+.effect {
+	grid-column: 1 / -1;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 14px;
+	margin-block-start: 6px;
+}
+.effect small,
+.none {
+	font: var(--semantic-typography-ui-tertiary);
+	font-variant-numeric: tabular-nums;
+	color: var(--semantic-color-text-secondary);
+}
+.effect small {
+	text-align: end;
+}
+.none {
+	grid-column: 1 / -1;
+}
+.line {
+	position: relative;
+	block-size: 26px;
+	margin-inline: 6px;
+}
+.line svg {
+	position: absolute;
+	inset: 0;
+	inline-size: 100%;
+	block-size: 100%;
+	overflow: visible;
+}
+.line polyline {
+	fill: none;
+	stroke: var(--semantic-color-border-primary);
+	stroke-width: 1.25;
+	vector-effect: non-scaling-stroke;
+}
+/* Larger to press than to see. */
+.line button {
+	position: absolute;
+	inline-size: 16px;
+	block-size: 16px;
+	margin: -8px 0 0 -8px;
+	padding: 0;
+	border: 0;
+	background: none;
+}
+.line button::before {
+	content: "";
+	position: absolute;
+	inset: 4px;
+	box-sizing: border-box;
+	border: 1.5px solid var(--semantic-color-background-fill-primary);
+	border-radius: 50%;
+	background: var(--semantic-color-background-surface);
+}
+.line button[aria-pressed="true"]::before {
+	inset: 3px;
+	background: var(--semantic-color-background-fill-primary);
+}
+.line button:hover::before {
+	inset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+	.panel {
+		animation: none;
+	}
+}

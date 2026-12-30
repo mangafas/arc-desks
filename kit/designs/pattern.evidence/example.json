@@ -1,0 +1,50 @@
+{
+	"title": "Claims and evidence",
+	"slots": {
+		"claims": {
+			"title": "Claims",
+			"component": "claims",
+			"ask": {
+				"arc": "kit.template.garden",
+				"key": "illustrate",
+				"args": {
+					"view": "claims"
+				}
+			},
+			"options": {
+				"states": [
+					{
+						"id": "supported",
+						"label": "Supported",
+						"look": "plain"
+					},
+					{
+						"id": "disputed",
+						"label": "Disputed",
+						"look": "bad"
+					},
+					{
+						"id": "open",
+						"label": "Open",
+						"look": "hollow"
+					}
+				]
+			},
+			"sets": {
+				"claim": "id"
+			}
+		},
+		"sources": {
+			"title": "Sources",
+			"component": "reader",
+			"ask": {
+				"arc": "kit.template.garden",
+				"key": "illustrate",
+				"args": {
+					"view": "sources",
+					"id": "$claim"
+				}
+			}
+		}
+	}
+}

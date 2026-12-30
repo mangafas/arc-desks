@@ -1,0 +1,49 @@
+{
+	"title": "levers",
+	"note": "Made up: a garden",
+	"tiles": [
+		{
+			"title": "What if",
+			"note": "A calculation. Nothing is kept",
+			"component": "levers",
+			"data": [
+				{
+					"id": "rain",
+					"label": "Rain in a week",
+					"kind": "number",
+					"unit": "mm",
+					"min": 0,
+					"max": 40,
+					"step": 1,
+					"start": 12
+				},
+				{
+					"id": "sun",
+					"label": "Sun in a day",
+					"kind": "number",
+					"unit": "hours",
+					"min": 0,
+					"max": 16,
+					"step": 0.5,
+					"digits": 1,
+					"start": 8
+				}
+			],
+			"options": {
+				"presets": [
+					{
+						"label": "Dry spell",
+						"values": {
+							"rain": 0,
+							"sun": 14
+						}
+					}
+				]
+			},
+			"sets": {
+				"rain": "rain",
+				"sun": "sun"
+			}
+		}
+	]
+}

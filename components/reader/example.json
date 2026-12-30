@@ -1,0 +1,42 @@
+{
+	"title": "reader",
+	"note": "Made up: a garden",
+	"tiles": [
+		{
+			"title": "What the books say",
+			"note": "Marked: what is said of wet ground",
+			"component": "reader",
+			"data": {
+				"documents": [
+					{
+						"id": "trees",
+						"title": "Trees",
+						"note": "Made up, third printing",
+						"lines": [
+							"Alder grows by rivers.",
+							"It likes wet ground, and stands in water for weeks.",
+							"Its wood lasts under water."
+						]
+					},
+					{
+						"id": "herbs",
+						"title": "Herbs",
+						"lines": ["Dill is sown in spring.", "It dislikes wet ground."]
+					}
+				],
+				"marks": [
+					{
+						"doc": "trees",
+						"from": 2,
+						"to": 2
+					},
+					{
+						"doc": "herbs",
+						"from": 2,
+						"to": 2
+					}
+				]
+			}
+		}
+	]
+}

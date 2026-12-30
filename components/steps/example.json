@@ -1,0 +1,60 @@
+{
+	"title": "steps",
+	"note": "Made up: a garden",
+	"tiles": [
+		{
+			"title": "The north bed",
+			"component": "steps",
+			"data": [
+				{
+					"id": "dig",
+					"label": "Dig",
+					"state": "done",
+					"from": "Ada, 2 October"
+				},
+				{
+					"id": "feed",
+					"label": "Feed the soil",
+					"state": "done",
+					"note": "Two barrows of compost",
+					"from": "Bo, 4 October"
+				},
+				{
+					"id": "sow",
+					"label": "Sow",
+					"state": "stuck",
+					"note": "The ground is frozen"
+				},
+				{
+					"id": "water",
+					"label": "Water",
+					"state": "ahead"
+				}
+			],
+			"options": {
+				"states": [
+					{
+						"id": "done",
+						"label": "Done",
+						"look": "plain"
+					},
+					{
+						"id": "now",
+						"label": "Now",
+						"look": "hollow"
+					},
+					{
+						"id": "stuck",
+						"label": "Stuck",
+						"look": "bad"
+					},
+					{
+						"id": "ahead",
+						"label": "Still to come",
+						"look": "none"
+					}
+				]
+			}
+		}
+	]
+}

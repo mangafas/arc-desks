@@ -1,0 +1,31 @@
+{
+	"title": "Part",
+	"note": "Made up",
+	"tiles": [
+		{
+			"title": "What belongs to roses",
+			"component": "part",
+			"bare": true,
+			"wide": true,
+			"data": {
+				"title": "Roses",
+				"tiles": [
+					{
+						"title": "Roses",
+						"component": "figures",
+						"wide": true,
+						"data": [
+							{
+								"id": "h",
+								"label": "Height",
+								"value": 80,
+								"unit": "cm"
+							}
+						],
+						"options": {}
+					}
+				]
+			}
+		}
+	]
+}

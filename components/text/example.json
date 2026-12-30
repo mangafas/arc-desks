@@ -1,0 +1,12 @@
+{
+	"title": "text",
+	"note": "Made up: a garden",
+	"tiles": [
+		{
+			"title": "What stands out",
+			"component": "text",
+			"wide": true,
+			"data": "**The south bed is too dry.** It had 4 mm of rain in two weeks, and the others 11 mm or more.\n\n- Water it today\n- Move the ferns, which suffer first"
+		}
+	]
+}

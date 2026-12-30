@@ -1,0 +1,114 @@
+{
+	"title": "settings",
+	"note": "Made up: a garden",
+	"tiles": [
+		{
+			"title": "How it is worked out",
+			"note": "A calculation. Nothing is kept",
+			"component": "settings",
+			"wide": true,
+			"data": [
+				{
+					"id": "bed",
+					"label": "Bed",
+					"kind": "choice",
+					"start": "north",
+					"options": [
+						{
+							"id": "north",
+							"label": "North"
+						},
+						{
+							"id": "south",
+							"label": "South"
+						},
+						{
+							"id": "glass",
+							"label": "Glasshouse"
+						}
+					],
+					"category": "Bed"
+				},
+				{
+					"id": "rain",
+					"label": "Rain in a week",
+					"kind": "number",
+					"unit": "mm",
+					"min": 0,
+					"max": 40,
+					"step": 1,
+					"start": 12,
+					"category": "Weather",
+					"common": [5, 12, 20]
+				},
+				{
+					"id": "lost",
+					"label": "Lost to snails",
+					"kind": "number",
+					"unit": "%",
+					"scale": 100,
+					"min": 0,
+					"max": 0.9,
+					"step": 0.05,
+					"start": 0.2,
+					"help": "The share of young plants eaten before they are grown",
+					"category": "Losses",
+					"common": [0.1, 0.2, 0.4]
+				},
+				{
+					"id": "heat",
+					"label": "Heat needed",
+					"kind": "number",
+					"unit": "hours",
+					"min": 0,
+					"max": 900,
+					"step": 10,
+					"hint": "usual",
+					"help": "Empty uses what is usual for the plant",
+					"category": "Weather"
+				},
+				{
+					"id": "sown",
+					"label": "Sown on",
+					"kind": "date",
+					"start": "2026-04-12",
+					"from": "2026-02-01",
+					"to": "2026-07-31",
+					"category": "Bed"
+				},
+				{
+					"id": "cover",
+					"label": "Under a cover",
+					"kind": "switch",
+					"start": false,
+					"category": "Losses"
+				}
+			],
+			"options": {
+				"presets": [
+					{
+						"label": "Dry spring",
+						"values": {
+							"rain": 3,
+							"cover": true
+						}
+					},
+					{
+						"label": "Many snails",
+						"values": {
+							"lost": 0.6
+						}
+					}
+				]
+			},
+			"sets": {
+				"bed": "bed",
+				"rain": "rain",
+				"lost": "lost",
+				"heat": "heat",
+				"sown": "sown",
+				"cover": "cover"
+			}
+		}
+	]
+}

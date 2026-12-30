@@ -1,0 +1,304 @@
+/* Tables, rows, and the row that is chosen. No part scrolls: the page does, and the names of the columns stay. */
+.tables {
+	--cell: 6px 10px;
+	--line: var(--semantic-color-border-secondary);
+	--head: var(--arc-head, var(--semantic-color-background-surface));
+	display: grid;
+	grid-template-columns: minmax(168px, 16fr) minmax(0, 84fr);
+	align-items: start;
+	gap: 16px;
+	flex: 1 0 auto;
+	min-inline-size: 0;
+	font: var(--semantic-typography-ui-secondary);
+}
+.tables[data-row] {
+	grid-template-columns: minmax(168px, 16fr) minmax(0, 60fr) minmax(210px, 24fr);
+}
+.tables[data-narrow] {
+	grid-template-columns: minmax(0, 1fr);
+}
+.side {
+	position: sticky;
+	min-inline-size: 0;
+}
+.tables[data-narrow] .side {
+	position: static;
+}
+/* On a phone the chosen row stands over the others, or it would be a hundred rows further down. */
+.tables[data-narrow] .row {
+	order: -1;
+	padding-block-end: 12px;
+	border-block-end: 1px solid var(--line);
+}
+.side ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.list {
+	display: grid;
+	gap: 10px;
+}
+.search {
+	inline-size: 100%;
+}
+.group {
+	inline-size: 100%;
+	padding: 3px 6px;
+	border: 0;
+	font: inherit;
+	font-weight: 600;
+	text-align: start;
+	color: var(--semantic-color-text-secondary);
+	background: none;
+	cursor: pointer;
+}
+.name {
+	display: flex;
+	align-items: center;
+	inline-size: 100%;
+	min-block-size: 27px;
+	padding: 3px 6px;
+	border: 0;
+	border-radius: var(--semantic-dimension-radius-small);
+	font: inherit;
+	text-align: start;
+	color: inherit;
+	background: none;
+	cursor: pointer;
+}
+.name > span {
+	white-space: nowrap;
+}
+.name small {
+	margin-inline-start: auto;
+	padding-inline-start: 8px;
+	font: inherit;
+	font-variant-numeric: tabular-nums;
+	color: var(--semantic-color-text-secondary);
+}
+.name:hover:not(:disabled) {
+	background: var(--semantic-color-background-fill-ghost-hover);
+}
+.name[aria-current] {
+	color: #fff;
+	background: var(--semantic-color-background-fill-primary-information);
+}
+.name[aria-current] :is(small, i) {
+	color: #fff;
+}
+.name[aria-current] i {
+	outline: 1.5px solid #fff;
+}
+.name:disabled {
+	cursor: default;
+}
+.choose {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+.choose select {
+	flex: 1;
+	min-inline-size: 0;
+	padding: 6px;
+	border: 1px solid var(--semantic-color-border-primary);
+	border-radius: var(--semantic-dimension-radius-small);
+	font: inherit;
+	color: inherit;
+	background: var(--semantic-color-background-canvas);
+}
+.rows {
+	min-inline-size: 0;
+}
+.head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 12px;
+	padding-block-end: 8px;
+}
+.sql {
+	margin: 0;
+	padding: 8px 10px;
+	border: solid var(--line);
+	border-width: 1px 0;
+	font-family: var(--semantic-font-family-mono, ui-monospace, monospace);
+	font-size: 12px;
+	line-height: 17px;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	color: var(--semantic-color-text-secondary);
+	-webkit-user-select: text;
+	user-select: text;
+}
+.table {
+	inline-size: 100%;
+	border-collapse: separate;
+	border-spacing: 0;
+	table-layout: fixed;
+	font-size: 13px;
+	font-variant-numeric: tabular-nums;
+}
+.table thead {
+	position: sticky;
+	inset-block-start: 0;
+	z-index: 1;
+	background: linear-gradient(var(--head) 0 0) var(--semantic-color-background-canvas);
+}
+.table th {
+	padding: 6px 10px 2px;
+	text-align: start;
+	vertical-align: bottom;
+}
+.table thead td {
+	padding: 2px 6px 6px;
+	border-block-end: 1px solid var(--arc-edge, var(--line));
+}
+.sort {
+	padding: 0;
+	border: 0;
+	font: inherit;
+	font-weight: 600;
+	text-align: inherit;
+	color: var(--semantic-color-text-secondary);
+	background: none;
+	cursor: pointer;
+}
+.sort[data-help] {
+	text-decoration: underline dotted;
+	text-underline-offset: 3px;
+}
+.sort:disabled {
+	cursor: default;
+}
+.table [data-number] {
+	text-align: end;
+}
+.boxes {
+	display: flex;
+	gap: 4px;
+}
+.boxes input {
+	flex: 1;
+	inline-size: 0;
+	min-inline-size: 0;
+	padding: 3px 5px;
+	border: 1px solid var(--semantic-color-border-primary);
+	border-radius: 3px;
+	font: inherit;
+	font-size: 12px;
+	color: inherit;
+	background: var(--semantic-color-background-canvas);
+}
+.boxes input[aria-invalid] {
+	border-color: var(--semantic-color-text-negative);
+	outline: 1px solid var(--semantic-color-text-negative);
+}
+.table tbody td {
+	block-size: 30px;
+	box-sizing: border-box;
+	padding: 5px 10px;
+	border-block-end: 1px solid var(--line);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.table tbody tr {
+	cursor: pointer;
+	scroll-margin-block-start: 72px;
+}
+.table tbody tr:hover {
+	background: var(--semantic-color-background-fill-ghost-hover);
+}
+.table tbody tr[aria-selected="true"] {
+	background: var(--semantic-color-background-fill-ghost-information-active);
+	box-shadow: inset 3px 0 0 var(--semantic-color-background-fill-primary-information);
+}
+.table tbody tr:focus-visible {
+	outline: 2px solid var(--semantic-color-focus-ring);
+	outline-offset: -2px;
+}
+.table tbody .fold td {
+	padding: 0;
+	background: var(--semantic-color-background-fill-ghost-neutral-hover);
+}
+.fold button {
+	inline-size: 100%;
+	padding: 5px 10px;
+	border: 0;
+	font: inherit;
+	font-weight: 600;
+	text-align: start;
+	color: inherit;
+	background: none;
+	cursor: pointer;
+}
+.fold small {
+	margin-inline-start: 8px;
+	font: inherit;
+	font-weight: 400;
+	color: var(--semantic-color-text-secondary);
+}
+.table tbody .more,
+.table tbody .more:hover {
+	cursor: default;
+	background: none;
+}
+[data-late] > .table tbody {
+	opacity: 0.55;
+	transition: opacity 0.15s 0.2s;
+}
+.pages {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 10px;
+	padding-block: 8px;
+}
+.pages button[type="button"]:not([class]) {
+	min-inline-size: 26px;
+	padding: 3px 6px;
+	border: 0;
+	border-radius: var(--semantic-dimension-radius-small);
+	font: inherit;
+	color: var(--semantic-color-text-information);
+	background: none;
+	cursor: pointer;
+}
+.pages button[aria-current]:not([class]) {
+	font-weight: 600;
+	color: var(--semantic-color-text-primary);
+	background: var(--semantic-color-background-fill-ghost-neutral-active);
+}
+.row > header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	min-block-size: 28px;
+	padding-block-end: 8px;
+}
+.row h3 {
+	overflow-wrap: anywhere;
+}
+.row dl {
+	margin: 0 0 14px;
+	border-block-start: 1px solid var(--line);
+}
+.row dl > div {
+	display: grid;
+	grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+	gap: 8px;
+	padding: 5px 4px;
+	border-block-end: 1px solid var(--line);
+}
+.row dt {
+	color: var(--semantic-color-text-secondary);
+}
+.row dd {
+	margin: 0;
+	overflow-wrap: anywhere;
+	font-variant-numeric: tabular-nums;
+	-webkit-user-select: text;
+	user-select: text;
+}

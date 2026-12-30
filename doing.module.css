@@ -1,0 +1,84 @@
+.write,
+.once,
+.query {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	min-block-size: 0;
+	min-inline-size: 0;
+	font: var(--semantic-typography-ui-primary);
+}
+.query {
+	flex: 1;
+}
+.once {
+	flex: 1;
+	overflow: auto;
+}
+.box,
+.code {
+	flex: none;
+	box-sizing: border-box;
+	inline-size: 100%;
+	padding: 8px 10px;
+	resize: vertical;
+	font: inherit;
+	color: inherit;
+	border: 1px solid var(--arc-edge, var(--semantic-color-border-primary));
+	border-radius: var(--semantic-dimension-radius-small);
+	background: var(--semantic-color-background-canvas);
+}
+.code {
+	font-family: var(--semantic-font-family-code, ui-monospace, monospace);
+	font-size: 12px;
+	line-height: 1.5;
+}
+.box:focus-visible,
+.code:focus-visible {
+	outline: 2px solid var(--semantic-color-focus-ring);
+}
+.press {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+}
+.row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+}
+.row > button:last-child {
+	margin-inline-start: auto;
+}
+.row output[data-bad] {
+	color: var(--semantic-color-text-negative);
+}
+.said {
+	display: grid;
+	gap: 4px;
+	justify-items: start;
+	padding: 8px 10px;
+	border: 1px solid var(--arc-edge, var(--semantic-color-border-secondary));
+	border-radius: var(--semantic-dimension-radius-small);
+}
+.said header {
+	font: var(--semantic-typography-ui-secondary);
+}
+.said time {
+	color: var(--semantic-color-text-secondary);
+}
+.tag {
+	padding: 1px 6px;
+	border-radius: var(--semantic-dimension-radius-small);
+	background: var(--semantic-color-background-fill-ghost-neutral-active);
+}
+.talk {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	min-block-size: 0;
+	gap: 8px;
+}

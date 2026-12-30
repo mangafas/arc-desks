@@ -1,0 +1,17 @@
+{
+	"title": "diff",
+	"note": "Made up: a garden",
+	"tiles": [
+		{
+			"title": "The label on the alder",
+			"component": "diff",
+			"data": {
+				"before": "Alder. 410 cm.\nLikes wet ground.\nWater twice a week.",
+				"after": "Alder. 420 cm.\nLikes wet ground.\nPrune in winter."
+			},
+			"options": {
+				"names": ["Spring", "Autumn"]
+			}
+		}
+	]
+}

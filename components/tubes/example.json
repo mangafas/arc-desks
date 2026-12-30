@@ -1,0 +1,297 @@
+{
+	"title": "tubes",
+	"note": "Made up: a garden",
+	"tiles": [
+		{
+			"title": "Where the garden’s records come from",
+			"component": "tubes",
+			"wide": true,
+			"data": {
+				"sources": [
+					{
+						"id": "station",
+						"label": "Weather station"
+					},
+					{
+						"id": "diary",
+						"label": "Garden diary"
+					},
+					{
+						"id": "shop",
+						"label": "Seed shop"
+					}
+				],
+				"stops": [
+					{
+						"id": "rain",
+						"label": "Rain",
+						"rows": 214
+					},
+					{
+						"id": "sun",
+						"label": "Sunshine",
+						"rows": 213,
+						"trouble": "1 day missing"
+					},
+					{
+						"id": "plants",
+						"label": "Plantings",
+						"rows": 68
+					},
+					{
+						"id": "harvest",
+						"label": "Harvests",
+						"rows": 41
+					},
+					{
+						"id": "seeds",
+						"label": "Seeds",
+						"rows": 120
+					},
+					{
+						"id": "yield",
+						"label": "Harvest by bed",
+						"rows": 12
+					},
+					{
+						"id": "plan",
+						"label": "Next year’s plan",
+						"rows": 24
+					}
+				],
+				"links": [
+					{
+						"from": "station",
+						"to": "rain"
+					},
+					{
+						"from": "station",
+						"to": "sun"
+					},
+					{
+						"from": "diary",
+						"to": "plants"
+					},
+					{
+						"from": "diary",
+						"to": "harvest"
+					},
+					{
+						"from": "shop",
+						"to": "seeds"
+					},
+					{
+						"from": "rain",
+						"to": "yield"
+					},
+					{
+						"from": "harvest",
+						"to": "yield"
+					},
+					{
+						"from": "yield",
+						"to": "plan"
+					},
+					{
+						"from": "seeds",
+						"to": "plan"
+					}
+				],
+				"arrivals": [
+					{
+						"date": "2026-10-01",
+						"source": "station",
+						"stop": "rain",
+						"rows": 1
+					},
+					{
+						"date": "2026-10-01",
+						"source": "station",
+						"stop": "sun",
+						"rows": 1
+					},
+					{
+						"date": "2026-10-02",
+						"source": "station",
+						"stop": "rain",
+						"rows": 1
+					},
+					{
+						"date": "2026-10-02",
+						"source": "station",
+						"stop": "sun",
+						"rows": 1
+					},
+					{
+						"date": "2026-10-03",
+						"source": "station",
+						"stop": "rain",
+						"rows": 1
+					},
+					{
+						"date": "2026-10-03",
+						"source": "station",
+						"stop": "sun",
+						"rows": 1
+					},
+					{
+						"date": "2026-10-03",
+						"source": "diary",
+						"stop": "harvest",
+						"rows": 4
+					},
+					{
+						"date": "2026-10-04",
+						"source": "station",
+						"stop": "rain",
+						"rows": 1
+					},
+					{
+						"date": "2026-10-04",
+						"source": "station",
+						"stop": "sun",
+						"rows": 1
+					},
+					{
+						"date": "2026-10-05",
+						"source": "station",
+						"stop": "rain",
+						"rows": 1
+					},
+					{
+						"date": "2026-10-05",
+						"source": "station",
+						"stop": "sun",
+						"rows": 1
+					},
+					{
+						"date": "2026-10-05",
+						"source": "shop",
+						"stop": "seeds",
+						"rows": 6
+					},
+					{
+						"date": "2026-10-06",
+						"source": "station",
+						"stop": "rain",
+						"rows": 1
+					},
+					{
+						"date": "2026-10-06",
+						"source": "station",
+						"stop": "sun",
+						"rows": 1
+					},
+					{
+						"date": "2026-10-06",
+						"source": "diary",
+						"stop": "harvest",
+						"rows": 3
+					},
+					{
+						"date": "2026-10-07",
+						"source": "station",
+						"stop": "rain",
+						"rows": 1
+					},
+					{
+						"date": "2026-10-07",
+						"source": "station",
+						"stop": "sun",
+						"rows": 1
+					},
+					{
+						"date": "2026-10-08",
+						"source": "station",
+						"stop": "rain",
+						"rows": 1
+					},
+					{
+						"date": "2026-10-08",
+						"source": "station",
+						"stop": "sun",
+						"rows": 1
+					},
+					{
+						"date": "2026-10-09",
+						"source": "station",
+						"stop": "rain",
+						"rows": 1
+					},
+					{
+						"date": "2026-10-09",
+						"source": "diary",
+						"stop": "harvest",
+						"rows": 2
+					},
+					{
+						"date": "2026-10-10",
+						"source": "station",
+						"stop": "rain",
+						"rows": 1
+					},
+					{
+						"date": "2026-10-10",
+						"source": "station",
+						"stop": "sun",
+						"rows": 1
+					},
+					{
+						"date": "2026-10-11",
+						"source": "station",
+						"stop": "rain",
+						"rows": 1
+					},
+					{
+						"date": "2026-10-11",
+						"source": "station",
+						"stop": "sun",
+						"rows": 1
+					},
+					{
+						"date": "2026-10-12",
+						"source": "station",
+						"stop": "rain",
+						"rows": 1
+					},
+					{
+						"date": "2026-10-12",
+						"source": "station",
+						"stop": "sun",
+						"rows": 1
+					},
+					{
+						"date": "2026-10-12",
+						"source": "diary",
+						"stop": "harvest",
+						"rows": 1
+					},
+					{
+						"date": "2026-10-13",
+						"source": "station",
+						"stop": "rain",
+						"rows": 1
+					},
+					{
+						"date": "2026-10-13",
+						"source": "station",
+						"stop": "sun",
+						"rows": 1
+					},
+					{
+						"date": "2026-10-14",
+						"source": "station",
+						"stop": "rain",
+						"rows": 1
+					},
+					{
+						"date": "2026-10-14",
+						"source": "station",
+						"stop": "sun",
+						"rows": 1
+					}
+				]
+			}
+		}
+	]
+}

@@ -1,0 +1,1 @@
+Share {id,revision,page,tab?,held?,called?,note?,receipt?} with desk members. Use a zero-based page, a tab id, selected values keyed by the page’s sets, their optional display names, and a receipt from this desk. Ask kit focus to read it.

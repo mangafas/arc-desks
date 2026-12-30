@@ -1,0 +1,69 @@
+{
+	"title": "trace",
+	"note": "Made up: a garden",
+	"tiles": [
+		{
+			"title": "One round of watering",
+			"note": "Press a step to read it",
+			"component": "trace",
+			"wide": true,
+			"data": [
+				{
+					"id": "w",
+					"title": "Water the pots",
+					"kind": "round",
+					"from": 0,
+					"to": 95
+				},
+				{
+					"id": "f",
+					"parent": "w",
+					"title": "Fill the can",
+					"kind": "tap",
+					"from": 0,
+					"to": 30,
+					"output": "9 litres"
+				},
+				{
+					"id": "p",
+					"parent": "w",
+					"title": "Pour",
+					"kind": "hand",
+					"from": 30,
+					"to": 95
+				},
+				{
+					"id": "p1",
+					"parent": "p",
+					"title": "North pots",
+					"kind": "hand",
+					"from": 30,
+					"to": 55,
+					"note": "4 pots",
+					"output": "All wet"
+				},
+				{
+					"id": "p2",
+					"parent": "p",
+					"title": "South pots",
+					"kind": "hand",
+					"from": 58,
+					"to": 95,
+					"state": "failed",
+					"note": "2 of 5 pots",
+					"input": "What was left in the can",
+					"output": "The can ran dry"
+				}
+			],
+			"options": {
+				"states": [
+					{
+						"id": "failed",
+						"label": "Failed",
+						"look": "bad"
+					}
+				]
+			}
+		}
+	]
+}

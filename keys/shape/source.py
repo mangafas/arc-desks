@@ -1,0 +1,13 @@
+import json
+import os
+import subprocess
+
+
+def shape(arc):
+    """The board's own code, so a key and a screen never disagree."""
+    run = subprocess.run([os.environ["ARC_NODE"], "--disable-warning=ExperimentalWarning", os.environ["ARC_KIT_TOOL"], "shape", arc],
+                         capture_output=True, text=True, timeout=25)
+    if run.returncode:
+        lines = run.stderr.strip().splitlines()
+        raise SystemExit(next((line for line in lines if "Error" in line and ": " in line), "the kit's tool failed"))
+    return json.loads(run.stdout)

@@ -1,0 +1,44 @@
+{
+	"title": "Exception review",
+	"slots": {
+		"summary": {
+			"title": "Today",
+			"component": "figures",
+			"wide": true,
+			"ask": {
+				"arc": "kit.template.garden",
+				"key": "illustrate",
+				"args": {
+					"view": "summary"
+				}
+			}
+		},
+		"queue": {
+			"title": "Due today",
+			"note": "Answers last until you leave the page",
+			"component": "queue",
+			"ask": {
+				"arc": "kit.template.garden",
+				"key": "illustrate",
+				"args": {
+					"view": "queue"
+				}
+			},
+			"sets": {
+				"item": "ref"
+			}
+		},
+		"detail": {
+			"title": "Details",
+			"component": "record",
+			"ask": {
+				"arc": "kit.template.garden",
+				"key": "illustrate",
+				"args": {
+					"view": "plant",
+					"id": "$item"
+				}
+			}
+		}
+	}
+}

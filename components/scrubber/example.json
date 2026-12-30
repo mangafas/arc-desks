@@ -1,0 +1,47 @@
+{
+	"title": "scrubber",
+	"note": "Made up: a garden",
+	"tiles": [
+		{
+			"title": "Week",
+			"note": "Other tiles that ask for what it sets follow it",
+			"component": "scrubber",
+			"wide": true,
+			"data": [
+				{
+					"id": "w1",
+					"label": "Week 1",
+					"week": 1
+				},
+				{
+					"id": "w2",
+					"label": "Week 2",
+					"week": 2
+				},
+				{
+					"id": "w3",
+					"label": "Week 3",
+					"week": 3
+				},
+				{
+					"id": "w4",
+					"label": "Week 4",
+					"week": 4
+				},
+				{
+					"id": "w5",
+					"label": "Week 5",
+					"week": 5
+				},
+				{
+					"id": "w6",
+					"label": "Week 6",
+					"week": 6
+				}
+			],
+			"sets": {
+				"week": "week"
+			}
+		}
+	]
+}

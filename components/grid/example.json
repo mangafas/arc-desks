@@ -1,0 +1,107 @@
+{
+	"title": "grid",
+	"note": "Made up: a garden",
+	"tiles": [
+		{
+			"title": "Plants",
+			"component": "grid",
+			"wide": true,
+			"data": [
+				{
+					"id": "alder",
+					"name": "Alder",
+					"bed": "North",
+					"kind": "Tree",
+					"height": 420,
+					"planted": "2024-03-02",
+					"change": -4
+				},
+				{
+					"id": "birch",
+					"name": "Birch",
+					"bed": "North",
+					"kind": "Tree",
+					"height": 310,
+					"planted": "2024-04-11",
+					"change": 12
+				},
+				{
+					"id": "clover",
+					"name": "Clover",
+					"bed": "South",
+					"kind": "Herb",
+					"height": 18,
+					"planted": "2026-05-01",
+					"change": 3
+				},
+				{
+					"id": "dill",
+					"name": "Dill",
+					"bed": "South",
+					"kind": "Herb",
+					"height": 64,
+					"planted": "2026-04-20",
+					"change": null
+				},
+				{
+					"id": "fern",
+					"name": "Fern",
+					"bed": "Pots",
+					"kind": "Fern",
+					"height": 35,
+					"planted": "2025-09-14",
+					"change": 2
+				},
+				{
+					"id": "mint",
+					"name": "Mint",
+					"bed": "Pots",
+					"kind": "Herb",
+					"height": 41,
+					"planted": "2026-05-09",
+					"change": -6
+				}
+			],
+			"options": {
+				"toolbar": true,
+				"groups": ["bed", "kind"],
+				"view": {
+					"groupBy": ["bed"],
+					"sort": {
+						"column": "height",
+						"desc": true
+					}
+				},
+				"columns": [
+					{
+						"id": "name",
+						"label": "Plant"
+					},
+					{
+						"id": "kind",
+						"label": "Kind",
+						"kind": "tag"
+					},
+					{
+						"id": "height",
+						"label": "Height",
+						"unit": "cm",
+						"kind": "number"
+					},
+					{
+						"id": "change",
+						"label": "In a month",
+						"unit": "cm",
+						"signed": true,
+						"kind": "number"
+					},
+					{
+						"id": "planted",
+						"label": "Planted",
+						"kind": "date"
+					}
+				]
+			}
+		}
+	]
+}

@@ -1,0 +1,583 @@
+{
+	"title": "distribution",
+	"note": "Made up: a garden",
+	"tiles": [
+		{
+			"title": "How tall the herbs are",
+			"component": "distribution",
+			"wide": true,
+			"data": [
+				{
+					"id": "p1",
+					"height": 23
+				},
+				{
+					"id": "p2",
+					"height": 27
+				},
+				{
+					"id": "p3",
+					"height": 16
+				},
+				{
+					"id": "p4",
+					"height": 40
+				},
+				{
+					"id": "p5",
+					"height": 31
+				},
+				{
+					"id": "p6",
+					"height": 22
+				},
+				{
+					"id": "p7",
+					"height": 41
+				},
+				{
+					"id": "p8",
+					"height": 19
+				},
+				{
+					"id": "p9",
+					"height": 118
+				},
+				{
+					"id": "p10",
+					"height": 40
+				},
+				{
+					"id": "p11",
+					"height": 30
+				},
+				{
+					"id": "p12",
+					"height": 29
+				},
+				{
+					"id": "p13",
+					"height": 32
+				},
+				{
+					"id": "p14",
+					"height": 68
+				},
+				{
+					"id": "p15",
+					"height": 30
+				},
+				{
+					"id": "p16",
+					"height": 35
+				},
+				{
+					"id": "p17",
+					"height": 20
+				},
+				{
+					"id": "p18",
+					"height": 20
+				},
+				{
+					"id": "p19",
+					"height": 29
+				},
+				{
+					"id": "p20",
+					"height": 27
+				},
+				{
+					"id": "p21",
+					"height": 35
+				},
+				{
+					"id": "p22",
+					"height": 18
+				},
+				{
+					"id": "p23",
+					"height": 21
+				},
+				{
+					"id": "p24",
+					"height": 18
+				},
+				{
+					"id": "p25",
+					"height": 54
+				},
+				{
+					"id": "p26",
+					"height": 21
+				},
+				{
+					"id": "p27",
+					"height": 18
+				},
+				{
+					"id": "p28",
+					"height": 17
+				},
+				{
+					"id": "p29",
+					"height": 8
+				},
+				{
+					"id": "p30",
+					"height": 53
+				},
+				{
+					"id": "p31",
+					"height": 24
+				},
+				{
+					"id": "p32",
+					"height": 28
+				},
+				{
+					"id": "p33",
+					"height": 44
+				},
+				{
+					"id": "p34",
+					"height": 25
+				},
+				{
+					"id": "p35",
+					"height": 61
+				},
+				{
+					"id": "p36",
+					"height": 36
+				},
+				{
+					"id": "p37",
+					"height": 14
+				},
+				{
+					"id": "p38",
+					"height": 15
+				},
+				{
+					"id": "p39",
+					"height": 45
+				},
+				{
+					"id": "p40",
+					"height": 67
+				},
+				{
+					"id": "p41",
+					"height": 21
+				},
+				{
+					"id": "p42",
+					"height": 15
+				},
+				{
+					"id": "p43",
+					"height": 53
+				},
+				{
+					"id": "p44",
+					"height": 17
+				},
+				{
+					"id": "p45",
+					"height": 23
+				},
+				{
+					"id": "p46",
+					"height": 70
+				},
+				{
+					"id": "p47",
+					"height": 61
+				},
+				{
+					"id": "p48",
+					"height": 81
+				},
+				{
+					"id": "p49",
+					"height": 80
+				},
+				{
+					"id": "p50",
+					"height": 30
+				},
+				{
+					"id": "p51",
+					"height": 20
+				},
+				{
+					"id": "p52",
+					"height": 61
+				},
+				{
+					"id": "p53",
+					"height": 53
+				},
+				{
+					"id": "p54",
+					"height": 46
+				},
+				{
+					"id": "p55",
+					"height": 35
+				},
+				{
+					"id": "p56",
+					"height": 39
+				},
+				{
+					"id": "p57",
+					"height": 102
+				},
+				{
+					"id": "p58",
+					"height": 62
+				},
+				{
+					"id": "p59",
+					"height": 45
+				},
+				{
+					"id": "p60",
+					"height": 37
+				},
+				{
+					"id": "p61",
+					"height": 28
+				},
+				{
+					"id": "p62",
+					"height": 35
+				},
+				{
+					"id": "p63",
+					"height": 67
+				},
+				{
+					"id": "p64",
+					"height": 18
+				},
+				{
+					"id": "p65",
+					"height": 48
+				},
+				{
+					"id": "p66",
+					"height": 32
+				},
+				{
+					"id": "p67",
+					"height": 43
+				},
+				{
+					"id": "p68",
+					"height": 19
+				},
+				{
+					"id": "p69",
+					"height": 13
+				},
+				{
+					"id": "p70",
+					"height": 59
+				},
+				{
+					"id": "p71",
+					"height": 20
+				},
+				{
+					"id": "p72",
+					"height": 39
+				},
+				{
+					"id": "p73",
+					"height": 45
+				},
+				{
+					"id": "p74",
+					"height": 11
+				},
+				{
+					"id": "p75",
+					"height": 22
+				},
+				{
+					"id": "p76",
+					"height": 22
+				},
+				{
+					"id": "p77",
+					"height": 30
+				},
+				{
+					"id": "p78",
+					"height": 44
+				},
+				{
+					"id": "p79",
+					"height": 21
+				},
+				{
+					"id": "p80",
+					"height": 29
+				},
+				{
+					"id": "p81",
+					"height": 30
+				},
+				{
+					"id": "p82",
+					"height": 18
+				},
+				{
+					"id": "p83",
+					"height": 44
+				},
+				{
+					"id": "p84",
+					"height": 22
+				},
+				{
+					"id": "p85",
+					"height": 9
+				},
+				{
+					"id": "p86",
+					"height": 57
+				},
+				{
+					"id": "p87",
+					"height": 28
+				},
+				{
+					"id": "p88",
+					"height": 43
+				},
+				{
+					"id": "p89",
+					"height": 35
+				},
+				{
+					"id": "p90",
+					"height": 41
+				},
+				{
+					"id": "p91",
+					"height": 52
+				},
+				{
+					"id": "p92",
+					"height": 33
+				},
+				{
+					"id": "p93",
+					"height": 34
+				},
+				{
+					"id": "p94",
+					"height": 8
+				},
+				{
+					"id": "p95",
+					"height": 14
+				},
+				{
+					"id": "p96",
+					"height": 24
+				},
+				{
+					"id": "p97",
+					"height": 35
+				},
+				{
+					"id": "p98",
+					"height": 83
+				},
+				{
+					"id": "p99",
+					"height": 12
+				},
+				{
+					"id": "p100",
+					"height": 54
+				},
+				{
+					"id": "p101",
+					"height": 55
+				},
+				{
+					"id": "p102",
+					"height": 25
+				},
+				{
+					"id": "p103",
+					"height": 24
+				},
+				{
+					"id": "p104",
+					"height": 20
+				},
+				{
+					"id": "p105",
+					"height": 26
+				},
+				{
+					"id": "p106",
+					"height": 44
+				},
+				{
+					"id": "p107",
+					"height": 28
+				},
+				{
+					"id": "p108",
+					"height": 17
+				},
+				{
+					"id": "p109",
+					"height": 46
+				},
+				{
+					"id": "p110",
+					"height": 34
+				},
+				{
+					"id": "p111",
+					"height": 34
+				},
+				{
+					"id": "p112",
+					"height": 19
+				},
+				{
+					"id": "p113",
+					"height": 20
+				},
+				{
+					"id": "p114",
+					"height": 42
+				},
+				{
+					"id": "p115",
+					"height": 51
+				},
+				{
+					"id": "p116",
+					"height": 31
+				},
+				{
+					"id": "p117",
+					"height": 25
+				},
+				{
+					"id": "p118",
+					"height": 57
+				},
+				{
+					"id": "p119",
+					"height": 35
+				},
+				{
+					"id": "p120",
+					"height": 46
+				},
+				{
+					"id": "p121",
+					"height": 30
+				},
+				{
+					"id": "p122",
+					"height": 53
+				},
+				{
+					"id": "p123",
+					"height": 46
+				},
+				{
+					"id": "p124",
+					"height": 22
+				},
+				{
+					"id": "p125",
+					"height": 48
+				},
+				{
+					"id": "p126",
+					"height": 25
+				},
+				{
+					"id": "p127",
+					"height": 21
+				},
+				{
+					"id": "p128",
+					"height": 18
+				},
+				{
+					"id": "p129",
+					"height": 28
+				},
+				{
+					"id": "p130",
+					"height": 15
+				},
+				{
+					"id": "p131",
+					"height": 60
+				},
+				{
+					"id": "p132",
+					"height": 12
+				},
+				{
+					"id": "p133",
+					"height": 50
+				},
+				{
+					"id": "p134",
+					"height": 102
+				},
+				{
+					"id": "p135",
+					"height": 33
+				},
+				{
+					"id": "p136",
+					"height": 35
+				},
+				{
+					"id": "p137",
+					"height": 74
+				},
+				{
+					"id": "p138",
+					"height": 35
+				},
+				{
+					"id": "p139",
+					"height": 47
+				},
+				{
+					"id": "p140",
+					"height": 36
+				}
+			],
+			"options": {
+				"value": {
+					"id": "height",
+					"label": "Height",
+					"unit": "cm",
+					"kind": "number"
+				},
+				"each": "herb",
+				"cut": 0.9
+			}
+		}
+	]
+}

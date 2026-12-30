@@ -1,0 +1,14 @@
+{
+	"title": "Words",
+	"note": "Made up: with `ask`, another tile would look for them",
+	"tiles": [
+		{
+			"title": "Look for",
+			"component": "words",
+			"wide": true,
+			"data": [{ "id": "1", "words": "late frost" }],
+			"options": { "hint": "Words to look for" },
+			"sets": { "words": "words" }
+		}
+	]
+}

@@ -1,0 +1,48 @@
+{
+	"title": "record",
+	"note": "Made up: a garden",
+	"tiles": [
+		{
+			"title": "Mint",
+			"component": "record",
+			"data": [
+				{
+					"id": "bed",
+					"section": "Where it stands",
+					"label": "Bed",
+					"value": "Pots"
+				},
+				{
+					"id": "planted",
+					"section": "Where it stands",
+					"label": "Planted",
+					"value": "2026-05-09",
+					"kind": "date"
+				},
+				{
+					"id": "height",
+					"section": "Now",
+					"label": "Height",
+					"value": 41,
+					"kind": "number",
+					"unit": "cm"
+				},
+				{
+					"id": "month",
+					"section": "Now",
+					"label": "In a month",
+					"value": -6,
+					"kind": "number",
+					"unit": "cm",
+					"signed": true
+				},
+				{
+					"id": "fed",
+					"section": "Now",
+					"label": "Last fed",
+					"value": null
+				}
+			]
+		}
+	]
+}

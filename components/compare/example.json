@@ -1,0 +1,68 @@
+{
+	"title": "compare",
+	"note": "Made up: a garden",
+	"tiles": [
+		{
+			"title": "Ways to water",
+			"component": "compare",
+			"wide": true,
+			"data": [
+				{
+					"id": "can",
+					"label": "By hand",
+					"note": "as now",
+					"cost": 0,
+					"hours": 5,
+					"water": 90,
+					"away": "no"
+				},
+				{
+					"id": "hose",
+					"label": "Drip hose",
+					"cost": 60,
+					"hours": 1,
+					"water": 40,
+					"away": "yes"
+				},
+				{
+					"id": "spray",
+					"label": "Sprinkler",
+					"cost": 35,
+					"hours": 0.5,
+					"water": 150,
+					"away": "yes"
+				}
+			],
+			"options": {
+				"criteria": [
+					{
+						"id": "cost",
+						"label": "Cost",
+						"unit": "euros",
+						"kind": "number",
+						"better": "low"
+					},
+					{
+						"id": "hours",
+						"label": "Work in a week",
+						"unit": "hours",
+						"kind": "number",
+						"digits": 1,
+						"better": "low"
+					},
+					{
+						"id": "water",
+						"label": "Water in a week",
+						"unit": "litres",
+						"kind": "number",
+						"better": "low"
+					},
+					{
+						"id": "away",
+						"label": "Works while away"
+					}
+				]
+			}
+		}
+	]
+}

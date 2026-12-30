@@ -1,0 +1,87 @@
+{
+	"title": "treemap",
+	"note": "Made up: a garden",
+	"tiles": [
+		{
+			"title": "Room by kind",
+			"note": "Shade: change since spring",
+			"component": "treemap",
+			"wide": true,
+			"data": [
+				{
+					"id": "alder",
+					"name": "Alder",
+					"group": "Trees",
+					"area": 42,
+					"change": -12
+				},
+				{
+					"id": "birch",
+					"name": "Birch",
+					"group": "Trees",
+					"area": 31,
+					"change": 3
+				},
+				{
+					"id": "oak",
+					"name": "Oak",
+					"group": "Trees",
+					"area": 58,
+					"change": 1
+				},
+				{
+					"id": "clover",
+					"name": "Clover",
+					"group": "Herbs",
+					"area": 10,
+					"change": -1
+				},
+				{
+					"id": "dill",
+					"name": "Dill",
+					"group": "Herbs",
+					"area": 14,
+					"change": 9
+				},
+				{
+					"id": "mint",
+					"name": "Mint",
+					"group": "Herbs",
+					"area": 22,
+					"change": 15
+				},
+				{
+					"id": "lady fern",
+					"name": "Lady fern",
+					"group": "Ferns",
+					"area": 12,
+					"change": 0
+				},
+				{
+					"id": "hart's tongue",
+					"name": "Hart's tongue",
+					"group": "Ferns",
+					"area": 7,
+					"change": -4
+				}
+			],
+			"options": {
+				"name": "name",
+				"group": "group",
+				"size": {
+					"id": "area",
+					"label": "Area",
+					"kind": "number",
+					"unit": "m²"
+				},
+				"tone": {
+					"id": "change",
+					"label": "Change",
+					"kind": "number",
+					"unit": "%",
+					"signed": true
+				}
+			}
+		}
+	]
+}

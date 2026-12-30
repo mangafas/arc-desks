@@ -1,0 +1,28 @@
+{
+	"title": "members",
+	"note": "Made up: a garden",
+	"tiles": [
+		{
+			"title": "What fills each bed",
+			"component": "members",
+			"wide": true,
+			"data": [
+				{ "id": "rose", "plant": "Rose", "bed": "North", "room": 22, "up": 20, "limit": 50, "odd": null },
+				{ "id": "mint", "plant": "Mint", "bed": "North", "room": 19, "up": 19, "limit": 50, "odd": "Spreading" },
+				{ "id": "sage", "plant": "Sage", "bed": "North", "room": 14, "up": 6, "limit": 50, "odd": null },
+				{ "id": "bean", "plant": "Bean", "bed": "South", "room": 24, "up": 18, "limit": 60, "odd": null },
+				{ "id": "kale", "plant": "Kale", "bed": "South", "room": 11, "up": 0, "limit": 60, "odd": "Not up yet" },
+				{ "id": "leek", "plant": "Leek", "bed": "Pots", "room": 7, "up": 7, "limit": null, "odd": null }
+			],
+			"options": {
+				"name": "plant",
+				"group": "bed",
+				"size": { "id": "room", "label": "Room", "unit": "m²" },
+				"filled": { "id": "up", "label": "Planted", "unit": "m²" },
+				"rest": "Still bare",
+				"limit": "limit",
+				"mark": { "id": "odd", "label": "Look at" }
+			}
+		}
+	]
+}

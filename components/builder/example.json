@@ -1,0 +1,14 @@
+{
+	"title": "Desk builder",
+	"full": true,
+	"layout": { "gap": 0, "columns": "1fr", "rows": "1fr", "areas": ["builder"] },
+	"tiles": [
+		{
+			"title": "Desk builder",
+			"component": "builder",
+			"area": "builder",
+			"bare": true,
+			"ask": { "arc": "kit", "key": "desks" }
+		}
+	]
+}

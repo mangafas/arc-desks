@@ -1,0 +1,23 @@
+{
+	"name": "arc-roam-plugin",
+	"version": "0.1.0",
+	"type": "module",
+	"exports": {
+		"./contract": "./contract.ts"
+	},
+	"peerDependencies": {
+		"@earendil-works/pi-roam": "^1.11.0"
+	},
+	"dependencies": {
+		"@earendil-works/pi-schema": "1.11.0",
+		"ag-grid-community": "36.3.0"
+	},
+	"description": "Boards over an Arc world: people and agents ask arcs for keys and pin the receipts.",
+	"license": "MIT",
+	"keywords": [
+		"pi-roam-plugin"
+	],
+	"devDependencies": {
+		"@earendil-works/pi-roam": "1.11.0"
+	}
+}

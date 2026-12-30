@@ -1,0 +1,49 @@
+{
+	"title": "bridge",
+	"note": "Made up: a garden",
+	"tiles": [
+		{
+			"title": "Plants since last week",
+			"component": "bridge",
+			"data": [
+				{
+					"id": "before",
+					"label": "Before",
+					"value": 208,
+					"total": true
+				},
+				{
+					"id": "sown",
+					"label": "Sown",
+					"value": 14
+				},
+				{
+					"id": "bought",
+					"label": "Bought",
+					"value": 5
+				},
+				{
+					"id": "frost",
+					"label": "Frost",
+					"value": -9
+				},
+				{
+					"id": "eaten",
+					"label": "Eaten",
+					"value": -4
+				},
+				{
+					"id": "now",
+					"label": "Now",
+					"value": 214,
+					"total": true
+				}
+			],
+			"options": {
+				"value": {
+					"kind": "number"
+				}
+			}
+		}
+	]
+}

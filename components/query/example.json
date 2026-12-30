@@ -1,0 +1,19 @@
+{
+	"title": "Query",
+	"tiles": [
+		{
+			"title": "Runs",
+			"component": "query",
+			"wide": true,
+			"ask": { "arc": "work", "key": "workTable" },
+			"options": {
+				"queries": [
+					{
+						"label": "By state",
+						"source": "select state, count(*) as runs from runs group by state order by 2 desc"
+					}
+				]
+			}
+		}
+	]
+}

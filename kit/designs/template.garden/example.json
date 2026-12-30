@@ -1,0 +1,27 @@
+{
+	"title": "Community garden",
+	"note": "Invented records · 14 October 2026",
+	"full": true,
+	"tabs": [
+		{
+			"id": "rounds",
+			"title": "Rounds",
+			"pattern": "kit.pattern.review"
+		},
+		{
+			"id": "plants",
+			"title": "Plants",
+			"pattern": "kit.pattern.detail",
+			"bind": {
+				"detail": {
+					"title": "Planting record"
+				}
+			}
+		},
+		{
+			"id": "notes",
+			"title": "Field notes",
+			"pattern": "kit.pattern.evidence"
+		}
+	]
+}

@@ -1,0 +1,60 @@
+{
+	"title": "filters",
+	"note": "Made up: a garden",
+	"tiles": [
+		{
+			"title": "Show",
+			"note": "Other tiles that ask for what it sets are narrowed by it",
+			"component": "filters",
+			"wide": true,
+			"data": [
+				{
+					"id": "alder",
+					"name": "Alder",
+					"bed": "North",
+					"kind": "Tree"
+				},
+				{
+					"id": "birch",
+					"name": "Birch",
+					"bed": "North",
+					"kind": "Tree"
+				},
+				{
+					"id": "clover",
+					"name": "Clover",
+					"bed": "South",
+					"kind": "Herb"
+				},
+				{
+					"id": "dill",
+					"name": "Dill",
+					"bed": "South",
+					"kind": "Herb"
+				},
+				{
+					"id": "fern",
+					"name": "Fern",
+					"bed": "Pots",
+					"kind": "Fern"
+				}
+			],
+			"options": {
+				"filters": [
+					{
+						"id": "bed",
+						"label": "Bed"
+					},
+					{
+						"id": "kind",
+						"label": "Kind"
+					}
+				]
+			},
+			"sets": {
+				"bed": "bed",
+				"kind": "kind"
+			}
+		}
+	]
+}

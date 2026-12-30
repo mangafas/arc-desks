@@ -1,0 +1,634 @@
+/* The page is darker than what stands on it, the bar beside it darker again, and every edge is seen. In the dark the
+   other way round. Components read --arc-edge and --arc-head; without a board around them they have Roam's own. */
+.frame {
+	--arc-page: light-dark(oklch(94.5% 0 0), oklch(17% 0 0));
+	--arc-side: light-dark(oklch(90.5% 0 0), oklch(26% 0 0));
+	--arc-head: light-dark(oklch(94.5% 0 0), oklch(29% 0 0));
+	--arc-edge: light-dark(oklch(80% 0 0), oklch(40% 0 0));
+	position: relative;
+	block-size: 100%;
+	container-type: inline-size;
+	background: var(--arc-page);
+}
+/* `light` in sidebar.json: the same shades however the computer is set. Orange is for what is wrong, never a series. */
+.frame[data-light],
+.frame[data-light] [data-work] {
+	color-scheme: light;
+	--arc-page: #e3e7ed;
+	--arc-side: #d3d9e1;
+	--arc-head: #eef1f5;
+	--arc-edge: #a3adbb;
+	--semantic-color-text-primary: #1c2430;
+	--semantic-color-text-secondary: #4a5463;
+	--semantic-color-text-information: #2563c9;
+	--semantic-color-text-negative: #b04e0c;
+	--semantic-color-border-primary: #768090;
+	--semantic-color-border-secondary: #d9dee5;
+	--semantic-color-background-canvas: #ffffff;
+	--semantic-color-background-surface: #ffffff;
+	--semantic-color-background-fill-primary: #2563c9;
+	--semantic-color-background-fill-primary-hover: #1d4a94;
+	--semantic-color-background-fill-primary-active: #1d4a94;
+	--semantic-color-background-fill-primary-information: #2563c9;
+	--semantic-color-focus-ring: #2563c9;
+}
+/* A desk with areas is green and cream around its pages, and in those that are in front of the work (`warm`). */
+.frame[data-areas] {
+	--arc-page: #fafaf7;
+	--arc-side: #fafaf7;
+	--arc-head: #e4e9df;
+	--arc-edge: #a9b1a8;
+	--semantic-color-text-primary: #202822;
+	--semantic-color-text-secondary: #5a625c;
+	--semantic-color-text-information: #17624d;
+	--semantic-color-border-primary: #7a837c;
+	--semantic-color-border-secondary: #d8dcd5;
+	--semantic-color-background-fill-primary: #17624d;
+	--semantic-color-background-fill-primary-hover: #0f4c3b;
+	--semantic-color-background-fill-primary-active: #0f4c3b;
+	--semantic-color-background-fill-primary-information: #17624d;
+	--semantic-color-focus-ring: #17624d;
+}
+.frame[data-areas] [data-arc-tile] > [data-kit="panel"] > header {
+	margin: calc(-1 * var(--semantic-dimension-space-padding-large))
+		calc(-1 * var(--semantic-dimension-space-padding-large)) var(--semantic-dimension-space-gap-small);
+	padding: 7px var(--semantic-dimension-space-padding-large);
+	border-block-end: 1px solid var(--arc-edge);
+	border-radius: var(--semantic-dimension-radius-medium) var(--semantic-dimension-radius-medium) 0 0;
+	background: var(--arc-head);
+}
+.inside {
+	display: flex;
+	block-size: 100%;
+}
+.inside > :last-child {
+	flex: 1;
+	min-inline-size: 0;
+	min-block-size: 0;
+}
+.board {
+	block-size: 100%;
+	box-sizing: border-box;
+	overflow: auto;
+	scrollbar-gutter: stable;
+	padding: var(--semantic-dimension-space-padding-large);
+	container-type: inline-size;
+	color: var(--semantic-color-text-primary);
+}
+.columns {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--semantic-dimension-space-gap-large);
+	align-items: start;
+}
+@container (min-width: 900px) {
+	.columns {
+		grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+	}
+}
+.stack {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--semantic-dimension-space-gap-medium);
+}
+.trail,
+.keys,
+.foot {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-x-small);
+}
+.trail {
+	margin-block-end: var(--semantic-dimension-space-gap-medium);
+}
+.card {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--semantic-dimension-space-gap-medium);
+	padding: var(--semantic-dimension-space-padding-large);
+	border: 1px solid var(--arc-edge, var(--semantic-color-border-secondary));
+	border-radius: var(--semantic-dimension-radius-large);
+	background: var(--semantic-color-background-surface);
+}
+.title {
+	margin: 0;
+	font: var(--semantic-typography-heading-app-6);
+	overflow-wrap: anywhere;
+}
+.quiet {
+	margin: 0;
+	font: var(--semantic-typography-ui-secondary);
+	color: var(--semantic-color-text-secondary);
+}
+.foot {
+	justify-content: space-between;
+}
+.text {
+	white-space: pre-wrap;
+}
+.tiles {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+	gap: var(--semantic-dimension-space-gap-medium);
+}
+.tile strong {
+	display: block;
+	font-size: 26px;
+	line-height: 1.25;
+	font-weight: 600;
+	overflow-wrap: anywhere;
+}
+.tile strong.words {
+	font-size: 17px;
+	line-height: 32px;
+}
+.chart {
+	position: relative;
+	block-size: 200px;
+	margin-block-start: 44px;
+	padding-inline-start: 40px;
+}
+.plot {
+	position: relative;
+	block-size: 172px;
+	display: flex;
+	border-block-end: 1px solid var(--semantic-color-border-primary);
+}
+.grid {
+	position: absolute;
+	inset-inline: 0;
+	border-block-start: 1px solid var(--semantic-color-border-secondary);
+	pointer-events: none;
+}
+.grid span {
+	position: absolute;
+	inset-inline-end: calc(100% + 8px);
+	transform: translateY(-50%);
+	font: var(--semantic-typography-ui-tertiary);
+	color: var(--semantic-color-text-secondary);
+}
+.band {
+	position: relative;
+	flex: 1 1 0;
+	min-inline-size: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+}
+button.band {
+	cursor: pointer;
+}
+.band:focus-visible {
+	outline: 2px solid var(--semantic-color-focus-ring);
+}
+.bar {
+	position: absolute;
+	inset-block-end: 0;
+	inset-inline: 0;
+	margin-inline: auto;
+	inline-size: min(24px, calc(100% - 2px));
+	border-radius: 4px 4px 0 0;
+	background: var(--semantic-color-background-fill-primary-information);
+	transition: block-size 0.2s;
+}
+.band:hover .bar,
+.band:focus-visible .bar {
+	background: var(--semantic-color-background-fill-primary-information-active);
+}
+.tick {
+	position: absolute;
+	inset-block-start: calc(100% + 6px);
+	inset-inline: -8px;
+	text-align: center;
+	white-space: nowrap;
+	font: var(--semantic-typography-ui-tertiary);
+	color: var(--semantic-color-text-secondary);
+}
+.peak {
+	position: absolute;
+	inset-inline: -8px;
+	text-align: center;
+	font: var(--semantic-typography-ui-secondary);
+}
+.tip {
+	position: absolute;
+	z-index: 2;
+	inset-block-end: calc(100% + 6px);
+	inset-inline-start: 50%;
+	transform: translateX(-50%);
+	display: none;
+	padding: 6px 10px;
+	white-space: nowrap;
+	text-align: start;
+	font: var(--semantic-typography-ui-secondary);
+	border: 1px solid var(--semantic-color-border-secondary);
+	border-radius: var(--semantic-dimension-radius-small);
+	background: var(--semantic-color-background-surface);
+	pointer-events: none;
+}
+.tip.start {
+	inset-inline-start: 0;
+	transform: none;
+}
+.tip.end {
+	inset-inline: auto 0;
+	transform: none;
+}
+.band:hover .tip,
+.band:focus-visible .tip {
+	display: block;
+}
+.number {
+	text-align: end;
+	font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: reduce) {
+	.bar {
+		transition: none;
+	}
+}
+
+/* A page: tiles two across, one across where there is no room */
+.page {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--semantic-dimension-space-gap-medium);
+}
+.page > p,
+.page > [data-kit-state],
+.wide {
+	grid-column: 1 / -1;
+}
+.half,
+.wide {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	min-inline-size: 0;
+}
+@container (max-width: 760px) {
+	.page {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+/* A page that is the whole window. It has the window's height, and scrolls only where its tiles need more. */
+.whole {
+	block-size: 100%;
+	display: flex;
+	flex-direction: column;
+	container-type: inline-size;
+	color: var(--semantic-color-text-primary);
+}
+.whole > .strip {
+	flex: none;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	border-block-end: 1px solid var(--semantic-color-border-secondary);
+}
+.whole .trail {
+	margin: 0;
+}
+.whole > .view {
+	flex: 1;
+	min-block-size: 0;
+}
+.full {
+	block-size: 100%;
+	box-sizing: border-box;
+	overflow: auto;
+	scrollbar-gutter: stable;
+	align-content: start;
+	gap: var(--gap, var(--semantic-dimension-space-gap-medium));
+	padding: var(--gap, var(--semantic-dimension-space-gap-medium));
+}
+/* How tall a tile is: --limit is its size. Beside a taller one, a drawing takes the room there is. Only a chat scrolls. */
+.drawn,
+.held,
+.free {
+	display: flex;
+	flex-direction: column;
+	min-inline-size: 0;
+}
+.drawn {
+	flex: 1 0 var(--limit);
+}
+.held {
+	max-block-size: var(--limit);
+}
+.free {
+	--grow: 1;
+}
+
+/* A page's own layout. Where there is no room for it, its tiles go one under another. */
+@container (min-width: 761px) {
+	.laid {
+		gap: var(--gap, var(--semantic-dimension-space-gap-medium));
+		grid-template-columns: var(--columns);
+		grid-template-rows: var(--rows);
+		grid-template-areas: var(--areas);
+	}
+	.laid > [data-arc-tile] {
+		grid-area: var(--area);
+	}
+	/* In the whole window a tile has the height of its area. One that needs more makes its row taller. */
+	.full.laid {
+		align-content: stretch;
+	}
+	.full.laid > [data-arc-tile] {
+		grid-template-rows: minmax(min-content, 1fr);
+	}
+	.full.laid > [data-arc-tile] > * {
+		min-block-size: var(--least, 0);
+	}
+	.full.laid > [data-arc-room="held"] {
+		grid-template-rows: minmax(0, 1fr);
+		min-block-size: var(--least, 0);
+	}
+	/* A drawing takes the room of its row, and never less than it can be read in. In a row that is `auto` it has its size. */
+	.full.laid > [data-arc-room="drawn"]:not([data-arc-auto]) .drawn {
+		flex-basis: min(var(--limit), 200px);
+	}
+	.full.laid .held {
+		flex: 1 1 auto;
+		min-block-size: 0;
+		max-block-size: none;
+	}
+	.full.laid .free {
+		flex: 1 0 auto;
+	}
+}
+/* A page with tabs: its name, the tabs, what stays, then the open tab. */
+.desk {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-medium);
+	min-inline-size: 0;
+}
+.desk > .page[hidden] {
+	display: none;
+}
+.fills {
+	block-size: 100%;
+	box-sizing: border-box;
+	overflow: auto;
+	scrollbar-gutter: stable;
+	padding: var(--semantic-dimension-space-gap-medium);
+}
+.fills > * {
+	flex: none;
+}
+.fills > .full {
+	padding: 0;
+	block-size: auto;
+	overflow: visible;
+}
+.named {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0 var(--semantic-dimension-space-gap-medium);
+}
+/* With room, only the open tab scrolls, so that what is above it stays. */
+@container (min-width: 761px) {
+	.fills {
+		overflow: hidden;
+		scrollbar-gutter: auto;
+	}
+	/* As wide as what is under them, which leaves room for a scroll bar. */
+	.fills > [data-kit="tabs"][data-wide] {
+		overflow: auto;
+		scrollbar-width: auto;
+		scrollbar-gutter: stable;
+	}
+	.fills > .full {
+		flex: 1 1 0;
+		min-block-size: 0;
+		overflow: auto;
+		scrollbar-gutter: stable;
+	}
+}
+.bare {
+	display: flex;
+	flex-direction: column;
+	min-block-size: 0;
+	min-inline-size: 0;
+}
+
+/* A page in the whole window, with the panel of its settings at the right */
+.sided {
+	position: relative;
+	display: flex;
+	block-size: 100%;
+	min-inline-size: 0;
+}
+.sided > .desk {
+	flex: 1;
+	container-type: inline-size;
+}
+.beside {
+	flex: none;
+	display: flex;
+	min-inline-size: 78px;
+	border-inline-start: 1px solid var(--arc-edge);
+	background: var(--arc-side);
+}
+.beside:has([data-arc-strip], [data-arc-panel]) {
+	border: 0;
+}
+.sided[data-narrow] > .beside {
+	min-inline-size: 0;
+	border: 0;
+}
+.beside > * {
+	max-block-size: none;
+}
+.beside[data-wrong] {
+	inline-size: 260px;
+	padding: 12px;
+	background: var(--semantic-color-background-surface);
+}
+[data-arc-tile][data-lit],
+[data-arc-tile][data-picked] {
+	outline: 2px solid var(--semantic-color-background-fill-primary);
+	outline-offset: -2px;
+	border-radius: var(--semantic-dimension-radius-medium);
+}
+[data-arc-tile][data-lit] {
+	outline-style: dashed;
+}
+/* The figures of before, until those of the new setting are here. A quick answer never dims them. */
+[data-stale] {
+	opacity: 0.5;
+	transition: opacity 0.15s 0.2s;
+}
+
+/* The one way to a page's keys, sources and pin */
+.switch {
+	position: absolute;
+	z-index: 3;
+	inset-block-end: 6px;
+	inset-inline-end: 6px;
+	padding: 1px 5px;
+	border: 0;
+	border-radius: var(--semantic-dimension-radius-small);
+	font: var(--semantic-typography-ui-tertiary);
+	color: var(--semantic-color-text-secondary);
+	background: none;
+	opacity: 0.45;
+	cursor: pointer;
+}
+.switch:hover,
+.switch:focus-visible,
+.switch[aria-pressed="true"] {
+	opacity: 1;
+	background: var(--semantic-color-background-fill-ghost-neutral-active);
+}
+
+/* The world's pages, beside the open one; above it where there is no room beside */
+.side {
+	flex: none;
+	box-sizing: border-box;
+	inline-size: 208px;
+	overflow: auto;
+	padding: 14px 10px;
+	color: var(--semantic-color-text-primary);
+	border-inline-end: 1px solid var(--arc-edge);
+	background: var(--arc-side);
+}
+.side h1,
+.side h2 {
+	margin: 0;
+	padding-inline: 8px;
+	font: var(--semantic-typography-ui-secondary);
+	font-weight: 600;
+}
+.side h1 {
+	font: var(--semantic-typography-heading-app-6);
+	padding-block-end: 10px;
+}
+.side h2 {
+	padding-block: 14px 4px;
+	color: var(--semantic-color-text-secondary);
+}
+.side ul {
+	display: grid;
+	gap: 2px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.side button {
+	inline-size: 100%;
+	padding: 6px 8px;
+	border: 0;
+	border-radius: var(--semantic-dimension-radius-small);
+	font: var(--semantic-typography-ui-primary);
+	color: inherit;
+	text-align: start;
+	background: none;
+	cursor: pointer;
+}
+.side .share {
+	padding: 14px 8px 0;
+}
+.side .share button {
+	inline-size: auto;
+}
+.side button:hover {
+	background: var(--semantic-color-background-fill-ghost-neutral-hover);
+}
+.side button:focus-visible {
+	outline: 2px solid var(--semantic-color-focus-ring);
+}
+.side button[aria-current] {
+	font-weight: 600;
+	background: var(--semantic-color-background-canvas);
+	box-shadow: inset 3px 0 0 var(--semantic-color-background-fill-primary-information);
+}
+.frame[data-light] .side ul button[aria-current] {
+	color: #ffffff;
+	background: #2563c9;
+}
+.side ul button {
+	display: flex;
+	justify-content: space-between;
+	gap: 8px;
+}
+.side ul button span {
+	font-variant-numeric: tabular-nums;
+}
+.search {
+	padding: 0 8px 10px;
+}
+.search label {
+	display: grid;
+	gap: 3px;
+	font: var(--semantic-typography-ui-secondary);
+}
+.search input {
+	box-sizing: border-box;
+	inline-size: 100%;
+	block-size: 30px;
+	padding-inline: 8px;
+	border: 1px solid var(--semantic-color-border-primary);
+	border-radius: var(--semantic-dimension-radius-small);
+	font: inherit;
+	color: inherit;
+	background: var(--semantic-color-background-canvas);
+}
+.found {
+	position: fixed;
+	inset: auto;
+	box-sizing: border-box;
+	inline-size: 320px;
+	max-block-size: 70vh;
+	margin: 0;
+	padding: 6px;
+	overflow: auto;
+	border: 1px solid var(--arc-edge);
+	border-radius: var(--semantic-dimension-radius-small);
+	font: var(--semantic-typography-ui-primary);
+	color: var(--semantic-color-text-primary);
+	background: var(--semantic-color-background-canvas);
+}
+.found p {
+	margin: 0;
+	padding: 6px 8px;
+}
+.side .found h2 {
+	padding-block: 8px 2px;
+}
+.found small {
+	display: block;
+	font: var(--semantic-typography-ui-secondary);
+	color: var(--semantic-color-text-secondary);
+}
+@container (max-width: 760px) {
+	.inside {
+		flex-direction: column;
+	}
+	.side {
+		display: flex;
+		inline-size: 100%;
+		align-items: center;
+		gap: 4px;
+		padding: 6px;
+		border-inline-end: 0;
+		border-block-end: 1px solid var(--arc-edge);
+	}
+	.side section,
+	.side ul {
+		display: flex;
+	}
+	.side h1,
+	.side h2 {
+		display: none;
+	}
+	.side button {
+		inline-size: auto;
+		white-space: nowrap;
+	}
+}

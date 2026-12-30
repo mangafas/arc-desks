@@ -1,0 +1,34 @@
+.mark {
+	display: inline-block;
+	flex: none;
+	inline-size: calc(9px * var(--scale, 1));
+	block-size: calc(9px * var(--scale, 1));
+	margin-inline-end: calc(6px * var(--scale, 1));
+	border-radius: 1.5px;
+	background: var(--mark);
+}
+.first {
+	--mark: light-dark(#0b7a50, #3fb687);
+}
+.second {
+	--mark: light-dark(#2563c9, #7ba6ee);
+}
+.third {
+	--mark: light-dark(#5a2a82, #b48ad8);
+}
+.fourth {
+	--mark: light-dark(#66707e, #9aa3af);
+}
+.key {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2px 14px;
+	margin: 0;
+	padding: 0;
+	font: var(--semantic-typography-ui-secondary);
+	list-style: none;
+}
+.key li {
+	display: inline-flex;
+	align-items: center;
+}

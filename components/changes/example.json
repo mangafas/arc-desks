@@ -1,0 +1,43 @@
+{
+	"title": "changes",
+	"note": "Made up: a garden",
+	"tiles": [
+		{
+			"title": "Since last week",
+			"note": "7 October to 14 October",
+			"component": "changes",
+			"data": [
+				{
+					"id": "1",
+					"kind": "Moved",
+					"title": "Alder",
+					"field": "Height",
+					"before": 410,
+					"after": 420,
+					"unit": "cm",
+					"group": "Measure again",
+					"note": "The label is old"
+				},
+				{
+					"id": "2",
+					"kind": "New",
+					"title": "Moss",
+					"field": "Seen in",
+					"before": null,
+					"after": "North bed",
+					"group": "Leave alone",
+					"note": "It does no harm"
+				},
+				{
+					"id": "3",
+					"kind": "Gone",
+					"title": "Slugs",
+					"field": "Seen in",
+					"before": "Pots",
+					"after": null,
+					"group": "Leave alone"
+				}
+			]
+		}
+	]
+}

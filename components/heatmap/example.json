@@ -1,0 +1,94 @@
+{
+	"title": "heatmap",
+	"note": "Made up: a garden",
+	"tiles": [
+		{
+			"title": "Change by bed and week",
+			"component": "heatmap",
+			"wide": true,
+			"data": [
+				{
+					"id": "North|Week 1",
+					"bed": "North",
+					"week": "Week 1",
+					"change": -6
+				},
+				{
+					"id": "North|Week 2",
+					"bed": "North",
+					"week": "Week 2",
+					"change": 1
+				},
+				{
+					"id": "North|Week 3",
+					"bed": "North",
+					"week": "Week 3",
+					"change": -5
+				},
+				{
+					"id": "North|Week 4",
+					"bed": "North",
+					"week": "Week 4",
+					"change": 2
+				},
+				{
+					"id": "South|Week 1",
+					"bed": "South",
+					"week": "Week 1",
+					"change": -1
+				},
+				{
+					"id": "South|Week 2",
+					"bed": "South",
+					"week": "Week 2",
+					"change": 6
+				},
+				{
+					"id": "South|Week 3",
+					"bed": "South",
+					"week": "Week 3",
+					"change": 0
+				},
+				{
+					"id": "South|Week 4",
+					"bed": "South",
+					"week": "Week 4",
+					"change": -6
+				},
+				{
+					"id": "Pots|Week 2",
+					"bed": "Pots",
+					"week": "Week 2",
+					"change": -2
+				},
+				{
+					"id": "Pots|Week 3",
+					"bed": "Pots",
+					"week": "Week 3",
+					"change": 5
+				},
+				{
+					"id": "Pots|Week 4",
+					"bed": "Pots",
+					"week": "Week 4",
+					"change": -1
+				}
+			],
+			"options": {
+				"row": "bed",
+				"column": "week",
+				"diverging": true,
+				"order": {
+					"columns": ["Week 1", "Week 2", "Week 3", "Week 4"]
+				},
+				"value": {
+					"id": "change",
+					"label": "Change",
+					"unit": "cm",
+					"signed": true,
+					"kind": "number"
+				}
+			}
+		}
+	]
+}

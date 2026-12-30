@@ -1,0 +1,1982 @@
+{
+	"title": "chart",
+	"note": "Made up: a garden",
+	"tiles": [
+		{
+			"title": "Height by bed",
+			"note": "line",
+			"component": "chart",
+			"data": [
+				{
+					"bed": "North",
+					"date": "2026-08-01",
+					"height": 10
+				},
+				{
+					"bed": "North",
+					"date": "2026-08-08",
+					"height": 16
+				},
+				{
+					"bed": "North",
+					"date": "2026-08-15",
+					"height": 18
+				},
+				{
+					"bed": "North",
+					"date": "2026-08-22",
+					"height": 20
+				},
+				{
+					"bed": "North",
+					"date": "2026-09-01",
+					"height": 22
+				},
+				{
+					"bed": "North",
+					"date": "2026-09-08",
+					"height": 28
+				},
+				{
+					"bed": "North",
+					"date": "2026-09-15",
+					"height": 30
+				},
+				{
+					"bed": "North",
+					"date": "2026-09-22",
+					"height": 32
+				},
+				{
+					"bed": "North",
+					"date": "2026-10-01",
+					"height": 34
+				},
+				{
+					"bed": "North",
+					"date": "2026-10-08",
+					"height": 40
+				},
+				{
+					"bed": "North",
+					"date": "2026-10-15",
+					"height": 42
+				},
+				{
+					"bed": "North",
+					"date": "2026-10-22",
+					"height": 44
+				},
+				{
+					"bed": "South",
+					"date": "2026-08-01",
+					"height": 21
+				},
+				{
+					"bed": "South",
+					"date": "2026-08-08",
+					"height": 22
+				},
+				{
+					"bed": "South",
+					"date": "2026-08-15",
+					"height": 23
+				},
+				{
+					"bed": "South",
+					"date": "2026-08-22",
+					"height": 24
+				},
+				{
+					"bed": "South",
+					"date": "2026-09-01",
+					"height": 29
+				},
+				{
+					"bed": "South",
+					"date": "2026-09-08",
+					"height": 30
+				},
+				{
+					"bed": "South",
+					"date": "2026-09-15",
+					"height": 31
+				},
+				{
+					"bed": "South",
+					"date": "2026-09-22",
+					"height": 32
+				},
+				{
+					"bed": "South",
+					"date": "2026-10-01",
+					"height": 37
+				},
+				{
+					"bed": "South",
+					"date": "2026-10-08",
+					"height": 38
+				},
+				{
+					"bed": "South",
+					"date": "2026-10-15",
+					"height": 39
+				},
+				{
+					"bed": "South",
+					"date": "2026-10-22",
+					"height": 40
+				},
+				{
+					"bed": "Pots",
+					"date": "2026-08-01",
+					"height": 28
+				},
+				{
+					"bed": "Pots",
+					"date": "2026-08-08",
+					"height": 28
+				},
+				{
+					"bed": "Pots",
+					"date": "2026-08-15",
+					"height": 28
+				},
+				{
+					"bed": "Pots",
+					"date": "2026-08-22",
+					"height": 32
+				},
+				{
+					"bed": "Pots",
+					"date": "2026-09-01",
+					"height": 32
+				},
+				{
+					"bed": "Pots",
+					"date": "2026-09-08",
+					"height": 32
+				},
+				{
+					"bed": "Pots",
+					"date": "2026-09-15",
+					"height": 32
+				},
+				{
+					"bed": "Pots",
+					"date": "2026-09-22",
+					"height": 36
+				},
+				{
+					"bed": "Pots",
+					"date": "2026-10-01",
+					"height": 36
+				},
+				{
+					"bed": "Pots",
+					"date": "2026-10-08",
+					"height": 36
+				},
+				{
+					"bed": "Pots",
+					"date": "2026-10-15",
+					"height": 36
+				},
+				{
+					"bed": "Pots",
+					"date": "2026-10-22",
+					"height": 40
+				}
+			],
+			"options": {
+				"mark": "line",
+				"series": "bed",
+				"highlight": ["North", "Pots"],
+				"x": {
+					"id": "date",
+					"label": "Date",
+					"scale": "date"
+				},
+				"y": {
+					"id": "height",
+					"label": "Height",
+					"unit": "cm",
+					"zero": true,
+					"kind": "number"
+				},
+				"references": [
+					{
+						"axis": "y",
+						"at": 40,
+						"label": "Tall enough"
+					}
+				]
+			}
+		},
+		{
+			"title": "Tallest",
+			"note": "bar, across",
+			"component": "chart",
+			"data": [
+				{
+					"id": "alder",
+					"name": "Alder",
+					"bed": "North",
+					"kind": "Tree",
+					"height": 420,
+					"planted": "2024-03-02",
+					"change": -4
+				},
+				{
+					"id": "birch",
+					"name": "Birch",
+					"bed": "North",
+					"kind": "Tree",
+					"height": 310,
+					"planted": "2024-04-11",
+					"change": 12
+				},
+				{
+					"id": "clover",
+					"name": "Clover",
+					"bed": "South",
+					"kind": "Herb",
+					"height": 18,
+					"planted": "2026-05-01",
+					"change": 3
+				},
+				{
+					"id": "dill",
+					"name": "Dill",
+					"bed": "South",
+					"kind": "Herb",
+					"height": 64,
+					"planted": "2026-04-20",
+					"change": null
+				},
+				{
+					"id": "fern",
+					"name": "Fern",
+					"bed": "Pots",
+					"kind": "Fern",
+					"height": 35,
+					"planted": "2025-09-14",
+					"change": 2
+				},
+				{
+					"id": "mint",
+					"name": "Mint",
+					"bed": "Pots",
+					"kind": "Herb",
+					"height": 41,
+					"planted": "2026-05-09",
+					"change": -6
+				}
+			],
+			"options": {
+				"mark": "bar",
+				"across": true,
+				"sort": "down",
+				"x": {
+					"id": "name",
+					"label": "Plant",
+					"scale": "category"
+				},
+				"y": {
+					"id": "height",
+					"label": "Height",
+					"unit": "cm",
+					"kind": "number"
+				}
+			}
+		},
+		{
+			"title": "Water and height",
+			"note": "scatter",
+			"component": "chart",
+			"data": [
+				{
+					"id": "Alder",
+					"plant": "Alder",
+					"water": 9,
+					"height": 42
+				},
+				{
+					"id": "Birch",
+					"plant": "Birch",
+					"water": 7,
+					"height": 31
+				},
+				{
+					"id": "Clover",
+					"plant": "Clover",
+					"water": 2,
+					"height": 18
+				},
+				{
+					"id": "Dill",
+					"plant": "Dill",
+					"water": 4,
+					"height": 24
+				},
+				{
+					"id": "Mint",
+					"plant": "Mint",
+					"water": 6,
+					"height": 41
+				}
+			],
+			"options": {
+				"mark": "scatter",
+				"names": "plant",
+				"x": {
+					"id": "water",
+					"label": "Water in a week",
+					"unit": "litres",
+					"kind": "number"
+				},
+				"y": {
+					"id": "height",
+					"label": "Height",
+					"unit": "cm",
+					"kind": "number"
+				}
+			}
+		},
+		{
+			"title": "Fern grew most",
+			"note": "In colour: what this page is about",
+			"component": "chart",
+			"data": [
+				{
+					"id": "fern",
+					"name": "Fern",
+					"growth": 12
+				},
+				{
+					"id": "mint",
+					"name": "Mint",
+					"growth": 7
+				},
+				{
+					"id": "dill",
+					"name": "Dill",
+					"growth": 6
+				},
+				{
+					"id": "clover",
+					"name": "Clover",
+					"growth": 3
+				}
+			],
+			"options": {
+				"mark": "bar",
+				"across": true,
+				"sort": "down",
+				"highlight": ["Fern"],
+				"x": {
+					"id": "name",
+					"label": "Plant",
+					"scale": "category"
+				},
+				"y": {
+					"id": "growth",
+					"label": "Growth",
+					"unit": "cm",
+					"kind": "number"
+				}
+			}
+		},
+		{
+			"title": "Plants by bed, two years",
+			"component": "chart",
+			"data": [
+				{
+					"id": "North|2025",
+					"bed": "North",
+					"year": "2025",
+					"plants": 38
+				},
+				{
+					"id": "North|2026",
+					"bed": "North",
+					"year": "2026",
+					"plants": 44
+				},
+				{
+					"id": "South|2025",
+					"bed": "South",
+					"year": "2025",
+					"plants": 51
+				},
+				{
+					"id": "South|2026",
+					"bed": "South",
+					"year": "2026",
+					"plants": 40
+				},
+				{
+					"id": "Pots|2025",
+					"bed": "Pots",
+					"year": "2025",
+					"plants": 22
+				},
+				{
+					"id": "Pots|2026",
+					"bed": "Pots",
+					"year": "2026",
+					"plants": 29
+				}
+			],
+			"options": {
+				"mark": "bar",
+				"series": "year",
+				"highlight": ["2026"],
+				"x": {
+					"id": "bed",
+					"label": "Bed",
+					"scale": "category"
+				},
+				"y": {
+					"id": "plants",
+					"label": "Plants",
+					"kind": "number"
+				}
+			}
+		},
+		{
+			"title": "Height, day by day",
+			"note": "Drag on the small one to look closer",
+			"component": "chart",
+			"wide": true,
+			"data": [
+				{
+					"plant": "Alder",
+					"date": "2026-05-18",
+					"height": 30
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-05-19",
+					"height": 32
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-05-20",
+					"height": 35
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-05-21",
+					"height": 32
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-05-22",
+					"height": 35
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-05-23",
+					"height": 32
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-05-24",
+					"height": 35
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-05-25",
+					"height": 38
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-05-26",
+					"height": 35
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-05-27",
+					"height": 38
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-05-28",
+					"height": 35
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-05-29",
+					"height": 38
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-05-30",
+					"height": 40
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-05-31",
+					"height": 38
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-06-01",
+					"height": 40
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-06-02",
+					"height": 38
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-06-03",
+					"height": 40
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-06-04",
+					"height": 42
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-06-05",
+					"height": 40
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-06-06",
+					"height": 42
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-06-07",
+					"height": 40
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-06-08",
+					"height": 42
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-06-09",
+					"height": 45
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-06-10",
+					"height": 42
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-06-11",
+					"height": 45
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-06-12",
+					"height": 42
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-06-13",
+					"height": 45
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-06-14",
+					"height": 48
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-06-15",
+					"height": 45
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-06-16",
+					"height": 48
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-06-17",
+					"height": 45
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-06-18",
+					"height": 48
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-06-19",
+					"height": 50
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-06-20",
+					"height": 48
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-06-21",
+					"height": 50
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-06-22",
+					"height": 48
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-06-23",
+					"height": 50
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-06-24",
+					"height": 52
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-06-25",
+					"height": 50
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-06-26",
+					"height": 52
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-06-27",
+					"height": 50
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-06-28",
+					"height": 52
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-06-29",
+					"height": 55
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-06-30",
+					"height": 52
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-07-01",
+					"height": 55
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-07-02",
+					"height": 52
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-07-03",
+					"height": 55
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-07-04",
+					"height": 58
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-07-05",
+					"height": 55
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-07-06",
+					"height": 58
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-07-07",
+					"height": 55
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-07-08",
+					"height": 58
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-07-09",
+					"height": 60
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-07-10",
+					"height": 58
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-07-11",
+					"height": 60
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-07-12",
+					"height": 58
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-07-13",
+					"height": 60
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-07-14",
+					"height": 62
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-07-15",
+					"height": 60
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-07-16",
+					"height": 62
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-07-17",
+					"height": 60
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-07-18",
+					"height": 62
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-07-19",
+					"height": 65
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-07-20",
+					"height": 62
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-07-21",
+					"height": 65
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-07-22",
+					"height": 62
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-07-23",
+					"height": 65
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-07-24",
+					"height": 68
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-07-25",
+					"height": 65
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-07-26",
+					"height": 68
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-07-27",
+					"height": 65
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-07-28",
+					"height": 68
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-07-29",
+					"height": 70
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-07-30",
+					"height": 68
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-07-31",
+					"height": 70
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-08-01",
+					"height": 68
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-08-02",
+					"height": 70
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-08-03",
+					"height": 72
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-08-04",
+					"height": 70
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-08-05",
+					"height": 72
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-08-06",
+					"height": 70
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-08-07",
+					"height": 72
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-08-08",
+					"height": 75
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-08-09",
+					"height": 72
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-08-10",
+					"height": 75
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-08-11",
+					"height": 72
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-08-12",
+					"height": 75
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-08-13",
+					"height": 78
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-08-14",
+					"height": 75
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-08-15",
+					"height": 78
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-08-16",
+					"height": 75
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-08-17",
+					"height": 78
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-08-18",
+					"height": 80
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-08-19",
+					"height": 78
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-08-20",
+					"height": 80
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-08-21",
+					"height": 78
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-08-22",
+					"height": 80
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-08-23",
+					"height": 82
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-08-24",
+					"height": 80
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-08-25",
+					"height": 82
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-08-26",
+					"height": 80
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-08-27",
+					"height": 82
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-08-28",
+					"height": 85
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-08-29",
+					"height": 82
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-08-30",
+					"height": 85
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-08-31",
+					"height": 82
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-09-01",
+					"height": 85
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-09-02",
+					"height": 88
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-09-03",
+					"height": 85
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-09-04",
+					"height": 88
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-09-05",
+					"height": 85
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-09-06",
+					"height": 88
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-09-07",
+					"height": 90
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-09-08",
+					"height": 88
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-09-09",
+					"height": 90
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-09-10",
+					"height": 88
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-09-11",
+					"height": 90
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-09-12",
+					"height": 92
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-09-13",
+					"height": 90
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-09-14",
+					"height": 92
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-09-15",
+					"height": 90
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-09-16",
+					"height": 92
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-09-17",
+					"height": 95
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-09-18",
+					"height": 92
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-09-19",
+					"height": 95
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-09-20",
+					"height": 92
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-09-21",
+					"height": 95
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-09-22",
+					"height": 98
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-09-23",
+					"height": 95
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-09-24",
+					"height": 98
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-09-25",
+					"height": 95
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-09-26",
+					"height": 98
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-09-27",
+					"height": 100
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-09-28",
+					"height": 98
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-09-29",
+					"height": 100
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-09-30",
+					"height": 98
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-10-01",
+					"height": 100
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-10-02",
+					"height": 102
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-10-03",
+					"height": 100
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-10-04",
+					"height": 102
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-10-05",
+					"height": 100
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-10-06",
+					"height": 102
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-10-07",
+					"height": 105
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-10-08",
+					"height": 102
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-10-09",
+					"height": 105
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-10-10",
+					"height": 102
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-10-11",
+					"height": 105
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-10-12",
+					"height": 108
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-10-13",
+					"height": 105
+				},
+				{
+					"plant": "Alder",
+					"date": "2026-10-14",
+					"height": 108
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-05-18",
+					"height": 26
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-05-19",
+					"height": 28
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-05-20",
+					"height": 31
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-05-21",
+					"height": 28
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-05-22",
+					"height": 30
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-05-23",
+					"height": 28
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-05-24",
+					"height": 30
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-05-25",
+					"height": 32
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-05-26",
+					"height": 29
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-05-27",
+					"height": 32
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-05-28",
+					"height": 29
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-05-29",
+					"height": 31
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-05-30",
+					"height": 34
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-05-31",
+					"height": 31
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-06-01",
+					"height": 33
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-06-02",
+					"height": 30
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-06-03",
+					"height": 33
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-06-04",
+					"height": 35
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-06-05",
+					"height": 32
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-06-06",
+					"height": 35
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-06-07",
+					"height": 32
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-06-08",
+					"height": 34
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-06-09",
+					"height": 37
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-06-10",
+					"height": 34
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-06-11",
+					"height": 36
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-06-12",
+					"height": 34
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-06-13",
+					"height": 36
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-06-14",
+					"height": 38
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-06-15",
+					"height": 35
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-06-16",
+					"height": 38
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-06-17",
+					"height": 35
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-06-18",
+					"height": 37
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-06-19",
+					"height": 40
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-06-20",
+					"height": 37
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-06-21",
+					"height": 39
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-06-22",
+					"height": 36
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-06-23",
+					"height": 39
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-06-24",
+					"height": 41
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-06-25",
+					"height": 38
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-06-26",
+					"height": 41
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-06-27",
+					"height": 38
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-06-28",
+					"height": 40
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-06-29",
+					"height": 43
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-06-30",
+					"height": 40
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-07-01",
+					"height": 42
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-07-02",
+					"height": 40
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-07-03",
+					"height": 42
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-07-04",
+					"height": 44
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-07-05",
+					"height": 41
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-07-06",
+					"height": 44
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-07-07",
+					"height": 41
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-07-08",
+					"height": 43
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-07-09",
+					"height": 46
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-07-10",
+					"height": 43
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-07-11",
+					"height": 45
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-07-12",
+					"height": 42
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-07-13",
+					"height": 45
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-07-14",
+					"height": 47
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-07-15",
+					"height": 44
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-07-16",
+					"height": 47
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-07-17",
+					"height": 44
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-07-18",
+					"height": 46
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-07-19",
+					"height": 49
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-07-20",
+					"height": 46
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-07-21",
+					"height": 48
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-07-22",
+					"height": 46
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-07-23",
+					"height": 48
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-07-24",
+					"height": 50
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-07-25",
+					"height": 47
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-07-26",
+					"height": 50
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-07-27",
+					"height": 47
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-07-28",
+					"height": 49
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-07-29",
+					"height": 52
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-07-30",
+					"height": 49
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-07-31",
+					"height": 51
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-08-01",
+					"height": 48
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-08-02",
+					"height": 51
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-08-03",
+					"height": 53
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-08-04",
+					"height": 50
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-08-05",
+					"height": 53
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-08-06",
+					"height": 50
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-08-07",
+					"height": 52
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-08-08",
+					"height": 55
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-08-09",
+					"height": 52
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-08-10",
+					"height": 54
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-08-11",
+					"height": 52
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-08-12",
+					"height": 54
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-08-13",
+					"height": 56
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-08-14",
+					"height": 53
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-08-15",
+					"height": 56
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-08-16",
+					"height": 53
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-08-17",
+					"height": 55
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-08-18",
+					"height": 58
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-08-19",
+					"height": 55
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-08-20",
+					"height": 57
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-08-21",
+					"height": 54
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-08-22",
+					"height": 57
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-08-23",
+					"height": 59
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-08-24",
+					"height": 56
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-08-25",
+					"height": 59
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-08-26",
+					"height": 56
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-08-27",
+					"height": 58
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-08-28",
+					"height": 61
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-08-29",
+					"height": 58
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-08-30",
+					"height": 60
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-08-31",
+					"height": 58
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-09-01",
+					"height": 60
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-09-02",
+					"height": 62
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-09-03",
+					"height": 59
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-09-04",
+					"height": 62
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-09-05",
+					"height": 59
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-09-06",
+					"height": 61
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-09-07",
+					"height": 64
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-09-08",
+					"height": 61
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-09-09",
+					"height": 63
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-09-10",
+					"height": 60
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-09-11",
+					"height": 63
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-09-12",
+					"height": 65
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-09-13",
+					"height": 62
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-09-14",
+					"height": 65
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-09-15",
+					"height": 62
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-09-16",
+					"height": 64
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-09-17",
+					"height": 67
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-09-18",
+					"height": 64
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-09-19",
+					"height": 66
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-09-20",
+					"height": 64
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-09-21",
+					"height": 66
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-09-22",
+					"height": 68
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-09-23",
+					"height": 65
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-09-24",
+					"height": 68
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-09-25",
+					"height": 65
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-09-26",
+					"height": 67
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-09-27",
+					"height": 70
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-09-28",
+					"height": 67
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-09-29",
+					"height": 69
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-09-30",
+					"height": 66
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-10-01",
+					"height": 69
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-10-02",
+					"height": 71
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-10-03",
+					"height": 68
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-10-04",
+					"height": 71
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-10-05",
+					"height": 68
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-10-06",
+					"height": 70
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-10-07",
+					"height": 73
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-10-08",
+					"height": 70
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-10-09",
+					"height": 72
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-10-10",
+					"height": 70
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-10-11",
+					"height": 72
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-10-12",
+					"height": 74
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-10-13",
+					"height": 71
+				},
+				{
+					"plant": "Birch",
+					"date": "2026-10-14",
+					"height": 74
+				}
+			],
+			"options": {
+				"mark": "line",
+				"x": {
+					"id": "date",
+					"label": "Date",
+					"scale": "date"
+				},
+				"y": {
+					"id": "height",
+					"label": "Height",
+					"unit": "cm",
+					"kind": "number"
+				},
+				"series": "plant",
+				"highlight": ["Alder"],
+				"window": [
+					{
+						"label": "A month",
+						"steps": 30
+					},
+					{
+						"label": "All",
+						"steps": 150
+					}
+				]
+			}
+		}
+	]
+}

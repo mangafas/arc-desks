@@ -1,0 +1,1 @@
+Whether a page works: a row per tile with ok, the problem in words, rows and milliseconds. Asks what each tile asks, and again as if the first thing were pressed. Run it after every change. A page's own arc takes no args. Asked of `kit`, args {page}: a page's name, or <arc>/<key> for a key that answers with one.

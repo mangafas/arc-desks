@@ -1,0 +1,48 @@
+{
+	"title": "ranges",
+	"note": "Made up: a garden",
+	"tiles": [
+		{
+			"title": "Height by plant",
+			"note": "The least, the middle one and the most",
+			"component": "ranges",
+			"data": [
+				{
+					"id": "alder",
+					"label": "Alder",
+					"low": 300,
+					"value": 420,
+					"high": 510
+				},
+				{
+					"id": "birch",
+					"label": "Birch",
+					"low": 250,
+					"value": 310,
+					"high": 340
+				},
+				{
+					"id": "mint",
+					"label": "Mint",
+					"low": 20,
+					"value": 45,
+					"high": 90
+				},
+				{
+					"id": "clover",
+					"label": "Clover",
+					"low": 60,
+					"value": 95,
+					"high": 180
+				}
+			],
+			"options": {
+				"value": {
+					"label": "Height",
+					"unit": "cm",
+					"kind": "number"
+				}
+			}
+		}
+	]
+}

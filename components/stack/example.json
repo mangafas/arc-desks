@@ -1,0 +1,82 @@
+{
+	"title": "stack",
+	"note": "Made up: a garden",
+	"tiles": [
+		{
+			"title": "Planted by year",
+			"component": "stack",
+			"data": [
+				{
+					"year": "2023",
+					"kind": "Trees",
+					"plants": 12
+				},
+				{
+					"year": "2023",
+					"kind": "Herbs",
+					"plants": 8
+				},
+				{
+					"year": "2023",
+					"kind": "Ferns",
+					"plants": 3
+				},
+				{
+					"year": "2024",
+					"kind": "Trees",
+					"plants": 15
+				},
+				{
+					"year": "2024",
+					"kind": "Herbs",
+					"plants": 14
+				},
+				{
+					"year": "2024",
+					"kind": "Ferns",
+					"plants": 3
+				},
+				{
+					"year": "2025",
+					"kind": "Trees",
+					"plants": 9
+				},
+				{
+					"year": "2025",
+					"kind": "Herbs",
+					"plants": 22
+				},
+				{
+					"year": "2025",
+					"kind": "Ferns",
+					"plants": 6
+				},
+				{
+					"year": "2026",
+					"kind": "Trees",
+					"plants": 18
+				},
+				{
+					"year": "2026",
+					"kind": "Herbs",
+					"plants": 25
+				},
+				{
+					"year": "2026",
+					"kind": "Ferns",
+					"plants": 4
+				}
+			],
+			"options": {
+				"at": "year",
+				"part": "kind",
+				"value": {
+					"id": "plants",
+					"label": "Plants",
+					"kind": "number"
+				},
+				"across": "Year"
+			}
+		}
+	]
+}

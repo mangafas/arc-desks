@@ -1,0 +1,126 @@
+.members {
+	--line: var(--semantic-color-text-information);
+	--fill: color-mix(in oklab, var(--line) 32%, var(--semantic-color-background-canvas));
+	position: relative;
+	font: var(--semantic-typography-ui-secondary);
+	font-variant-numeric: tabular-nums;
+}
+.key,
+.groups {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.key {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 16px;
+	padding-block-end: 8px;
+	color: var(--semantic-color-text-secondary);
+}
+.key li {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+.key i {
+	box-sizing: border-box;
+	inline-size: 14px;
+	block-size: 10px;
+	border: 1px solid var(--line);
+	border-radius: 2px;
+}
+.key .full {
+	background: var(--fill);
+}
+.key .odd {
+	border: 2px solid var(--semantic-color-text-primary);
+}
+.key .line {
+	inline-size: 3px;
+	block-size: 14px;
+	border: 0;
+	border-radius: 0;
+	background: var(--semantic-color-text-primary);
+}
+.groups > li {
+	display: flex;
+	align-items: center;
+	block-size: 42px;
+	border-block-start: 1px solid var(--semantic-color-border-secondary);
+}
+.name {
+	flex: none;
+	box-sizing: border-box;
+	padding-inline-end: 8px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.ruler {
+	position: relative;
+	flex: none;
+	block-size: 26px;
+}
+.member {
+	position: absolute;
+	inset-block: 0;
+	box-sizing: border-box;
+	padding: 0;
+	overflow: hidden;
+	border: 1px solid var(--line);
+	border-radius: 2px;
+	font: inherit;
+	color: var(--semantic-color-text-primary);
+	text-align: start;
+	background: var(--semantic-color-background-canvas);
+}
+.member:not(:disabled) {
+	cursor: pointer;
+}
+.member[data-odd] {
+	border: 2px solid var(--semantic-color-text-primary);
+}
+.member[aria-pressed="true"],
+.member:focus-visible {
+	z-index: 1;
+	outline: 2px solid var(--semantic-color-focus-ring);
+}
+.part {
+	position: absolute;
+	inset-block: 0;
+	inset-inline-start: 0;
+	background: var(--fill);
+}
+.said {
+	position: relative;
+	display: block;
+	padding-inline: 5px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.member:not(:disabled):hover .said {
+	text-decoration: underline;
+}
+.limit {
+	position: absolute;
+	inset-block: -5px;
+	z-index: 2;
+	inline-size: 3px;
+	margin-inline-start: -1px;
+	background: var(--semantic-color-text-primary);
+	pointer-events: none;
+}
+[data-over] .limit {
+	background: var(--semantic-color-text-negative);
+}
+.sum {
+	padding-inline-start: 10px;
+	white-space: nowrap;
+}
+.sum strong {
+	display: block;
+	font-weight: 600;
+	color: var(--semantic-color-text-negative);
+}

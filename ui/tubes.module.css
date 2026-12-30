@@ -1,0 +1,163 @@
+/* A map of lines and stops. Four sources have a colour, the rest are grey, and what several made together is dark. */
+.tubes {
+	display: flex;
+	flex-direction: column;
+	flex: 1 0 auto;
+	gap: var(--semantic-dimension-space-gap-small);
+	min-inline-size: 0;
+	--ring: var(--semantic-color-text-primary);
+	--trouble: light-dark(#b04e0c, #f0954e);
+}
+.tubes [data-colour="1"] {
+	--hue: #2563c9;
+}
+.tubes [data-colour="2"] {
+	--hue: #0b7a50;
+}
+.tubes [data-colour="3"] {
+	--hue: #b8377a;
+}
+.tubes [data-colour="4"] {
+	--hue: #87650c;
+}
+.tubes [data-colour="rest"] {
+	--hue: #66707e;
+}
+.tubes [data-colour="met"] {
+	--hue: var(--semantic-color-text-primary);
+}
+.map {
+	position: relative;
+	overflow: clip;
+	overflow-clip-margin: 4px;
+}
+.map > div {
+	position: relative;
+}
+.map svg {
+	position: absolute;
+	inset: 0;
+}
+.line {
+	fill: none;
+	stroke: var(--hue);
+	stroke-width: 4;
+	stroke-linejoin: round;
+}
+.line[data-off] {
+	stroke: color-mix(in srgb, var(--hue) 16%, var(--semantic-color-background-canvas));
+}
+.strip [data-off] text {
+	opacity: 0.55;
+}
+.pill {
+	position: absolute;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	block-size: 26px;
+	padding: 0 9px;
+	border: 0;
+	border-radius: 13px;
+	font: var(--semantic-typography-ui-secondary);
+	font-size: 13px;
+	font-weight: 600;
+	white-space: nowrap;
+	color: #fff;
+	background: var(--hue);
+	cursor: pointer;
+}
+.pill[aria-pressed="true"],
+.pill:focus-visible,
+.stop:focus-visible {
+	outline: 2px solid var(--semantic-color-focus-ring);
+	outline-offset: 2px;
+}
+.stop {
+	position: absolute;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	padding: 0;
+	border: 0;
+	border-radius: var(--semantic-dimension-radius-small);
+	font: var(--semantic-typography-ui-secondary);
+	line-height: 15px;
+	white-space: nowrap;
+	color: var(--semantic-color-text-primary);
+	background: none;
+	cursor: pointer;
+}
+.stop b {
+	font-size: 12px;
+	font-weight: 600;
+}
+.stop small {
+	margin-block-end: 6px;
+	font-size: 12px;
+	font-variant-numeric: tabular-nums;
+	color: var(--semantic-color-text-secondary);
+}
+.stop small strong,
+.told small strong {
+	font-weight: 600;
+	color: var(--trouble);
+}
+.stop i {
+	box-sizing: border-box;
+	inline-size: 16px;
+	border: 2.5px solid var(--ring);
+	border-radius: 8px;
+	background: var(--semantic-color-background-canvas);
+}
+.stop[data-trouble] i {
+	border-color: var(--trouble);
+	box-shadow: 0 0 0 1px var(--trouble);
+}
+.stop:hover b {
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+.stop[aria-pressed="true"] i {
+	background: var(--ring);
+}
+.told button[data-off] {
+	opacity: 0.45;
+}
+.strip {
+	flex: none;
+	touch-action: manipulation;
+}
+.track {
+	fill: var(--semantic-color-background-fill-ghost-neutral-hover);
+}
+.mark {
+	fill: var(--hue);
+}
+.strip [data-off] .mark {
+	fill: color-mix(in srgb, var(--hue) 20%, var(--semantic-color-background-canvas));
+}
+.day {
+	fill: none;
+	stroke: var(--semantic-color-text-primary);
+	stroke-width: 1.5;
+}
+.day[data-over] {
+	stroke: var(--semantic-color-border-primary);
+}
+.press {
+	fill: transparent;
+	cursor: pointer;
+}
+/* Not see-through, as a line runs behind it. */
+.pill[data-off] {
+	color: var(--semantic-color-text-secondary);
+	background: color-mix(in srgb, var(--hue) 14%, var(--semantic-color-background-canvas));
+}
+.stop[data-off] :is(b, small) {
+	opacity: 0.4;
+}
+.stop[data-off] i {
+	border-color: color-mix(in srgb, var(--ring) 25%, var(--semantic-color-background-canvas));
+	box-shadow: none;
+}

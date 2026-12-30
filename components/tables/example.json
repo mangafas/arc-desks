@@ -1,0 +1,203 @@
+{
+	"title": "tables",
+	"note": "Made up: a garden",
+	"tiles": [
+		{
+			"title": "The garden’s records",
+			"component": "tables",
+			"wide": true,
+			"options": {
+				"marks": [
+					{
+						"id": "real",
+						"label": "Counted"
+					},
+					{
+						"id": "made",
+						"label": "Worked out"
+					}
+				]
+			},
+			"data": [
+				{
+					"id": "plant",
+					"label": "Plants",
+					"group": "Garden",
+					"mark": "real",
+					"rows": 9,
+					"sort": {
+						"column": "planted",
+						"desc": true
+					},
+					"columns": [
+						{
+							"id": "name",
+							"label": "Name"
+						},
+						{
+							"id": "bed",
+							"label": "Bed"
+						},
+						{
+							"id": "planted",
+							"label": "Planted",
+							"kind": "date"
+						},
+						{
+							"id": "height",
+							"label": "Height",
+							"unit": "cm",
+							"kind": "number"
+						}
+					],
+					"links": [
+						{
+							"column": "bed",
+							"table": "bed",
+							"to": "bed"
+						}
+					],
+					"data": [
+						{
+							"id": "p0",
+							"name": "Fern",
+							"bed": "North",
+							"planted": "2026-04-03",
+							"height": 34
+						},
+						{
+							"id": "p1",
+							"name": "Mint",
+							"bed": "South",
+							"planted": "2026-05-05",
+							"height": 28
+						},
+						{
+							"id": "p2",
+							"name": "Tomato",
+							"bed": "Glasshouse",
+							"planted": "2026-06-07",
+							"height": 61
+						},
+						{
+							"id": "p3",
+							"name": "Thyme",
+							"bed": "North",
+							"planted": "2026-07-09",
+							"height": 12
+						},
+						{
+							"id": "p4",
+							"name": "Kale",
+							"bed": "South",
+							"planted": "2026-08-11",
+							"height": 45
+						},
+						{
+							"id": "p5",
+							"name": "Leek",
+							"bed": "Glasshouse",
+							"planted": "2026-04-13",
+							"height": 19
+						},
+						{
+							"id": "p6",
+							"name": "Vine",
+							"bed": "North",
+							"planted": "2026-05-15",
+							"height": 88
+						},
+						{
+							"id": "p7",
+							"name": "Chard",
+							"bed": "South",
+							"planted": "2026-06-17",
+							"height": 23
+						},
+						{
+							"id": "p8",
+							"name": "Sage",
+							"bed": "Glasshouse",
+							"planted": "2026-07-19",
+							"height": 31
+						}
+					]
+				},
+				{
+					"id": "bed",
+					"label": "Beds",
+					"group": "Garden",
+					"mark": "real",
+					"rows": 3,
+					"columns": [
+						{
+							"id": "bed",
+							"label": "Bed"
+						},
+						{
+							"id": "size",
+							"label": "Size",
+							"unit": "m²",
+							"kind": "number"
+						}
+					],
+					"data": [
+						{
+							"bed": "North",
+							"size": 12
+						},
+						{
+							"bed": "South",
+							"size": 9
+						},
+						{
+							"bed": "Glasshouse",
+							"size": 6
+						}
+					]
+				},
+				{
+					"id": "bed_height",
+					"label": "Average height by bed",
+					"group": "Worked out",
+					"mark": "made",
+					"rows": 3,
+					"columns": [
+						{
+							"id": "bed",
+							"label": "Bed"
+						},
+						{
+							"id": "height",
+							"label": "Average height",
+							"unit": "cm",
+							"digits": 1,
+							"kind": "number"
+						}
+					],
+					"links": [
+						{
+							"column": "bed",
+							"table": "bed",
+							"to": "bed"
+						}
+					],
+					"data": [
+						{
+							"bed": "North",
+							"height": 44.7
+						},
+						{
+							"bed": "South",
+							"height": 32.0
+						},
+						{
+							"bed": "Glasshouse",
+							"height": 37.0
+						}
+					]
+				}
+			]
+		}
+	]
+}

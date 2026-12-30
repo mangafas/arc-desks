@@ -1,0 +1,1 @@
+The pages of this desk as people reach them, in groups or in areas, from `sidebar.json` in the world's folder; null where there is none. Fails with what is wrong when a page in it doesn't exist. `kit.sidebar kitGuide` says how to write it.

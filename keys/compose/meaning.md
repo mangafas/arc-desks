@@ -1,0 +1,1 @@
+Expand pattern references in a page or its tabs. Pass page as JSON. Each pattern names a kit.pattern arc, bind supplies tile fields by slot and any local tiles follow. Returns ordinary page JSON without running its tiles.

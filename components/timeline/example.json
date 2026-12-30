@@ -1,0 +1,54 @@
+{
+	"title": "timeline",
+	"note": "Made up: a garden",
+	"tiles": [
+		{
+			"title": "What is due",
+			"component": "timeline",
+			"wide": true,
+			"note": "Seen from 14 October",
+			"data": [
+				{
+					"id": "prune",
+					"date": "2026-10-11",
+					"kind": "Prune",
+					"title": "Alder",
+					"note": "Too late once the sap rises",
+					"urgent": true,
+					"seen": "2026-10-14"
+				},
+				{
+					"id": "mulch",
+					"date": "2026-10-14",
+					"kind": "Soil",
+					"title": "Mulch the north bed",
+					"seen": "2026-10-14"
+				},
+				{
+					"id": "bulbs",
+					"date": "2026-10-20",
+					"kind": "Plant",
+					"title": "Bulbs in the south bed",
+					"seen": "2026-10-14"
+				},
+				{
+					"id": "birch",
+					"date": "2026-10-27",
+					"kind": "Prune",
+					"title": "Birch",
+					"seen": "2026-10-14"
+				},
+				{
+					"id": "lime",
+					"date": "2026-11-08",
+					"kind": "Soil",
+					"title": "Lime for the pots",
+					"seen": "2026-10-14"
+				}
+			],
+			"options": {
+				"today": "seen"
+			}
+		}
+	]
+}

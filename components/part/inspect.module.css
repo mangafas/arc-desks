@@ -1,0 +1,50 @@
+.inspect {
+	container-type: inline-size;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--semantic-dimension-space-gap-medium);
+	font: var(--semantic-typography-ui-secondary);
+}
+.inspect summary {
+	cursor: pointer;
+	color: var(--semantic-color-text-information);
+}
+.choices,
+.controls {
+	display: flex;
+	gap: 8px;
+	margin-block: 8px;
+	flex-wrap: wrap;
+	align-items: center;
+}
+.controls select {
+	min-width: 0;
+	flex: 1 1 180px;
+	padding: 5px;
+}
+.choices label {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+.choices select {
+	padding: 4px;
+}
+.inspect textarea,
+.inspect select {
+	color: inherit;
+	background: var(--semantic-color-background-canvas);
+	border: 1px solid var(--semantic-color-border-secondary);
+	border-radius: 5px;
+}
+.inspect textarea,
+.inspect pre {
+	box-sizing: border-box;
+	width: 100%;
+	max-height: 360px;
+	overflow: auto;
+	font:
+		13px / 1.5 ui-monospace,
+		monospace;
+	padding: 8px;
+}

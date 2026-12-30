@@ -1,0 +1,36 @@
+// The texts people read.
+import { arcPlugin } from "./plugin.ts";
+
+export const messages = arcPlugin.messages({
+	en: {
+		board: "Arc board",
+		receipts: "Arc receipts",
+		world: "Arc",
+		noBoard: "No board here yet. Everyone who can see this Roam will see it.",
+		makeBoard: "Make a board",
+		tickRead: "Ask",
+		tickWrite: "Pin",
+		tickSend: "Send to Arc",
+		desks: "Desks",
+		pages: "Pages",
+		arcs: "Arcs",
+		kit: "The kit",
+		builder: "Desk builder",
+		dev: "Developer controls",
+		share: "Share",
+		shareDesk: "Share this desk",
+		pin: "Pin",
+		unpin: "Unpin",
+		again: "Ask again",
+		empty: "Nothing here.",
+		pinned: "Pinned",
+		noPins: "Pin an answer and everyone on this board sees it here.",
+		table: "Table",
+		source: "Source",
+		you: "You",
+		agent: "Agent",
+		someone: "Someone else",
+		ownQuery: "own query",
+		ownSource: "Asking with your own source needs Pin.",
+	},
+});

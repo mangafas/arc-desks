@@ -1,0 +1,56 @@
+{
+	"title": "flow",
+	"note": "Made up: a garden",
+	"tiles": [
+		{
+			"title": "Where the water goes",
+			"note": "Litres in a week",
+			"component": "flow",
+			"wide": true,
+			"data": [
+				{
+					"from": "Rain",
+					"to": "Tank",
+					"value": 60
+				},
+				{
+					"from": "Mains",
+					"to": "Tank",
+					"value": 20
+				},
+				{
+					"from": "Mains",
+					"to": "Hose",
+					"value": 15
+				},
+				{
+					"from": "Tank",
+					"to": "Beds",
+					"value": 50
+				},
+				{
+					"from": "Tank",
+					"to": "Pots",
+					"value": 25
+				},
+				{
+					"from": "Tank",
+					"to": "Lost",
+					"value": 5
+				},
+				{
+					"from": "Hose",
+					"to": "Pots",
+					"value": 15
+				}
+			],
+			"options": {
+				"value": {
+					"unit": "litres",
+					"kind": "number"
+				},
+				"stages": ["From", "Through", "To"]
+			}
+		}
+	]
+}

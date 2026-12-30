@@ -1,0 +1,59 @@
+{
+	"title": "network",
+	"note": "Made up: a garden",
+	"tiles": [
+		{
+			"title": "What rests on what",
+			"component": "network",
+			"wide": true,
+			"data": {
+				"nodes": [
+					{
+						"id": "rain",
+						"changed": true,
+						"label": "Rain",
+						"kind": "Source"
+					},
+					{
+						"id": "sun",
+						"label": "Sun",
+						"kind": "Source"
+					},
+					{
+						"id": "soil",
+						"label": "Soil",
+						"kind": "Ground"
+					},
+					{
+						"id": "herbs",
+						"label": "Herbs",
+						"kind": "Plant"
+					},
+					{
+						"id": "bees",
+						"label": "Bees",
+						"kind": "Animal"
+					}
+				],
+				"links": [
+					{
+						"from": "rain",
+						"to": "soil"
+					},
+					{
+						"from": "soil",
+						"to": "herbs"
+					},
+					{
+						"from": "sun",
+						"to": "herbs"
+					},
+					{
+						"from": "herbs",
+						"to": "bees"
+					}
+				]
+			}
+		}
+	]
+}

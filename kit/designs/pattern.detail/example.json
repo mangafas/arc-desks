@@ -1,0 +1,44 @@
+{
+	"title": "Master and detail",
+	"slots": {
+		"list": {
+			"title": "Plants",
+			"component": "grid",
+			"ask": {
+				"arc": "kit.template.garden",
+				"key": "illustrate",
+				"args": {
+					"view": "plants"
+				}
+			},
+			"options": {
+				"toolbar": true,
+				"columns": [
+					{
+						"id": "name",
+						"label": "Plant"
+					},
+					{
+						"id": "bed",
+						"label": "Bed"
+					}
+				]
+			},
+			"sets": {
+				"item": "id"
+			}
+		},
+		"detail": {
+			"title": "Details",
+			"component": "record",
+			"ask": {
+				"arc": "kit.template.garden",
+				"key": "illustrate",
+				"args": {
+					"view": "plant",
+					"id": "$item"
+				}
+			}
+		}
+	}
+}

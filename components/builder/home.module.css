@@ -1,0 +1,451 @@
+.home {
+	color: var(--ink);
+	background: var(--base);
+	min-height: inherit;
+	font: 14px / 1.45 var(--semantic-font-family-ui);
+}
+.home * {
+	box-sizing: border-box;
+	min-width: 0;
+}
+.home :is(button, input, select) {
+	font: inherit;
+	color: inherit;
+	background: none;
+	border: 0;
+	margin: 0;
+	padding: 0;
+}
+.home :is(button, select):enabled {
+	cursor: pointer;
+}
+.home :is(button, select, input):focus-visible {
+	outline: 3px solid var(--accent);
+	outline-offset: 3px;
+}
+.home button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	transition:
+		background-color 0.15s,
+		border-color 0.15s;
+}
+.home svg {
+	flex: none;
+}
+.bar,
+.bar nav,
+.brand,
+.heading,
+.control,
+.desk span,
+.empty,
+.caption,
+.model {
+	display: flex;
+	align-items: center;
+}
+.bar {
+	gap: 30px;
+	padding: 0 max(4cqw, (100% - 1160px) / 2);
+	min-height: 72px;
+	background: var(--surface);
+	border-bottom: 1px solid var(--edge);
+}
+.brand {
+	gap: 9px;
+	font-weight: 650;
+	letter-spacing: -1px;
+	font-size: 26px;
+}
+.brand svg {
+	color: var(--accent);
+}
+.bar nav {
+	gap: 4px;
+	border-inline-start: 1px solid var(--edge);
+	padding-inline-start: 20px;
+}
+.bar button,
+button.refresh {
+	padding: 8px 12px;
+	border-radius: 8px;
+	font-weight: 500;
+	color: var(--muted);
+}
+.bar button:enabled:hover,
+button.refresh:enabled:hover {
+	background: var(--wash);
+	color: var(--accent);
+}
+.bar button.agent {
+	margin-inline-start: auto;
+	color: var(--ink);
+	border: 1px solid var(--edge);
+	padding: 9px 15px;
+}
+.body {
+	max-width: 1060px;
+	width: 90%;
+	margin: auto;
+	padding: clamp(36px, 6vh, 72px) 0 80px;
+}
+.heading {
+	gap: 12px;
+	margin-bottom: 22px;
+}
+.home :is(h1, h2) {
+	font-family: Georgia, "Times New Roman", serif;
+	font-weight: 400;
+	letter-spacing: -0.04em;
+	line-height: 1.14;
+	margin: 0 auto 0 0;
+}
+.home h1 {
+	font-size: clamp(32px, 4cqw, 44px);
+}
+.home h2 {
+	font-size: 32px;
+}
+.choices {
+	border: 0;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 18px;
+}
+.choices button {
+	display: block;
+	border-radius: 14px;
+	border: 1px solid var(--edge);
+	overflow: hidden;
+	background: var(--surface);
+	box-shadow: 0 2px 3px #13281705;
+	text-align: left;
+}
+.choices button[aria-pressed="true"] {
+	border-color: var(--accent);
+	box-shadow: 0 0 0 1.5px var(--accent);
+}
+.choices button:hover {
+	border-color: var(--accent);
+}
+.cover {
+	display: block;
+	background-color: #f4ebe0;
+	background-image: radial-gradient(#ddcdb8 0.9px, transparent 1px);
+	background-size: 12px 12px;
+	overflow: hidden;
+}
+.cover svg {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+.caption {
+	padding: 16px 18px;
+	justify-content: space-between;
+	font-size: 16px;
+	font-weight: 550;
+	letter-spacing: -0.015em;
+	gap: 4px;
+}
+.caption span {
+	flex: none;
+	display: grid;
+	place-items: center;
+	height: 21px;
+	width: 21px;
+	border-radius: 50%;
+	border: 1.5px solid var(--edge);
+}
+button[aria-pressed="true"] .caption span {
+	background: var(--accent);
+	border-color: transparent;
+	color: var(--surface);
+}
+.caption svg {
+	width: 15px;
+	stroke-width: 2.6;
+}
+.home output {
+	display: block;
+	margin: 12px 0 0;
+	color: var(--muted);
+	font-size: 13px;
+}
+.form {
+	display: grid;
+	grid-template-columns: 1.45fr 1fr auto;
+	gap: 18px;
+	align-items: end;
+	margin-top: 24px;
+}
+.form label {
+	display: grid;
+	gap: 7px;
+	font-size: 13px;
+	font-weight: 550;
+}
+.form :where(label) > input,
+.control :is(input, select),
+button.create {
+	height: 46px;
+	padding: 0 15px;
+	font-size: 15px;
+	font-weight: 400;
+	border: 1px solid var(--edge);
+	border-radius: 9px;
+	background: var(--surface);
+	width: 100%;
+}
+.home input::placeholder {
+	color: var(--muted);
+	opacity: 0.85;
+}
+.control {
+	position: relative;
+	max-width: 100%;
+}
+.control select,
+.control input {
+	padding-left: 41px;
+	text-overflow: ellipsis;
+}
+.control select {
+	appearance: none;
+	padding-right: 40px;
+}
+.control svg {
+	position: absolute;
+	pointer-events: none;
+	color: var(--muted);
+	left: 14px;
+}
+.control svg:last-child {
+	left: auto;
+	right: 13px;
+	width: 16px;
+}
+button.create {
+	color: var(--surface);
+	background: var(--accent);
+	border: 0;
+	font-weight: 550;
+	gap: 20px;
+	padding: 0 22px;
+}
+button.create:disabled {
+	opacity: 0.65;
+}
+button.create:enabled:hover {
+	background: color-mix(in srgb, var(--accent) 82%, var(--ink));
+}
+.model {
+	grid-area: 2 / 1 / 3 / -1;
+	gap: 12px;
+	flex-wrap: wrap;
+}
+.model button {
+	padding: 8px 14px;
+	border: 1px solid var(--edge);
+	border-radius: 9px;
+	background: var(--surface);
+}
+.saved {
+	margin-top: clamp(40px, 6vh, 68px);
+	border-top: 1px solid var(--edge);
+	padding-top: 34px;
+}
+.saved .heading {
+	margin-bottom: 18px;
+	gap: 8px;
+}
+.heading .control {
+	max-width: 42%;
+}
+.heading .control :is(input, select) {
+	height: 38px;
+	font-size: 14px;
+}
+.heading .control input {
+	max-width: 218px;
+}
+button.refresh {
+	padding: 9px;
+}
+.saved .desk {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) 16% 15% 17% auto;
+	gap: 14px;
+	text-align: left;
+	background: var(--surface);
+	border: 1px solid var(--edge);
+	padding: 15px 20px;
+	margin: 8px 0;
+	border-radius: 11px;
+	width: 100%;
+	color: var(--muted);
+}
+.desk strong {
+	color: var(--ink);
+	font-size: 16px;
+	font-weight: 550;
+	overflow-wrap: anywhere;
+}
+.desk span {
+	gap: 7px;
+}
+.emblem {
+	background: var(--wash);
+	border-radius: 8px;
+	padding: 10px;
+	color: var(--accent);
+}
+.desk:hover {
+	border-color: var(--accent);
+}
+.empty {
+	gap: 10px;
+	justify-content: center;
+	padding: 28px;
+	color: var(--muted);
+	border-radius: 10px;
+	border: 1px dashed var(--edge);
+}
+.empty button {
+	color: var(--accent);
+	text-decoration: underline;
+}
+@container (max-width: 800px) {
+	.body {
+		width: 92%;
+	}
+	.bar {
+		gap: 14px;
+	}
+	.bar nav {
+		padding-inline-start: 10px;
+	}
+	.choices,
+	.form {
+		gap: 12px;
+	}
+	.caption {
+		padding: 13px;
+		font-size: 14px;
+	}
+	.form {
+		grid-template-columns: 1fr 1fr;
+	}
+	.model {
+		grid-area: auto;
+		grid-column: 1 / -1;
+	}
+	button.create {
+		grid-column: 1 / -1;
+	}
+	.saved .desk {
+		grid-template-columns: auto 1fr auto auto;
+	}
+	.desk time,
+	.desk span:nth-of-type(3) {
+		display: none;
+	}
+}
+@container (max-width: 610px) {
+	.bar {
+		display: grid;
+		grid-template-columns: 1fr auto;
+		gap: 10px;
+		padding: 15px 5% 8px;
+	}
+	.bar nav {
+		grid-area: 2 / 1 / 3 / -1;
+		justify-content: space-between;
+		padding: 0;
+		border: 0;
+	}
+	.bar nav button {
+		padding: 8px 4px;
+	}
+	.body {
+		width: 90%;
+		padding: 26px 0 48px;
+	}
+	.heading {
+		margin-bottom: 16px;
+	}
+	.choices {
+		grid-template-columns: 1fr;
+		gap: 10px;
+	}
+	.choices button {
+		display: grid;
+		grid-template-columns: 31% 1fr;
+		gap: 0;
+		border-radius: 10px;
+	}
+	.cover {
+		height: 64px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+	.cover svg {
+		height: 100%;
+		width: auto;
+	}
+	.caption {
+		padding: 10px 13px;
+		font-size: 15px;
+	}
+	.form {
+		grid-template-columns: 1fr;
+		margin-top: 18px;
+	}
+	.form label {
+		gap: 5px;
+	}
+	.saved {
+		margin-top: 30px;
+		padding-top: 24px;
+	}
+	.saved h2 {
+		font-size: 25px;
+	}
+	.saved .desk {
+		padding: 12px;
+		gap: 9px;
+		font-size: 12px;
+	}
+	.desk strong {
+		font-size: 14px;
+	}
+	.desk span {
+		gap: 4px;
+	}
+	.heading .control :is(input, select) {
+		font-size: 13px;
+		padding-left: 30px;
+		padding-right: 5px;
+	}
+	.heading .control select {
+		padding-right: 23px;
+	}
+	.heading .control svg {
+		left: 8px;
+		width: 15px;
+	}
+	.heading .control svg:last-child {
+		left: auto;
+		right: 6px;
+	}
+	.form :where(label) > input,
+	.form select {
+		font-size: 16px;
+	}
+}

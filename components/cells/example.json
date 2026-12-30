@@ -1,0 +1,26 @@
+{
+	"title": "Cells",
+	"note": "Made up: a garden",
+	"tiles": [
+		{
+			"title": "Plants that came up",
+			"component": "cells",
+			"wide": true,
+			"data": [
+				{
+					"id": "north",
+					"group": "north",
+					"kind": "",
+					"state": "up",
+					"label": "North",
+					"head": true,
+					"note": "2 of 3"
+				},
+				{ "id": "a", "group": "north", "kind": "herbs", "state": "up", "label": "Mint" },
+				{ "id": "b", "group": "north", "kind": "herbs", "state": "up", "label": "Dill" },
+				{ "id": "c", "group": "north", "kind": "trees", "state": "not yet", "label": "Alder" }
+			],
+			"options": { "states": [{ "id": "up", "look": "plain" }, { "id": "not yet", "look": "none" }] }
+		}
+	]
+}

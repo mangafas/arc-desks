@@ -1,0 +1,25 @@
+{
+	"title": "Chat",
+	"note": "Made up: with `ask`, it would follow the run that was chosen",
+	"tiles": [
+		{
+			"title": "Late frost",
+			"component": "chat",
+			"wide": true,
+			"data": [
+				{
+					"id": "run-1",
+					"kind": "once",
+					"state": "done",
+					"title": "Late frost",
+					"text": "Which beds need cover if it freezes on Friday?",
+					"by": "Ann",
+					"at": "2026-10-14T09:12:00Z",
+					"ended": "2026-10-14T09:14:00Z",
+					"answer": "**North and East.** Both have seedlings under two weeks old. The other beds are past that.",
+					"error": null
+				}
+			]
+		}
+	]
+}

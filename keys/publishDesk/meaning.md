@@ -1,0 +1,1 @@
+Publish a saved revision to everyone in this world. Give {id,revision,item,base,page?,tile?} or {id,item,base,withdraw:true}. A person with Pin or a private desk admin must approve. Read kit.builder kitGuide first.

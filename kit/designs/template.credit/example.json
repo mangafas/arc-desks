@@ -1,0 +1,1780 @@
+{
+	"title": "Credit portfolio",
+	"note": "Invented book and agent history · 18 December 2026",
+	"full": true,
+	"tiles": [
+		{
+			"title": "Book filters",
+			"component": "filters",
+			"ask": {
+				"arc": "kit.template.credit",
+				"key": "illustrate",
+				"args": {
+					"view": "book"
+				}
+			},
+			"bare": true,
+			"sets": {
+				"sector": "sector",
+				"rating": "rating",
+				"region": "region"
+			},
+			"options": {
+				"filters": [
+					{
+						"id": "sector",
+						"label": "Sector"
+					},
+					{
+						"id": "rating",
+						"label": "Rating"
+					},
+					{
+						"id": "region",
+						"label": "Region"
+					}
+				]
+			},
+			"area": "filters"
+		},
+		{
+			"title": "The credit book",
+			"component": "figures",
+			"ask": {
+				"arc": "kit.template.credit",
+				"key": "illustrate",
+				"args": {
+					"view": "creditFigures",
+					"sector": "$sector",
+					"region": "$region",
+					"rating": "$rating"
+				}
+			},
+			"bare": true,
+			"area": "figures"
+		}
+	],
+	"tabs": [
+		{
+			"id": "today",
+			"title": "Today",
+			"pattern": "kit.pattern.review",
+			"bind": {
+				"summary": {
+					"title": "The last 30 days",
+					"ask": {
+						"arc": "kit.template.credit",
+						"key": "illustrate",
+						"args": {
+							"view": "tiles",
+							"sector": "$sector",
+							"region": "$region",
+							"rating": "$rating"
+						}
+					}
+				},
+				"queue": {
+					"title": "Waiting for you",
+					"ask": {
+						"arc": "kit.template.credit",
+						"key": "illustrate",
+						"args": {
+							"view": "queue",
+							"sector": "$sector",
+							"region": "$region",
+							"rating": "$rating"
+						}
+					}
+				},
+				"detail": {
+					"title": "Terms and risk",
+					"ask": {
+						"arc": "kit.template.credit",
+						"key": "illustrate",
+						"args": {
+							"view": "review",
+							"sector": "$sector",
+							"region": "$region",
+							"rating": "$rating",
+							"id": "$item"
+						}
+					}
+				}
+			},
+			"tiles": [
+				{
+					"title": "What moved net exposure",
+					"component": "bridge",
+					"note": "USD m, 11 to 18 December",
+					"options": {
+						"value": {
+							"unit": "USD m",
+							"kind": "number"
+						}
+					},
+					"ask": {
+						"arc": "kit.template.credit",
+						"key": "illustrate",
+						"args": {
+							"view": "bridge",
+							"sector": "$sector",
+							"region": "$region",
+							"rating": "$rating"
+						}
+					}
+				},
+				{
+					"title": "Spreads by sector",
+					"component": "multiples",
+					"note": "Average, one scale for all",
+					"options": {
+						"series": "sector",
+						"value": {
+							"id": "spread",
+							"label": "Spread",
+							"unit": "bp",
+							"kind": "number"
+						}
+					},
+					"ask": {
+						"arc": "kit.template.credit",
+						"key": "illustrate",
+						"args": {
+							"view": "history",
+							"sector": "$sector"
+						}
+					}
+				}
+			]
+		},
+		{
+			"id": "names",
+			"title": "Names",
+			"pattern": "kit.pattern.detail",
+			"bind": {
+				"list": {
+					"title": "Names",
+					"options": {
+						"toolbar": true,
+						"groups": ["sector", "rating", "region", "bucket"],
+						"view": {
+							"groupBy": ["sector"],
+							"sort": {
+								"column": "net",
+								"desc": true
+							}
+						},
+						"columns": [
+							{
+								"id": "name",
+								"label": "Name"
+							},
+							{
+								"id": "rating",
+								"label": "Rating",
+								"kind": "tag"
+							},
+							{
+								"id": "commitment",
+								"label": "Commitment",
+								"total": true,
+								"unit": "USD m",
+								"kind": "number"
+							},
+							{
+								"id": "hedged",
+								"label": "Hedged",
+								"total": true,
+								"unit": "USD m",
+								"kind": "number"
+							},
+							{
+								"id": "net",
+								"label": "Net",
+								"total": true,
+								"unit": "USD m",
+								"kind": "number"
+							},
+							{
+								"id": "spread",
+								"label": "Spread",
+								"unit": "bp",
+								"kind": "number"
+							},
+							{
+								"id": "move",
+								"label": "Week’s move",
+								"signed": true,
+								"unit": "bp",
+								"kind": "number"
+							},
+							{
+								"id": "loss",
+								"label": "Expected loss",
+								"total": true,
+								"digits": 1,
+								"unit": "USD m",
+								"kind": "number"
+							},
+							{
+								"id": "maturity",
+								"label": "Maturity",
+								"kind": "date"
+							},
+							{
+								"id": "sector",
+								"label": "Sector",
+								"hidden": true
+							},
+							{
+								"id": "region",
+								"label": "Region",
+								"hidden": true
+							},
+							{
+								"id": "bucket",
+								"label": "Tenor",
+								"hidden": true
+							}
+						]
+					},
+					"ask": {
+						"arc": "kit.template.credit",
+						"key": "illustrate",
+						"args": {
+							"view": "book",
+							"sector": "$sector",
+							"region": "$region",
+							"rating": "$rating"
+						}
+					},
+					"wide": true
+				},
+				"detail": {
+					"title": "Terms and risk",
+					"ask": {
+						"arc": "kit.template.credit",
+						"key": "illustrate",
+						"args": {
+							"view": "name",
+							"sector": "$sector",
+							"region": "$region",
+							"rating": "$rating",
+							"id": "$item"
+						}
+					}
+				}
+			},
+			"tiles": [
+				{
+					"title": "Coming up",
+					"component": "timeline",
+					"options": {
+						"today": "today"
+					},
+					"ask": {
+						"arc": "kit.template.credit",
+						"key": "illustrate",
+						"args": {
+							"view": "ahead",
+							"sector": "$sector",
+							"region": "$region",
+							"rating": "$rating",
+							"id": "$item"
+						}
+					},
+					"sets": {
+						"item": "ref"
+					},
+					"wide": true
+				},
+				{
+					"title": "Loss in a year",
+					"component": "distribution",
+					"note": "4,000 simulated years. Drag the line",
+					"options": {
+						"each": "year",
+						"cut": 0.95,
+						"cuts": [0.5, 0.9, 0.95, 0.99],
+						"value": {
+							"label": "Loss",
+							"unit": "USD m",
+							"kind": "number",
+							"id": "value"
+						}
+					},
+					"ask": {
+						"arc": "kit.template.credit",
+						"key": "illustrate",
+						"args": {
+							"view": "losses",
+							"sector": "$sector",
+							"region": "$region",
+							"rating": "$rating",
+							"id": "$item"
+						}
+					},
+					"wide": true
+				},
+				{
+					"title": "What matters most",
+					"component": "ranges",
+					"note": "One lever at a time, both ways",
+					"options": {
+						"bars": true,
+						"value": {
+							"label": "Gain or loss",
+							"signed": true,
+							"digits": 1,
+							"unit": "USD m",
+							"kind": "number"
+						}
+					},
+					"ask": {
+						"arc": "kit.template.credit",
+						"key": "illustrate",
+						"args": {
+							"view": "levers",
+							"sector": "$sector",
+							"region": "$region",
+							"rating": "$rating",
+							"id": "$item"
+						}
+					}
+				}
+			]
+		},
+		{
+			"id": "concentration",
+			"title": "Concentration",
+			"tiles": [
+				{
+					"title": "Net exposure",
+					"component": "treemap",
+					"note": "Press a sector’s name to go into it",
+					"options": {
+						"name": "name",
+						"group": "sector",
+						"size": {
+							"id": "net",
+							"label": "Net exposure",
+							"unit": "USD m",
+							"kind": "number"
+						},
+						"tone": {
+							"id": "move",
+							"label": "Week’s spread move",
+							"signed": true,
+							"unit": "bp",
+							"kind": "number"
+						}
+					},
+					"ask": {
+						"arc": "kit.template.credit",
+						"key": "illustrate",
+						"args": {
+							"view": "book",
+							"sector": "$sector",
+							"region": "$region",
+							"rating": "$rating"
+						}
+					},
+					"wide": true,
+					"sets": {
+						"item": "id"
+					}
+				},
+				{
+					"title": "Use of limits",
+					"component": "limits",
+					"note": "USD m. The line is the limit",
+					"options": {
+						"value": {
+							"unit": "USD m",
+							"kind": "number"
+						}
+					},
+					"ask": {
+						"arc": "kit.template.credit",
+						"key": "illustrate",
+						"args": {
+							"view": "limits",
+							"sector": "$sector",
+							"region": "$region",
+							"rating": "$rating"
+						}
+					},
+					"sets": {
+						"item": "id"
+					}
+				},
+				{
+					"title": "Share of net exposure",
+					"component": "slope",
+					"note": "%. The two that moved most are in colour",
+					"options": {
+						"ends": ["18 Sep", "18 Dec"],
+						"value": {
+							"digits": 1,
+							"unit": "%",
+							"kind": "number"
+						}
+					},
+					"ask": {
+						"arc": "kit.template.credit",
+						"key": "illustrate",
+						"args": {
+							"view": "shares",
+							"sector": "$sector",
+							"region": "$region",
+							"rating": "$rating"
+						}
+					}
+				},
+				{
+					"title": "Terms and risk",
+					"ask": {
+						"arc": "kit.template.credit",
+						"key": "illustrate",
+						"args": {
+							"view": "name",
+							"sector": "$sector",
+							"region": "$region",
+							"rating": "$rating",
+							"id": "$item"
+						}
+					},
+					"component": "record",
+					"empty": "No matching name",
+					"wide": true
+				}
+			]
+		},
+		{
+			"id": "heatmaps",
+			"title": "Heatmaps",
+			"tiles": [
+				{
+					"title": "Breakdown",
+					"component": "settings",
+					"data": [
+						{
+							"id": "across",
+							"label": "Across",
+							"kind": "choice",
+							"start": "rating",
+							"options": [
+								{
+									"id": "rating",
+									"label": "Rating"
+								},
+								{
+									"id": "region",
+									"label": "Region"
+								},
+								{
+									"id": "bucket",
+									"label": "Tenor"
+								}
+							]
+						},
+						{
+							"id": "measure",
+							"label": "Measure",
+							"kind": "choice",
+							"start": "net",
+							"options": [
+								{
+									"id": "net",
+									"label": "Net exposure"
+								},
+								{
+									"id": "commitment",
+									"label": "Commitment"
+								},
+								{
+									"id": "hedged",
+									"label": "Hedged"
+								},
+								{
+									"id": "loss",
+									"label": "Expected loss"
+								},
+								{
+									"id": "cs01",
+									"label": "CS01"
+								}
+							]
+						}
+					],
+					"sets": {
+						"heatacross": "across",
+						"heatmeasure": "measure"
+					},
+					"wide": true
+				},
+				{
+					"title": "Breakdown",
+					"component": "part",
+					"ask": {
+						"arc": "kit.template.credit",
+						"key": "illustrate",
+						"args": {
+							"view": "breakdown",
+							"sector": "$sector",
+							"region": "$region",
+							"rating": "$rating",
+							"across": "$heatacross",
+							"measure": "$heatmeasure",
+							"prefix": "heat"
+						}
+					},
+					"bare": true,
+					"wide": true
+				},
+				{
+					"title": "How alike sectors move",
+					"component": "heatmap",
+					"note": "Correlation of daily spread moves",
+					"options": {
+						"row": "row",
+						"column": "column",
+						"diverging": true,
+						"value": {
+							"id": "like",
+							"label": "Correlation",
+							"kind": "number",
+							"digits": 2
+						}
+					},
+					"ask": {
+						"arc": "kit.template.credit",
+						"key": "illustrate",
+						"args": {
+							"view": "alike"
+						}
+					}
+				},
+				{
+					"title": "Ratings, a year on",
+					"component": "heatmap",
+					"note": "Row: a year ago. Column: now",
+					"options": {
+						"row": "row",
+						"column": "column",
+						"value": {
+							"id": "share",
+							"label": "Share of names",
+							"unit": "%",
+							"kind": "number"
+						}
+					},
+					"ask": {
+						"arc": "kit.template.credit",
+						"key": "illustrate",
+						"args": {
+							"view": "migration"
+						}
+					}
+				}
+			]
+		},
+		{
+			"id": "curves",
+			"title": "Curves",
+			"tiles": [
+				{
+					"title": "Curve",
+					"component": "settings",
+					"data": [
+						{
+							"id": "grade",
+							"label": "Rating",
+							"kind": "choice",
+							"start": "BB",
+							"options": [
+								{
+									"id": "A",
+									"label": "A"
+								},
+								{
+									"id": "BBB",
+									"label": "BBB"
+								},
+								{
+									"id": "BB",
+									"label": "BB"
+								},
+								{
+									"id": "B",
+									"label": "B"
+								},
+								{
+									"id": "CCC",
+									"label": "CCC"
+								}
+							]
+						}
+					],
+					"sets": {
+						"grade": "grade"
+					},
+					"wide": true
+				},
+				{
+					"title": "Day",
+					"component": "scrubber",
+					"ask": {
+						"arc": "kit.template.credit",
+						"key": "illustrate",
+						"args": {
+							"view": "days"
+						}
+					},
+					"sets": {
+						"date": "id"
+					},
+					"wide": true
+				},
+				{
+					"title": "Spread by maturity",
+					"component": "chart",
+					"options": {
+						"mark": "line",
+						"series": "series",
+						"highlight": ["18 Dec", "Then"],
+						"x": {
+							"id": "tenor",
+							"label": "Maturity",
+							"unit": "years",
+							"kind": "number",
+							"zero": true
+						},
+						"y": {
+							"id": "spread",
+							"label": "Spread",
+							"zero": true,
+							"unit": "bp",
+							"kind": "number"
+						}
+					},
+					"ask": {
+						"arc": "kit.template.credit",
+						"key": "illustrate",
+						"args": {
+							"view": "curve",
+							"rating": "$grade",
+							"date": "$date"
+						}
+					},
+					"wide": true
+				},
+				{
+					"title": "Spreads over time",
+					"component": "chart",
+					"note": "Drag along the small chart to look closer",
+					"options": {
+						"series": "sector",
+						"highlight": ["Real estate", "Energy"],
+						"x": {
+							"id": "date",
+							"label": "Date",
+							"scale": "date"
+						},
+						"y": {
+							"id": "spread",
+							"label": "Spread",
+							"unit": "bp",
+							"kind": "number"
+						},
+						"mark": "line",
+						"window": [
+							{
+								"label": "1 month",
+								"steps": 21
+							},
+							{
+								"label": "3 months",
+								"steps": 63
+							},
+							{
+								"label": "All",
+								"steps": 1000
+							}
+						]
+					},
+					"ask": {
+						"arc": "kit.template.credit",
+						"key": "illustrate",
+						"args": {
+							"view": "history",
+							"sector": "$line"
+						}
+					},
+					"wide": true
+				},
+				{
+					"title": "Spreads by sector",
+					"component": "multiples",
+					"note": "Average, one scale for all",
+					"options": {
+						"series": "sector",
+						"value": {
+							"id": "spread",
+							"label": "Spread",
+							"unit": "bp",
+							"kind": "number"
+						}
+					},
+					"ask": {
+						"arc": "kit.template.credit",
+						"key": "illustrate",
+						"args": {
+							"view": "history"
+						}
+					},
+					"wide": true,
+					"sets": {
+						"line": "sector"
+					}
+				}
+			]
+		},
+		{
+			"id": "scenarios",
+			"title": "Scenarios",
+			"tiles": [
+				{
+					"title": "Scenario",
+					"note": "Temporary calculation",
+					"component": "levers",
+					"sets": {
+						"spread": "spread",
+						"defaults": "defaults",
+						"recovery": "recovery",
+						"basis": "basis"
+					},
+					"data": [
+						{
+							"id": "spread",
+							"label": "Spreads move",
+							"unit": "bp",
+							"min": -100,
+							"max": 400,
+							"step": 10,
+							"start": 100,
+							"signed": true
+						},
+						{
+							"id": "defaults",
+							"label": "Weakest names default",
+							"min": 0,
+							"max": 8,
+							"step": 1,
+							"start": 0
+						},
+						{
+							"id": "recovery",
+							"label": "Recovered in default",
+							"unit": "%",
+							"min": 0,
+							"max": 80,
+							"step": 5,
+							"start": 40
+						},
+						{
+							"id": "basis",
+							"label": "Hedges lag loans by",
+							"unit": "bp",
+							"min": -50,
+							"max": 150,
+							"step": 5,
+							"start": 0,
+							"signed": true
+						}
+					],
+					"options": {
+						"presets": [
+							{
+								"label": "Quiet",
+								"values": {
+									"spread": -30
+								}
+							},
+							{
+								"label": "Bad year",
+								"values": {
+									"spread": 300,
+									"defaults": 2,
+									"basis": 60
+								}
+							},
+							{
+								"label": "One goes",
+								"values": {
+									"spread": 0,
+									"defaults": 1,
+									"recovery": 20
+								}
+							}
+						]
+					}
+				},
+				{
+					"title": "Gain or loss by sector",
+					"component": "chart",
+					"options": {
+						"mark": "bar",
+						"across": true,
+						"sort": "up",
+						"x": {
+							"id": "sector",
+							"label": "Sector",
+							"scale": "category"
+						},
+						"y": {
+							"id": "pnl",
+							"label": "Gain or loss",
+							"signed": true,
+							"digits": 1,
+							"unit": "USD m",
+							"kind": "number"
+						}
+					},
+					"ask": {
+						"arc": "kit.template.credit",
+						"key": "illustrate",
+						"args": {
+							"view": "shock",
+							"sector": "$sector",
+							"region": "$region",
+							"rating": "$rating",
+							"spread": "$spread",
+							"defaults": "$defaults",
+							"recovery": "$recovery",
+							"basis": "$basis"
+						}
+					}
+				},
+				{
+					"title": "Result",
+					"component": "figures",
+					"ask": {
+						"arc": "kit.template.credit",
+						"key": "illustrate",
+						"args": {
+							"view": "result",
+							"sector": "$sector",
+							"region": "$region",
+							"rating": "$rating",
+							"spread": "$spread",
+							"defaults": "$defaults",
+							"recovery": "$recovery",
+							"basis": "$basis"
+						}
+					},
+					"wide": true
+				},
+				{
+					"title": "Spreads against defaults",
+					"component": "heatmap",
+					"note": "Press a cell to set the levers to it",
+					"options": {
+						"row": "row",
+						"column": "column",
+						"diverging": true,
+						"value": {
+							"id": "pnl",
+							"label": "Gain or loss",
+							"signed": true,
+							"unit": "USD m",
+							"kind": "number"
+						}
+					},
+					"ask": {
+						"arc": "kit.template.credit",
+						"key": "illustrate",
+						"args": {
+							"view": "shockGrid",
+							"sector": "$sector",
+							"region": "$region",
+							"rating": "$rating"
+						}
+					},
+					"sets": {
+						"defaults": "defaults",
+						"spread": "spread",
+						"basis": "basis",
+						"recovery": "recovery"
+					}
+				},
+				{
+					"title": "What matters most",
+					"component": "ranges",
+					"note": "One lever at a time, both ways",
+					"options": {
+						"bars": true,
+						"value": {
+							"label": "Gain or loss",
+							"signed": true,
+							"digits": 1,
+							"unit": "USD m",
+							"kind": "number"
+						}
+					},
+					"ask": {
+						"arc": "kit.template.credit",
+						"key": "illustrate",
+						"args": {
+							"view": "levers",
+							"sector": "$sector",
+							"region": "$region",
+							"rating": "$rating"
+						}
+					}
+				}
+			]
+		},
+		{
+			"id": "losses",
+			"title": "Losses",
+			"tiles": [
+				{
+					"title": "Loss in a year",
+					"component": "distribution",
+					"note": "4,000 simulated years. Drag the line",
+					"options": {
+						"each": "year",
+						"cut": 0.95,
+						"cuts": [0.5, 0.9, 0.95, 0.99],
+						"value": {
+							"label": "Loss",
+							"unit": "USD m",
+							"kind": "number",
+							"id": "value"
+						}
+					},
+					"ask": {
+						"arc": "kit.template.credit",
+						"key": "illustrate",
+						"args": {
+							"view": "losses",
+							"sector": "$sector",
+							"region": "$region",
+							"rating": "$rating",
+							"within": "$lossSector"
+						}
+					},
+					"wide": true
+				},
+				{
+					"title": "Loss by sector",
+					"component": "ranges",
+					"note": "The average, and all but the worst 1%",
+					"options": {
+						"value": {
+							"label": "Loss in a year",
+							"unit": "USD m",
+							"kind": "number"
+						}
+					},
+					"ask": {
+						"arc": "kit.template.credit",
+						"key": "illustrate",
+						"args": {
+							"view": "lossBySector",
+							"sector": "$sector",
+							"region": "$region",
+							"rating": "$rating"
+						}
+					},
+					"sets": {
+						"lossSector": "id"
+					}
+				},
+				{
+					"title": "Who is in the worst years",
+					"component": "chart",
+					"note": "Average loss in the worst 1%",
+					"options": {
+						"mark": "bar",
+						"across": true,
+						"x": {
+							"id": "name",
+							"label": "Name",
+							"scale": "category"
+						},
+						"y": {
+							"id": "share",
+							"label": "Loss",
+							"digits": 1,
+							"unit": "USD m",
+							"kind": "number"
+						}
+					},
+					"ask": {
+						"arc": "kit.template.credit",
+						"key": "illustrate",
+						"args": {
+							"view": "tail",
+							"sector": "$sector",
+							"region": "$region",
+							"rating": "$rating",
+							"within": "$lossSector"
+						}
+					},
+					"sets": {
+						"item": "id"
+					}
+				},
+				{
+					"title": "Terms and risk",
+					"ask": {
+						"arc": "kit.template.credit",
+						"key": "illustrate",
+						"args": {
+							"view": "name",
+							"sector": "$sector",
+							"region": "$region",
+							"rating": "$rating",
+							"id": "$item"
+						}
+					},
+					"component": "record",
+					"empty": "No matching name"
+				}
+			]
+		},
+		{
+			"id": "hedges",
+			"title": "Hedges",
+			"tiles": [
+				{
+					"title": "Who bears the exposure",
+					"component": "flow",
+					"note": "USD m. Point at a part to follow it",
+					"options": {
+						"value": {
+							"unit": "USD m",
+							"kind": "number"
+						},
+						"stages": ["Sector", "What was done", "Who bears it"]
+					},
+					"ask": {
+						"arc": "kit.template.credit",
+						"key": "illustrate",
+						"args": {
+							"view": "flows",
+							"sector": "$sector",
+							"region": "$region",
+							"rating": "$rating"
+						}
+					},
+					"wide": true
+				},
+				{
+					"title": "Ways to cut Alder Storage",
+					"component": "compare",
+					"options": {
+						"criteria": [
+							{
+								"id": "cost",
+								"label": "Cost in a year",
+								"unit": "USD m",
+								"kind": "number",
+								"digits": 1,
+								"better": "low"
+							},
+							{
+								"id": "cut",
+								"label": "Loss it removes",
+								"unit": "USD m",
+								"kind": "number",
+								"better": "high"
+							},
+							{
+								"id": "gap",
+								"label": "Left uncovered at the end",
+								"unit": "months",
+								"kind": "number",
+								"better": "low"
+							},
+							{
+								"id": "days",
+								"label": "Time to do it",
+								"unit": "days",
+								"kind": "number",
+								"better": "low"
+							},
+							{
+								"id": "client",
+								"label": "Client must agree",
+								"kind": "text"
+							}
+						]
+					},
+					"ask": {
+						"arc": "kit.template.credit",
+						"key": "illustrate",
+						"args": {
+							"view": "options"
+						}
+					},
+					"wide": true
+				},
+				{
+					"title": "Hedges against loans",
+					"component": "stack",
+					"note": "Press a part’s name to leave it out",
+					"options": {
+						"value": {
+							"label": "Commitment",
+							"unit": "USD m",
+							"kind": "number",
+							"id": "value"
+						},
+						"across": "Years left on the loan",
+						"at": "at",
+						"part": "part"
+					},
+					"ask": {
+						"arc": "kit.template.credit",
+						"key": "illustrate",
+						"args": {
+							"view": "ladder",
+							"sector": "$sector",
+							"region": "$region",
+							"rating": "$rating"
+						}
+					},
+					"wide": true
+				}
+			]
+		},
+		{
+			"id": "explore",
+			"title": "Explore",
+			"tiles": [
+				{
+					"title": "Breakdown",
+					"component": "settings",
+					"data": [
+						{
+							"id": "down",
+							"label": "Down",
+							"kind": "choice",
+							"start": "sector",
+							"options": [
+								{
+									"id": "sector",
+									"label": "Sector"
+								},
+								{
+									"id": "rating",
+									"label": "Rating"
+								},
+								{
+									"id": "region",
+									"label": "Region"
+								},
+								{
+									"id": "bucket",
+									"label": "Tenor"
+								}
+							]
+						},
+						{
+							"id": "across",
+							"label": "Across",
+							"kind": "choice",
+							"start": "region",
+							"options": [
+								{
+									"id": "sector",
+									"label": "Sector"
+								},
+								{
+									"id": "rating",
+									"label": "Rating"
+								},
+								{
+									"id": "region",
+									"label": "Region"
+								},
+								{
+									"id": "bucket",
+									"label": "Tenor"
+								}
+							]
+						},
+						{
+							"id": "measure",
+							"label": "Measure",
+							"kind": "choice",
+							"start": "net",
+							"options": [
+								{
+									"id": "net",
+									"label": "Net exposure"
+								},
+								{
+									"id": "commitment",
+									"label": "Commitment"
+								},
+								{
+									"id": "hedged",
+									"label": "Hedged"
+								},
+								{
+									"id": "loss",
+									"label": "Expected loss"
+								},
+								{
+									"id": "cs01",
+									"label": "CS01"
+								}
+							]
+						},
+						{
+							"id": "draw",
+							"label": "Draw as",
+							"kind": "choice",
+							"start": "heat",
+							"options": [
+								{
+									"id": "heat",
+									"label": "Heatmap"
+								},
+								{
+									"id": "bars",
+									"label": "Bars"
+								},
+								{
+									"id": "dots",
+									"label": "Dots"
+								},
+								{
+									"id": "rows",
+									"label": "Rows"
+								}
+							]
+						}
+					],
+					"sets": {
+						"exploredown": "down",
+						"exploreacross": "across",
+						"exploremeasure": "measure",
+						"exploredraw": "draw"
+					},
+					"wide": true
+				},
+				{
+					"title": "Breakdown",
+					"component": "part",
+					"ask": {
+						"arc": "kit.template.credit",
+						"key": "illustrate",
+						"args": {
+							"view": "breakdown",
+							"sector": "$sector",
+							"region": "$region",
+							"rating": "$rating",
+							"down": "$exploredown",
+							"across": "$exploreacross",
+							"measure": "$exploremeasure",
+							"draw": "$exploredraw",
+							"prefix": "explore"
+						}
+					},
+					"bare": true,
+					"wide": true
+				}
+			]
+		},
+		{
+			"id": "pipeline",
+			"title": "Pipeline",
+			"tiles": [
+				{
+					"title": "Proposals",
+					"component": "stages",
+					"options": {
+						"stages": ["Proposed", "Checked", "With approver", "Ready", "Done"],
+						"movable": true
+					},
+					"ask": {
+						"arc": "kit.template.credit",
+						"key": "illustrate",
+						"args": {
+							"view": "cards",
+							"sector": "$sector",
+							"region": "$region",
+							"rating": "$rating"
+						}
+					},
+					"wide": true,
+					"sets": {
+						"card": "id",
+						"item": "ref"
+					}
+				},
+				{
+					"title": "Its steps",
+					"component": "steps",
+					"note": "At the start of the day. Moves are temporary",
+					"options": {
+						"states": [
+							{
+								"id": "done",
+								"label": "Done",
+								"look": "plain"
+							},
+							{
+								"id": "next",
+								"label": "Next",
+								"look": "none"
+							},
+							{
+								"id": "stuck",
+								"label": "Stuck",
+								"look": "bad"
+							},
+							{
+								"id": "now",
+								"label": "Now",
+								"look": "hollow"
+							}
+						]
+					},
+					"ask": {
+						"arc": "kit.template.credit",
+						"key": "illustrate",
+						"args": {
+							"view": "steps",
+							"sector": "$sector",
+							"region": "$region",
+							"rating": "$rating",
+							"id": "$card"
+						}
+					}
+				},
+				{
+					"title": "Terms and risk",
+					"ask": {
+						"arc": "kit.template.credit",
+						"key": "illustrate",
+						"args": {
+							"view": "name",
+							"sector": "$sector",
+							"region": "$region",
+							"rating": "$rating",
+							"id": "$item"
+						}
+					},
+					"component": "record",
+					"empty": "No matching name"
+				}
+			]
+		},
+		{
+			"id": "calendar",
+			"title": "Calendar",
+			"tiles": [
+				{
+					"title": "What falls when",
+					"component": "calendar",
+					"options": {
+						"today": "today"
+					},
+					"ask": {
+						"arc": "kit.template.credit",
+						"key": "illustrate",
+						"args": {
+							"view": "dated",
+							"sector": "$sector",
+							"region": "$region",
+							"rating": "$rating"
+						}
+					},
+					"sets": {
+						"item": "ref"
+					},
+					"wide": true
+				},
+				{
+					"title": "Coming up",
+					"component": "timeline",
+					"options": {
+						"today": "today"
+					},
+					"ask": {
+						"arc": "kit.template.credit",
+						"key": "illustrate",
+						"args": {
+							"view": "ahead",
+							"sector": "$sector",
+							"region": "$region",
+							"rating": "$rating"
+						}
+					},
+					"sets": {
+						"item": "ref"
+					},
+					"wide": true
+				},
+				{
+					"title": "Terms and risk",
+					"ask": {
+						"arc": "kit.template.credit",
+						"key": "illustrate",
+						"args": {
+							"view": "name",
+							"sector": "$sector",
+							"region": "$region",
+							"rating": "$rating",
+							"id": "$item"
+						}
+					},
+					"component": "record",
+					"empty": "No matching name"
+				}
+			]
+		},
+		{
+			"id": "wakes",
+			"title": "Agent",
+			"tiles": [
+				{
+					"title": "When it woke",
+					"component": "lanes",
+					"note": "Two weeks. Drag to move",
+					"options": {
+						"states": [
+							{
+								"id": "ok",
+								"label": "As planned",
+								"look": "plain"
+							},
+							{
+								"id": "failed",
+								"label": "Failed",
+								"look": "bad"
+							},
+							{
+								"id": "late",
+								"label": "Late",
+								"look": "hollow"
+							},
+							{
+								"id": "missed",
+								"label": "Missed",
+								"look": "none"
+							}
+						]
+					},
+					"ask": {
+						"arc": "kit.template.credit",
+						"key": "illustrate",
+						"args": {
+							"view": "wakes"
+						}
+					},
+					"wide": true,
+					"sets": {
+						"wake": "id"
+					}
+				},
+				{
+					"title": "Selected wake",
+					"component": "record",
+					"ask": {
+						"arc": "kit.template.credit",
+						"key": "illustrate",
+						"args": {
+							"view": "wake",
+							"id": "$wake"
+						}
+					}
+				},
+				{
+					"title": "Its year",
+					"component": "activity",
+					"options": {
+						"value": {
+							"unit": "asks"
+						}
+					},
+					"ask": {
+						"arc": "kit.template.credit",
+						"key": "illustrate",
+						"args": {
+							"view": "activity"
+						}
+					}
+				}
+			]
+		},
+		{
+			"id": "trace",
+			"title": "Trace",
+			"tiles": [
+				{
+					"title": "What it did",
+					"component": "trace",
+					"options": {
+						"states": [
+							{
+								"id": "ok",
+								"label": "Done",
+								"look": "plain"
+							},
+							{
+								"id": "failed",
+								"label": "Failed",
+								"look": "bad"
+							}
+						]
+					},
+					"ask": {
+						"arc": "kit.template.credit",
+						"key": "illustrate",
+						"args": {
+							"view": "spans",
+							"id": "$wake"
+						}
+					},
+					"wide": true,
+					"empty": "This wake never ran"
+				},
+				{
+					"title": "What its window held",
+					"component": "stack",
+					"note": "It was summarised before turn 10",
+					"options": {
+						"value": {
+							"label": "Held",
+							"unit": "thousand tokens",
+							"kind": "number",
+							"digits": 1,
+							"id": "value"
+						},
+						"across": "Turn",
+						"references": [
+							{
+								"at": 80,
+								"label": "Where it is summarised"
+							}
+						],
+						"at": "at",
+						"part": "part"
+					},
+					"ask": {
+						"arc": "kit.template.credit",
+						"key": "illustrate",
+						"args": {
+							"view": "window"
+						}
+					},
+					"wide": true
+				}
+			]
+		},
+		{
+			"id": "changes",
+			"title": "Changes",
+			"tiles": [
+				{
+					"title": "What rests on what",
+					"component": "network",
+					"ask": {
+						"arc": "kit.template.credit",
+						"key": "illustrate",
+						"args": {
+							"view": "lineage",
+							"changed": "$changed"
+						}
+					},
+					"wide": true
+				},
+				{
+					"title": "Since it last looked",
+					"component": "changes",
+					"ask": {
+						"arc": "kit.template.credit",
+						"key": "illustrate",
+						"args": {
+							"view": "changes"
+						}
+					},
+					"sets": {
+						"changed": "about"
+					}
+				},
+				{
+					"title": "Its note on real estate",
+					"component": "diff",
+					"options": {
+						"names": ["17 December", "18 December"]
+					},
+					"ask": {
+						"arc": "kit.template.credit",
+						"key": "illustrate",
+						"args": {
+							"view": "notes"
+						}
+					}
+				}
+			]
+		},
+		{
+			"id": "evidence",
+			"title": "Evidence",
+			"pattern": "kit.pattern.evidence",
+			"bind": {
+				"claims": {
+					"ask": {
+						"arc": "kit.template.credit",
+						"key": "illustrate",
+						"args": {
+							"view": "claims"
+						}
+					}
+				},
+				"sources": {
+					"ask": {
+						"arc": "kit.template.credit",
+						"key": "illustrate",
+						"args": {
+							"view": "sources",
+							"id": "$claim"
+						}
+					}
+				}
+			},
+			"tiles": []
+		},
+		{
+			"id": "trials",
+			"title": "Trials",
+			"tiles": [
+				{
+					"title": "Passed, by guide",
+					"component": "ranges",
+					"note": "With the range it could plausibly be",
+					"options": {
+						"value": {
+							"label": "Passed",
+							"unit": "%",
+							"kind": "number"
+						}
+					},
+					"ask": {
+						"arc": "kit.template.credit",
+						"key": "illustrate",
+						"args": {
+							"view": "conditions"
+						}
+					},
+					"sets": {
+						"guide": "id"
+					}
+				},
+				{
+					"title": "What a pass costs",
+					"component": "chart",
+					"note": "Up and to the left is better",
+					"options": {
+						"mark": "scatter",
+						"x": {
+							"id": "tokens",
+							"label": "Tokens for a try",
+							"unit": "thousand",
+							"kind": "number"
+						},
+						"y": {
+							"id": "passed",
+							"label": "Passed",
+							"unit": "%",
+							"kind": "number"
+						},
+						"names": "label",
+						"also": [
+							{
+								"id": "label",
+								"label": "Guide",
+								"scale": "category"
+							}
+						]
+					},
+					"ask": {
+						"arc": "kit.template.credit",
+						"key": "illustrate",
+						"args": {
+							"view": "costs"
+						}
+					},
+					"sets": {
+						"guide": "id"
+					}
+				},
+				{
+					"title": "Every try",
+					"component": "outcomes",
+					"note": "Filled passed, hollow failed, a dash never finished",
+					"options": {
+						"row": "row",
+						"column": "column",
+						"result": "result",
+						"states": [
+							{
+								"id": "pass",
+								"label": "Passed",
+								"look": "plain"
+							},
+							{
+								"id": "fail",
+								"label": "Failed",
+								"look": "hollow"
+							},
+							{
+								"id": "none",
+								"label": "Never finished",
+								"look": "none"
+							}
+						]
+					},
+					"ask": {
+						"arc": "kit.template.credit",
+						"key": "illustrate",
+						"args": {
+							"view": "attempts",
+							"guide": "$guide"
+						}
+					},
+					"wide": true,
+					"sets": {
+						"attempt": "id"
+					}
+				},
+				{
+					"title": "One try",
+					"component": "figures",
+					"ask": {
+						"arc": "kit.template.credit",
+						"key": "illustrate",
+						"args": {
+							"view": "tryFigures",
+							"id": "$attempt",
+							"guide": "$guide"
+						}
+					},
+					"wide": true
+				}
+			]
+		}
+	],
+	"layout": {
+		"columns": "minmax(350px, 1fr) 2fr",
+		"areas": ["filters figures"]
+	}
+}

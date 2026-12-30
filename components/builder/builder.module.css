@@ -1,0 +1,400 @@
+/* biome-ignore-all lint/style/noDescendingSpecificity: the bar, the rows and the panel each narrow one shared control */
+/* Arc's own look for the home and the desks. The components, and Roam's conversation, read it from Roam's tokens. */
+.builder {
+	--ink: light-dark(#202822, #ecf0ed);
+	--muted: light-dark(#646c66, #b5bcb7);
+	--edge: light-dark(#d8dcd5, #444f47);
+	--surface: light-dark(#fff, #252e29);
+	--base: light-dark(#fafaf7, #1a201d);
+	--wash: light-dark(#e9f1ec, #2e4338);
+	--accent: light-dark(#17624d, #8bd6b4);
+	--arc-page: var(--base);
+	--arc-edge: var(--edge);
+	--arc-head: light-dark(#f4f6f1, #2b3630);
+	--semantic-color-text-primary: var(--ink);
+	--semantic-color-text-secondary: var(--muted);
+	--semantic-color-text-information: var(--accent);
+	--semantic-color-border-secondary: light-dark(#e7eae4, #38423c);
+	--semantic-color-border-information: var(--accent);
+	--semantic-color-background-canvas: var(--surface);
+	--semantic-color-background-surface: var(--surface);
+	--semantic-color-background-fill-primary: light-dark(#17624d, #2f7d65);
+	--semantic-color-background-fill-primary-hover: light-dark(#0f4c3b, #38937a);
+	--semantic-color-background-fill-primary-active: light-dark(#0f4c3b, #38937a);
+	--semantic-color-background-fill-primary-information: light-dark(#17624d, #2f7d65);
+	--semantic-color-background-fill-primary-information-active: light-dark(#0f4c3b, #38937a);
+	--semantic-color-background-fill-ghost-information-active: var(--wash);
+	--semantic-color-focus-ring: var(--accent);
+	--semantic-color-background-fill-secondary: var(--surface);
+	--semantic-color-background-fill-secondary-hover: var(--wash);
+	--semantic-dimension-radius-small: 8px;
+	--semantic-dimension-radius-medium: 14px;
+	position: relative;
+	min-height: 100dvh;
+	font: var(--semantic-typography-ui-primary);
+	color: var(--ink);
+	background: var(--base);
+}
+/* In the frame of a desk with areas it has the room under the bar. */
+.builder[data-inside] {
+	min-height: 100%;
+}
+/* Its name is in the bar already. It is still read out. */
+.builder[data-inside] .name h1 {
+	position: absolute;
+	width: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+/* What is being done, or went wrong: over the desk, so that nothing moves for it. */
+.status,
+.error {
+	position: fixed;
+	z-index: 5;
+	inset: auto 16px 16px;
+	width: fit-content;
+	max-width: min(640px, calc(100% - 32px));
+	box-sizing: border-box;
+	margin: auto;
+	padding: 10px 18px;
+	background: var(--surface);
+	border: 1px solid var(--edge);
+	border-radius: 14px;
+	box-shadow: 0 6px 30px #182c2526;
+	animation: rise 0.25s ease-out backwards;
+}
+.error {
+	color: var(--semantic-color-text-negative);
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	max-height: 160px;
+	overflow: auto;
+}
+.landing,
+.shell {
+	border: 0;
+	margin: 0;
+	padding: 0;
+	min-inline-size: 0;
+	container-type: inline-size;
+}
+.shell {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 16px;
+}
+.screen {
+	padding: 0 24px 32px;
+}
+.editor {
+	display: grid;
+	grid-template-columns: minmax(260px, 2fr) minmax(0, 3fr);
+	gap: 14px;
+	align-items: start;
+}
+.editor > section {
+	display: grid;
+	gap: 14px;
+	min-width: 0;
+	padding: 18px;
+	background: var(--surface);
+	border: 1px solid var(--edge);
+	border-radius: 14px;
+}
+.row {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	flex-wrap: wrap;
+}
+/* The one bar. It stays while the desk scrolls under it. */
+.toolbar {
+	position: sticky;
+	top: 0;
+	z-index: 3;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 18px;
+	margin: 0 -24px;
+	padding: 12px 24px;
+	background: color-mix(in srgb, var(--base) 88%, transparent);
+	backdrop-filter: blur(12px);
+	border-bottom: 1px solid var(--edge);
+}
+.name {
+	min-width: 0;
+	margin-inline-end: auto;
+}
+.name h1 {
+	margin: 0;
+	font:
+		400 24px / 1.2 Georgia,
+		"Times New Roman",
+		serif;
+	letter-spacing: -0.03em;
+	overflow-wrap: anywhere;
+}
+.toolbar nav {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2px;
+	margin-inline-end: auto;
+	padding: 3px;
+	border-radius: 11px;
+	background: var(--wash);
+}
+.shell .toolbar nav button {
+	border: 0;
+	background: none;
+}
+.shell .toolbar nav button[aria-pressed="true"] {
+	background: var(--surface);
+	box-shadow: 0 1px 3px #13281720;
+}
+.editor :is(h1, h2, h3, p) {
+	margin: 0;
+}
+.editor h2 {
+	font: var(--semantic-typography-heading-app-6);
+}
+.editor h3 {
+	font: var(--semantic-typography-ui-secondary);
+	font-weight: 600;
+}
+:is(.editor, .toolbar) small,
+.editor p,
+.editor label {
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+}
+.editor label {
+	display: grid;
+	gap: 5px;
+	min-width: 0;
+}
+.shell :is(.editor, .toolbar, .row) :is(input, select, textarea, button) {
+	color: var(--ink);
+	background: var(--surface);
+	border: 1px solid var(--edge);
+	border-radius: 9px;
+	min-width: 0;
+	max-width: 100%;
+	padding: 7px 10px;
+	font: inherit;
+	box-sizing: border-box;
+}
+.shell :is(.editor, .toolbar, .row) button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 7px;
+	cursor: pointer;
+	overflow-wrap: anywhere;
+	transition:
+		background-color 0.15s,
+		border-color 0.15s,
+		color 0.15s;
+}
+.builder :is(.toolbar, .row, .menu) svg {
+	flex: none;
+	width: 16px;
+	height: 16px;
+}
+.shell :is(.editor, .toolbar, .row) button:disabled {
+	opacity: 0.5;
+	cursor: default;
+}
+.shell :is(.editor, .toolbar, .row) button:hover:not(:disabled),
+.shell :is(.editor, .row) button[aria-pressed="true"] {
+	border-color: var(--semantic-color-text-information);
+	color: var(--semantic-color-text-information);
+	background: var(--arc-head);
+}
+.shell :is(.toolbar, .row) button.primary {
+	color: white;
+	background: var(--semantic-color-background-fill-primary);
+	border-color: transparent;
+}
+.shell :is(.toolbar, .row) button.primary:hover:not(:disabled) {
+	color: white;
+	background: var(--semantic-color-background-fill-primary-hover);
+}
+.shell .toolbar :is(.back, .more) {
+	border-color: transparent;
+	background: none;
+	color: var(--muted);
+}
+.shell .toolbar .back {
+	margin-inline-start: -10px;
+}
+.more {
+	anchor-name: --desk-more;
+}
+.menu {
+	position-anchor: --desk-more;
+	inset: anchor(bottom) anchor(right) auto auto;
+	margin: 6px 0;
+	min-width: 190px;
+	padding: 6px;
+	color: var(--ink);
+	background: var(--surface);
+	border: 1px solid var(--edge);
+	border-radius: 14px;
+	box-shadow: 0 10px 34px #182c2526;
+}
+.menu:popover-open {
+	display: grid;
+	animation: rise 0.16s ease-out backwards;
+}
+.shell .toolbar .menu button {
+	justify-content: flex-start;
+	border: 0;
+	background: none;
+	padding: 9px 12px;
+}
+.shell .toolbar .menu button:hover {
+	background: var(--wash);
+}
+.editor .row select {
+	flex: 1;
+}
+.shell .editor textarea {
+	width: 100%;
+	resize: vertical;
+	font:
+		13px / 1.45 ui-monospace,
+		monospace;
+}
+.editor details summary {
+	cursor: pointer;
+	margin-bottom: 6px;
+}
+.canvas {
+	min-width: 0;
+	container-type: inline-size;
+}
+.canvas > p {
+	margin: 0 0 14px;
+	color: var(--muted);
+	font: var(--semantic-typography-ui-secondary);
+}
+/* More tabs than fit: the last one fades, so it is seen that the row goes on. */
+.canvas [data-kit="tabs"] {
+	mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent);
+}
+/* A page, a tab and a new revision come in rather than jump: each tile a moment after the one before it. */
+.canvas [data-arc-tile] {
+	animation: rise 0.36s cubic-bezier(0.2, 0.7, 0.3, 1) backwards;
+}
+.canvas [data-arc-tile]:nth-child(2) {
+	animation-delay: 0.04s;
+}
+.canvas [data-arc-tile]:nth-child(3) {
+	animation-delay: 0.08s;
+}
+.canvas [data-arc-tile]:nth-child(n + 4) {
+	animation-delay: 0.12s;
+}
+.canvas [data-kit="panel"] {
+	transition:
+		border-color 0.2s,
+		box-shadow 0.2s;
+}
+.canvas [data-kit="panel"]:hover {
+	border-color: color-mix(in srgb, var(--accent) 45%, var(--edge));
+	box-shadow: 0 6px 24px #13281712;
+}
+/* The agent has the window's height beside a desk that scrolls. */
+.builder [data-kit="split"]:not([data-narrow]) > :has(+ [role="separator"]) {
+	margin-inline-end: -8px;
+}
+.builder [data-kit="split"] > aside {
+	--semantic-color-background-canvas: var(--base);
+	position: sticky;
+	top: 0;
+	height: 100dvh;
+	box-sizing: border-box;
+	padding: 12px 16px 12px 0;
+	animation: slide 0.3s cubic-bezier(0.2, 0.7, 0.3, 1) backwards;
+}
+.builder [data-kit="split"][data-narrow] > aside {
+	padding: 12px;
+}
+.shared {
+	display: grid;
+	min-width: 0;
+	gap: 8px;
+	padding: 10px 14px;
+	overflow-wrap: anywhere;
+	border-radius: 14px;
+	background: var(--wash);
+	animation: rise 0.25s ease-out backwards;
+}
+.shared:empty {
+	display: none;
+}
+.shared input {
+	flex: 1;
+	min-width: 180px;
+}
+.shared select {
+	max-width: min(220px, 100%);
+}
+.shared article {
+	padding: 12px;
+	border: 1px solid var(--edge);
+	border-radius: 10px;
+	background: var(--surface);
+}
+.definition {
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	font:
+		12px / 1.5 ui-monospace,
+		monospace;
+}
+@container (max-width: 720px) {
+	.editor {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.screen {
+		padding-inline: 16px;
+	}
+	.toolbar {
+		position: static;
+		margin-inline: -16px;
+		padding-inline: 16px;
+	}
+	/* The picture says it there, and the words are still read out. */
+	.toolbar > button span,
+	.toolbar .row > button span {
+		position: absolute;
+		width: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+}
+@keyframes rise {
+	from {
+		opacity: 0;
+		translate: 0 8px;
+	}
+}
+@keyframes slide {
+	from {
+		opacity: 0;
+		translate: 28px 0;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.builder,
+	.builder * {
+		/* biome-ignore lint/complexity/noImportantStyles: whatever a component moves, it stands still here */
+		animation: none !important;
+		/* biome-ignore lint/complexity/noImportantStyles: as above */
+		transition: none !important;
+	}
+}

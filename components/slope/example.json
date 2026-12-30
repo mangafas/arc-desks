@@ -1,0 +1,43 @@
+{
+	"title": "slope",
+	"note": "Made up: a garden",
+	"tiles": [
+		{
+			"title": "Share of the garden",
+			"component": "slope",
+			"data": [
+				{
+					"id": "trees",
+					"label": "Trees",
+					"from": 40,
+					"to": 47
+				},
+				{
+					"id": "herbs",
+					"label": "Herbs",
+					"from": 35,
+					"to": 21
+				},
+				{
+					"id": "ferns",
+					"label": "Ferns",
+					"from": 15,
+					"to": 17
+				},
+				{
+					"id": "grass",
+					"label": "Grass",
+					"from": 10,
+					"to": 15
+				}
+			],
+			"options": {
+				"ends": ["Spring", "Autumn"],
+				"value": {
+					"unit": "%",
+					"kind": "number"
+				}
+			}
+		}
+	]
+}
