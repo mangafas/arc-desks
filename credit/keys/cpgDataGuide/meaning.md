@@ -1,0 +1,1 @@
+Start here: 97 real companies, July 2025 to December 2026, and one invented bank that lends to them. Says what is real and what is not, how to get from a moment, a company or a question to the data, how big it is, what is missing and how far to trust it. Takes no args.

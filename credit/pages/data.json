@@ -1,0 +1,539 @@
+{
+	"title": "Data",
+	"full": true,
+	"tabs": [
+		{
+			"id": "sources",
+			"title": "Sources",
+			"note": {
+				"arc": "portfolio",
+				"key": "deskSources",
+				"args": {
+					"view": "note",
+					"of": "sources"
+				}
+			},
+			"layout": {
+				"columns": "72fr 28fr",
+				"areas": ["figures figures", "register exceptions", "feeds missing"],
+				"gap": 16
+			},
+			"tiles": [
+				{
+					"title": "Sources in short",
+					"component": "figures",
+					"ask": {
+						"arc": "portfolio",
+						"key": "deskSources",
+						"args": {
+							"view": "figures"
+						}
+					},
+					"options": {
+						"boxes": "plain"
+					},
+					"bare": true,
+					"area": "figures"
+				},
+				{
+					"title": "Sources",
+					"component": "grid",
+					"ask": {
+						"arc": "portfolio",
+						"key": "deskSources",
+						"args": {
+							"view": "sources"
+						}
+					},
+					"options": {
+						"columns": [
+							{
+								"id": "source",
+								"label": "Source"
+							},
+							{
+								"id": "address",
+								"label": "Address"
+							},
+							{
+								"id": "terms",
+								"label": "Terms of use",
+								"flag": "noTerms"
+							},
+							{
+								"id": "files",
+								"label": "Files",
+								"kind": "number",
+								"digits": 0
+							},
+							{
+								"id": "fetched",
+								"label": "Last fetched",
+								"kind": "date"
+							},
+							{
+								"id": "reaches",
+								"label": "Types filled",
+								"kind": "number",
+								"digits": 0
+							}
+						],
+						"marks": {
+							"column": "mark",
+							"kinds": [
+								{
+									"id": "real",
+									"label": "Real"
+								},
+								{
+									"id": "made",
+									"label": "Worked out"
+								},
+								{
+									"id": "invented",
+									"label": "Invented"
+								}
+							]
+						}
+					},
+					"area": "register"
+				},
+				{
+					"title": "Exceptions",
+					"component": "queue",
+					"ask": {
+						"arc": "portfolio",
+						"key": "deskSources",
+						"args": {
+							"view": "exceptions"
+						}
+					},
+					"options": {
+						"answers": [
+							{
+								"id": "accept",
+								"label": "Accept",
+								"key": "a"
+							},
+							{
+								"id": "repair",
+								"label": "Send for repair",
+								"key": "r"
+							}
+						],
+						"keeps": true
+					},
+					"area": "exceptions",
+					"empty": "Exceptions 0",
+					"opens": "flow",
+					"sets": {
+						"exception": "id"
+					}
+				},
+				{
+					"title": "Feeds",
+					"component": "grid",
+					"ask": {
+						"arc": "portfolio",
+						"key": "deskSources",
+						"args": {
+							"view": "feeds"
+						}
+					},
+					"options": {
+						"columns": [
+							{
+								"id": "feed",
+								"label": "Feed"
+							},
+							{
+								"id": "source",
+								"label": "Source"
+							},
+							{
+								"id": "address",
+								"label": "Address of one file"
+							},
+							{
+								"id": "files",
+								"label": "Files",
+								"kind": "number",
+								"digits": 0
+							},
+							{
+								"id": "size",
+								"label": "Size",
+								"kind": "number",
+								"digits": 1,
+								"unit": "MB"
+							},
+							{
+								"id": "fetched",
+								"label": "Last fetched",
+								"kind": "date"
+							},
+							{
+								"id": "fills",
+								"label": "Fills"
+							}
+						]
+					},
+					"area": "feeds",
+					"sets": {
+						"table": "table"
+					},
+					"opens": "data"
+				},
+				{
+					"title": "Not connected",
+					"component": "text",
+					"ask": {
+						"arc": "portfolio",
+						"key": "deskSources",
+						"args": {
+							"view": "missing"
+						}
+					},
+					"options": {},
+					"area": "missing"
+				}
+			]
+		},
+		{
+			"id": "flow",
+			"title": "Flow and audit",
+			"note": {
+				"arc": "portfolio",
+				"key": "deskSources",
+				"args": {
+					"view": "note",
+					"of": "flow"
+				}
+			},
+			"layout": {
+				"columns": "72fr 28fr",
+				"areas": [
+					"boxes boxes",
+					"register exceptions",
+					"register rows",
+					"controls again",
+					"controls reason",
+					"map map"
+				],
+				"gap": 16
+			},
+			"tiles": [
+				{
+					"title": "From source to use",
+					"component": "figures",
+					"ask": {
+						"arc": "portfolio",
+						"key": "deskSources",
+						"args": {
+							"view": "boxes"
+						}
+					},
+					"options": {
+						"boxes": "steps"
+					},
+					"bare": true,
+					"area": "boxes",
+					"sets": {
+						"part": "part"
+					}
+				},
+				{
+					"title": "Types of data",
+					"component": "grid",
+					"ask": {
+						"arc": "portfolio",
+						"key": "deskSources",
+						"args": {
+							"view": "register",
+							"part": "$part"
+						}
+					},
+					"options": {
+						"columns": [
+							{
+								"id": "type",
+								"label": "Type of data"
+							},
+							{
+								"id": "from",
+								"label": "From"
+							},
+							{
+								"id": "rows",
+								"label": "Rows",
+								"kind": "number",
+								"digits": 0
+							},
+							{
+								"id": "last",
+								"label": "As of",
+								"kind": "date"
+							},
+							{
+								"id": "traced",
+								"label": "Traced",
+								"kind": "number",
+								"digits": 0,
+								"unit": "%",
+								"help": "Rows that name the file they were read from"
+							},
+							{
+								"id": "controls",
+								"label": "Controls",
+								"kind": "number",
+								"digits": 0
+							},
+							{
+								"id": "open",
+								"label": "Open",
+								"kind": "number",
+								"digits": 0,
+								"flag": "any"
+							},
+							{
+								"id": "part",
+								"label": "Part",
+								"hidden": true
+							}
+						],
+						"marks": {
+							"column": "mark",
+							"kinds": [
+								{
+									"id": "real",
+									"label": "Real"
+								},
+								{
+									"id": "made",
+									"label": "Worked out"
+								},
+								{
+									"id": "invented",
+									"label": "Invented"
+								}
+							]
+						},
+						"groups": ["part"],
+						"view": {
+							"groupBy": ["part"]
+						}
+					},
+					"area": "register",
+					"sets": {
+						"table": "table"
+					},
+					"opens": "data"
+				},
+				{
+					"title": "Exceptions",
+					"component": "queue",
+					"ask": {
+						"arc": "portfolio",
+						"key": "deskSources",
+						"args": {
+							"view": "exceptions"
+						}
+					},
+					"options": {
+						"answers": [
+							{
+								"id": "accept",
+								"label": "Accept",
+								"key": "a"
+							},
+							{
+								"id": "repair",
+								"label": "Send for repair",
+								"key": "r"
+							}
+						],
+						"keeps": true
+					},
+					"area": "exceptions",
+					"empty": "Exceptions 0",
+					"sets": {
+						"exception": "id"
+					}
+				},
+				{
+					"title": "Rows of the exception",
+					"component": "grid",
+					"ask": {
+						"arc": "portfolio",
+						"key": "deskSources",
+						"args": {
+							"view": "exceptionRows",
+							"exception": "$exception"
+						}
+					},
+					"options": {
+						"columns": [
+							{
+								"id": "row",
+								"label": "Row"
+							},
+							{
+								"id": "day",
+								"label": "Day",
+								"kind": "date"
+							},
+							{
+								"id": "why",
+								"label": "What is wrong"
+							},
+							{
+								"id": "control",
+								"label": "Control",
+								"hidden": true
+							}
+						]
+					},
+					"area": "rows",
+					"empty": "Rows 0"
+				},
+				{
+					"title": "Controls",
+					"component": "grid",
+					"ask": {
+						"arc": "portfolio",
+						"key": "deskSources",
+						"args": {
+							"view": "controls",
+							"run": "$run"
+						}
+					},
+					"options": {
+						"columns": [
+							{
+								"id": "control",
+								"label": "Control"
+							},
+							{
+								"id": "checked",
+								"label": "Checked",
+								"kind": "number",
+								"digits": 0
+							},
+							{
+								"id": "wrong",
+								"label": "Wrong",
+								"kind": "number",
+								"digits": 0,
+								"flag": "failed"
+							},
+							{
+								"id": "result",
+								"label": "Result",
+								"flag": "failed"
+							},
+							{
+								"id": "ran",
+								"label": "Ran",
+								"kind": "time"
+							}
+						]
+					},
+					"area": "controls"
+				},
+				{
+					"title": "Run again",
+					"component": "press",
+					"ask": {
+						"arc": "portfolio",
+						"key": "deskSources",
+						"args": {
+							"view": "run"
+						}
+					},
+					"options": {
+						"label": "Run again"
+					},
+					"bare": true,
+					"area": "again",
+					"sets": {
+						"run": "run"
+					}
+				},
+				{
+					"title": "Reason",
+					"component": "reply",
+					"about": "$exception",
+					"ask": {
+						"arc": "work",
+						"key": "workReplies",
+						"args": {
+							"about": "$exception"
+						}
+					},
+					"options": {},
+					"area": "reason",
+					"empty": "No exception chosen"
+				},
+				{
+					"title": "Where it goes",
+					"component": "tubes",
+					"ask": {
+						"arc": "portfolio",
+						"key": "deskSources",
+						"args": {
+							"view": "map"
+						}
+					},
+					"options": {},
+					"area": "map",
+					"sets": {
+						"table": "table"
+					},
+					"opens": "data"
+				}
+			]
+		},
+		{
+			"id": "data",
+			"title": "Data",
+			"note": {
+				"arc": "portfolio",
+				"key": "deskSources",
+				"args": {
+					"view": "note",
+					"of": "data"
+				}
+			},
+			"tiles": [
+				{
+					"title": "Tables",
+					"component": "tables",
+					"ask": {
+						"arc": "portfolio",
+						"key": "deskTables"
+					},
+					"options": {
+						"marks": [
+							{
+								"id": "real",
+								"label": "Real"
+							},
+							{
+								"id": "made",
+								"label": "Worked out"
+							},
+							{
+								"id": "invented",
+								"label": "Invented"
+							}
+						]
+					},
+					"wide": true,
+					"sets": {
+						"table": "id"
+					}
+				}
+			]
+		}
+	]
+}

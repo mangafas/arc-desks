@@ -1,0 +1,700 @@
+{
+	"datasets": {
+		"swapTrades": {
+			"title": "Public trade reports of credit default swaps",
+			"tables": ["swap_trade", "company_code", "side_change"],
+			"why": "The only free record of what these companies' credit really cost, trade by trade. Every price in the bag starts here.",
+			"can": [
+				"What traded in a name, when, in what size, on which side of the coupon",
+				"Which trades were left out of the daily spread, and why",
+				"How thin a market is: many good names trade on fewer than one day in five"
+			],
+			"cannot": [
+				"Say who traded, or whether the bank's own trade is among them",
+				"Give the true size of a capped trade. `size_used` is our reading",
+				"Show a dealer's quote. A trade is not an offer"
+			],
+			"rejected": "Trades with no company we could name, legs of index trades, contracts far from five years, very small ones. Index option and basket reports were not read.",
+			"from": "DTCC Data Repository, 399 daily files, July 2025 to 24 December 2026. Codes were matched to companies by the names in the reports and, for bonds, by OpenFIGI. GLEIF was tried and added nothing: it did not know the first bond we asked for.",
+			"care": "The payment has no sign, so each trade has two possible spreads. The choice rests on neighbouring trades, on longer contracts not being cheaper than shorter ones, and for a few names on their rating. It was made with the whole period in view, so the sign of an early trade can rest on a later one. A check against bond prices reported by funds supports the choice for almost every company; American Airlines is the least sure. For DXC in May and June 2026 and Lufthansa from February to April 2026 the first reading of the trades was turned round, here and in the market history the cpgQuant calculations use: `side_change`."
+		},
+		"spreads": {
+			"title": "One five-year spread per company per day",
+			"tables": ["spread_day"],
+			"why": "A desk needs a level for every name every evening. Trades alone leave holes.",
+			"can": [
+				"The level on any evening, and whether anybody traded that day",
+				"How far a name moved around an event, if you look at `traded` days only"
+			],
+			"cannot": [
+				"Prove a level on a `filled` or `opening` day. Those are worked out",
+				"Show moves within a day",
+				"Stand for the desk's own mark. That is `mark_day`"
+			],
+			"rejected": "Joining the dots between trades. It would use tomorrow's trade to fill today.",
+			"from": "`swap_trade`, moved to a constant five years with a small slope. Between trades the last level moves with the cash spread index for that level of risk, one day late because that is when the index is published.",
+			"care": "First trades of Warner Bros. Discovery and Broadcom come in September 2025, so everything before is `opening`. Single odd days remain, for example Stellantis on 8 December 2025."
+		},
+		"market": {
+			"title": "Market background",
+			"tables": ["index_day"],
+			"why": "To tell a company's move from everybody's.",
+			"can": [
+				"Cash spreads by rating, the overnight rate, the five-year Treasury yield, the euro and the index of expected share swings, each with the day it was published"
+			],
+			"cannot": [
+				"Give credit default swap index levels. None is free",
+				"Be passed on: the provider allows internal use only"
+			],
+			"rejected": "Share prices. No free source without a sign-in was looked for beyond FRED.",
+			"from": "FRED."
+		},
+		"companies": {
+			"title": "The 97 companies",
+			"tables": ["company"],
+			"why": "A large bank's portfolio: about three quarters investment grade, twelve sectors, mostly North American, some in trouble. Chosen for that mix first and for swap trades second.",
+			"can": ["Which sector, region and country a borrower is in, and its number at the SEC"],
+			"cannot": [
+				"Show who owns whom. Groups and subsidiaries are not mapped",
+				"Name the bank's real borrowers. There are none: the bank is invented",
+				"Follow a new name: American Axle became Dauch in 2026 and stays under its old id and name"
+			],
+			"rejected": "Banks and insurers, which a lending desk treats apart. The most traded weak names, such as Hertz and Xerox, because a book made of them would not look like a bank's.",
+			"from": "Our choice. Names and numbers from SEC records."
+		},
+		"filings": {
+			"title": "Company filings and announcements",
+			"tables": ["filing", "announcement"],
+			"why": "Real news with a time stamp, in the company's own words.",
+			"can": ["What a company announced and the minute it became public", "Whether a decision could have used it"],
+			"cannot": [
+				"Replace a news service. Rumours, press reports and analysts are missing",
+				"Cover the nine companies that file nothing useful with the SEC"
+			],
+			"rejected": "6-K reports of foreign companies: hundreds of pages, little that is not in the yearly report.",
+			"from": "SEC EDGAR. The first words of the main item and of the press release are kept; the full text stays in raw/."
+		},
+		"ratings": {
+			"title": "Agency ratings",
+			"tables": ["rating", "rating_history"],
+			"why": "Moments start with a downgrade. Agencies do not give their ratings away, but companies must state them.",
+			"can": [
+				"What a company said its ratings were on a given date, with outlook",
+				"The changes a filing dates exactly, for example Dow on 7 and 31 July 2025"
+			],
+			"cannot": [
+				"Give a full history of Moody's, S&P or Fitch. A change between two filings is seen late or only by comparing them",
+				"Tell the rating of every company: for some, no filing states one"
+			],
+			"rejected": "Guessing a rating from memory or from the spread.",
+			"from": "10-K, 10-Q and 20-F reports and bond term sheets, read one by one; each was checked by finding the rating in the text. Histories come from the files Egan-Jones and Japan Credit Rating Agency must publish."
+		},
+		"facilities": {
+			"title": "The companies' real credit lines, who lent how much and what was drawn",
+			"tables": ["facility_public", "facility_change", "line_drawn", "lender_seat"],
+			"why": "It makes the invented loans believable: the bank holds a share of a line that exists.",
+			"can": [
+				"Size and end date of the main credit line of most companies, and the words that prove it",
+				"Which lines were extended, raised or replaced in 2026, and when we could know",
+				"How much of the whole line 49 companies had drawn at each quarter end",
+				"How much one lender promised in 19 real agreements: the size of our seat is taken from there"
+			],
+			"cannot": [
+				"Say who the lenders are: names of banks are left out on purpose",
+				"Say what the covenants are",
+				"Give the lenders of most lines: 30 companies' agreements could not be searched, because the SEC's search failed, and 14 had none",
+				"Cover companies without an SEC filing"
+			],
+			"rejected": "The Federal Reserve's 400 example loans: half are under 7 million, far smaller than anything here. Loan holdings of business development companies: private borrowers, none of ours.",
+			"from": "Yearly and quarterly reports, announcements of 2026 and the credit agreements filed with them."
+		},
+		"financials": {
+			"title": "Reported financials",
+			"tables": ["financial"],
+			"why": "A credit view needs debt, cash and earnings.",
+			"can": [
+				"Assets, debt, cash, revenue, income, interest and cash flow by period, with the day each figure became public"
+			],
+			"cannot": [
+				"Compare companies without care: tags differ and some report in other currencies",
+				"Give figures for companies outside the SEC"
+			],
+			"rejected": "Ratios. Work them out from the items you trust.",
+			"from": "SEC company facts."
+		},
+		"fundPrices": {
+			"title": "What funds said the bonds and loans were worth",
+			"tables": ["fund_price"],
+			"why": "The only free second opinion on price. It is what a price checker would wish for, and it comes two months late.",
+			"can": [
+				"Compare the desk's marks with prices used by funds on the same date",
+				"Real prices of leveraged loans for about 30 companies"
+			],
+			"cannot": ["Be used on the day: see `known_on`", "Say anything after 31 July 2026"],
+			"rejected": "Later months, which no fund has published yet.",
+			"from": "SEC Form N-PORT data sets, five quarters."
+		},
+		"policy": {
+			"title": "Trade policy documents",
+			"tables": ["policy_event"],
+			"why": "Headlines that name no borrower.",
+			"can": ["When a tariff order was signed and when a reader could act on it"],
+			"cannot": [
+				"Cover events other than US trade orders",
+				"Say anything after November 2025: no later order was collected"
+			],
+			"rejected": "News sites.",
+			"from": "Federal Register."
+		},
+		"deals": {
+			"title": "Mergers, sales and splits",
+			"tables": ["deal"],
+			"why": "These change who owes the debt and what protection follows.",
+			"can": ["Which borrowers were in a deal, since when, and what became of it by 24 December 2026"],
+			"cannot": ["Say what the loan contracts allow"],
+			"rejected": "Deals reported only by the press.",
+			"from": "The companies' announcements."
+		},
+		"book": {
+			"title": "The book: loans, protection and positions",
+			"tables": [
+				"loan",
+				"loan_term",
+				"ledger",
+				"hedge",
+				"loan_day",
+				"hedge_day",
+				"position_day",
+				"sector_day",
+				"portfolio_day",
+				"loan_basis"
+			],
+			"why": "Everything else hangs on it. One ledger holds every change; the daily tables are added up from it.",
+			"can": [
+				"The position in a loan, company, sector or the whole book on any evening",
+				"Why it changed since any other day, down to one entry",
+				"What a change in spread does to the hedges",
+				"Which facts of each loan are real, estimated or invented: `loan_basis`"
+			],
+			"cannot": [
+				"Give capital, funding or income",
+				"Value the loans for the accounts: `estimated_change_m` is the desk's own estimate"
+			],
+			"rejected": "A separate table of cash. Interest and fees on loans are not modelled.",
+			"from": "Invented. Lines, end dates and signings are real where a filing names them. The size of our share is what one lender really promised, or estimated from the size of the line, or invented. For 43 loans what is drawn follows the share of the whole line the company later reported. `loan_basis` says which for each.",
+			"care": "What a borrower does towards this bank (drawing, repaying, agreeing to a sale) is invented too, except end dates and signings that name a filing. Protection rises from about 4 to about 9 percent of commitments. Euro lines were turned into dollars at a fixed 1.16 in 2025 and 1.17 in 2026; treasury uses the market rate."
+		},
+		"limits": {
+			"title": "Limits and grades",
+			"tables": ["limit_set", "limit_day", "limit_notice", "internal_grade", "bank_hedging"],
+			"why": "A number means little without the limit beside it.",
+			"can": [
+				"Who set a limit, when and why; who is over, by how much and for how many days",
+				"What the desk answered",
+				"How much three large banks really hedge, by industry, beside what this one does"
+			],
+			"cannot": ["Show limits on capital or country"],
+			"rejected": "Hiding breaches that turned out to be errors. They are here.",
+			"from": "Invented, except `bank_hedging`: yearly reports of three banks for 2025."
+		},
+		"dealing": {
+			"title": "Orders, quotes and fills",
+			"tables": ["trade_order", "quote_request", "quote", "fill"],
+			"why": "A price on a screen is not a size you can trade. This shows the difference.",
+			"can": ["What was asked, who answered, for what size, what was done and what was left"],
+			"cannot": ["Be evidence of real quotes. Dealers and quotes are invented around that day's spread"],
+			"rejected": "Naming real dealers.",
+			"from": "Invented."
+		},
+		"loanSales": {
+			"title": "Loan sales in progress",
+			"tables": ["sale", "sale_step"],
+			"why": "A sale is a list, not an event.",
+			"can": ["Every sale with its age, what it waits for and whose turn it is"],
+			"cannot": ["Give real prices for most loans"],
+			"rejected": "Instant settlement.",
+			"from": "Invented. Times to settle range from one to eight weeks, as in the workflows bag."
+		},
+		"marks": {
+			"title": "The desk's marks and who checked them",
+			"tables": ["mark_day", "mark_check", "mark_month"],
+			"why": "To see a mark, where it came from, how old it is and what an outsider said.",
+			"can": ["Marks that stood still, marks changed by hand and why", "Whether small differences all lean one way"],
+			"cannot": ["Show disputes with dealers over collateral: a named gap"],
+			"rejected": "Using the public spread as the mark. A desk's mark is an opinion.",
+			"from": "Invented on top of real spreads. Until 17 October 2025 a name that had not traded kept its mark; from 20 October 2025 it moves with an index."
+		},
+		"results": {
+			"title": "Daily report and monthly review",
+			"tables": ["report_day", "report_gap", "hedge_review"],
+			"why": "Signing for numbers somebody else produced.",
+			"can": [
+				"The trader's estimate, the official figure and the causes of the gap",
+				"Hedge result by cause, with the loans' estimated change beside it"
+			],
+			"cannot": ["Show the profit of the loans in the accounts"],
+			"rejected": "One combined profit figure. The two parts must not be added without saying so.",
+			"from": "Worked out from the book; gaps are invented."
+		},
+		"systems": {
+			"title": "Where two systems disagree",
+			"tables": ["system_break", "system_difference"],
+			"why": "In a bank the loan system, treasury and risk each hold the same loans. The first job of the day is often to find out why they do not match.",
+			"can": [
+				"On any evening: which loans show another number in treasury or risk, by how much and why",
+				"How long a mistake lived before somebody saw it, and who did",
+				"Which differences are mistakes and which are two honest ways to count"
+			],
+			"cannot": [
+				"Show how a real bank's systems differ. No bank publishes this",
+				"Show more than one reason in one row. Add the rows of a loan to get the whole difference"
+			],
+			"rejected": "Random errors. Every difference follows from something in the book: a drawing typed in late, a renewal, a new name, the euro.",
+			"from": "Worked out from the ledger, the end dates and the real euro rate. Who found it and when is invented.",
+			"care": "Our book is the loan system. In August 2025 it was the one that was wrong."
+		},
+		"decisions": {
+			"title": "Decisions and what they rested on",
+			"tables": ["decision", "decision_basis"],
+			"why": "Reasons are what gets lost first.",
+			"can": ["What was decided, by whom, why, and what they had in front of them", "Decisions that did nothing"],
+			"cannot": ["Tell which were right. No list of answers exists"],
+			"rejected": "Reasons written with later knowledge. The build refuses them.",
+			"from": "Invented, about real events."
+		},
+		"notes": {
+			"title": "Notes, handovers and open items",
+			"tables": ["note", "open_item", "person"],
+			"why": "Work passes between people in words.",
+			"can": ["What was said about a name, when and by whom", "What is still open and who has it"],
+			"cannot": ["Stand for chat or calls: only what somebody wrote down"],
+			"rejected": "Private news about a real company. Where a note touches the wall, it does not say what was learned.",
+			"from": "Invented. Facts in research views were checked against the filings."
+		},
+		"restrictions": {
+			"title": "Names the desk may not trade",
+			"tables": ["restriction"],
+			"why": "May we act? comes before every trade.",
+			"can": ["Which names were frozen, from which minute to which, and how the desk was told"],
+			"cannot": ["Say why. The desk is never told"],
+			"rejected": "Reasons, even as a blank.",
+			"from": "Invented."
+		},
+		"mornings": {
+			"title": "The morning list",
+			"tables": ["morning_name"],
+			"why": "The first job is to find the few names that need a person.",
+			"can": ["Which of 97 names came up each morning, why, what we have on them, and which were picked"],
+			"cannot": ["Show what was missed because no filing or trade told of it"],
+			"rejected": "Listing every name.",
+			"from": "Worked out from the evening before; the picks are invented."
+		},
+		"loanRequests": {
+			"title": "Requests from bankers",
+			"tables": ["loan_request"],
+			"why": "The one moment before the loan exists.",
+			"can": [
+				"Exposure after the loan against the limit, what the market charges, what the loan pays, and who decided"
+			],
+			"cannot": ["Show the client's other business"],
+			"rejected": "Requests for loans nobody signed, except one that was turned down.",
+			"from": "Invented around loans the companies really signed."
+		},
+		"lists": {
+			"title": "Who is hit, and what if everybody draws",
+			"tables": ["sweep", "sweep_name", "stress_run", "stress_name"],
+			"why": "A headline names no borrower, and no limit warns of a run on credit lines.",
+			"can": [
+				"Lists with the link, how sure we are and what the borrower's own filing says",
+				"Drawn amounts and limits passed if weak names draw everything"
+			],
+			"cannot": ["Prove a link. A guess is marked as one"],
+			"rejected": "A list of whole sectors.",
+			"from": "Invented judgement on real events. The count of the word (tariff, fuel, data center) is real."
+		},
+		"models": {
+			"title": "Changes of method",
+			"tables": ["model_change", "model_step", "model_compare"],
+			"why": "A new method moves reported numbers.",
+			"can": [
+				"Where a change stands in review, and old and new results on the same day",
+				"What the review found after six months: no better for one name, better for the book as a whole. Both were measured on the real trades"
+			],
+			"cannot": ["Serve as a validation"],
+			"rejected": "-",
+			"from": "Invented; the comparisons are computed."
+		},
+		"pools": {
+			"title": "Selling the risk on a pool of loans",
+			"tables": ["pool", "pool_rule", "pool_member", "pool_round", "pool_candidate", "pool_step", "pool_question"],
+			"why": "One pool has to be refilled every month, a second was built, signed in June 2026 and is refilled every quarter.",
+			"can": [
+				"What left, what was looked at, which rule each loan passed or failed",
+				"Where the second deal got stuck, who owed an answer, and what it cost to wait"
+			],
+			"cannot": ["Compute capital relief or the investor's payments"],
+			"rejected": "-",
+			"from": "Invented."
+		},
+		"sources": {
+			"title": "Where the real data came from",
+			"tables": ["source_file", "about_table", "about_column"],
+			"why": "Every real row leads back to a file.",
+			"can": ["Address, size, fingerprint and day of download of each raw file"],
+			"cannot": ["Open the files outside this home: the raw files are not carried along"],
+			"rejected": "-",
+			"from": "The build itself."
+		}
+	},
+	"gaps": {
+		"massDrawing": {
+			"title": "No run on credit lines happened",
+			"moments": ["drawdown"],
+			"words": "Nothing like March 2020 took place between July 2025 and December 2026, and we did not make one up. There are ordinary drawings, one limit passed by drawing, and six rehearsals on paper."
+		},
+		"dealerQuotes": {
+			"title": "Real dealer quotes and depth",
+			"moments": ["hedge", "downgrade", "morning"],
+			"words": "Public reports show trades, never offers. Quotes in the bag are invented around the day's level. How much a dealer would really show is unknown."
+		},
+		"loanPrices": {
+			"title": "Real prices of investment grade loans",
+			"moments": ["loanSale", "newLoan", "markChallenge"],
+			"words": "Credit lines of strong companies hardly trade and nobody publishes a price. Sale prices are invented. Funds report real prices for about 30 weaker borrowers' term loans only."
+		},
+		"press": {
+			"title": "Rumour and press",
+			"moments": ["morning", "merger", "wall"],
+			"words": "There is no news feed. Sealed Air's spread tripled on 13 November 2025; the company spoke on 17 November. What was said in between is not here."
+		},
+		"contracts": {
+			"title": "What the loan and swap contracts say",
+			"moments": ["merger", "hedgeOrphan", "loanSale"],
+			"words": "Covenants, change of control, lists of excluded buyers and the successor rules are not read out of the contracts. We read real agreements of 19 companies and took only the lenders' sizes from them."
+		},
+		"ratingDays": {
+			"title": "The exact day of most rating changes",
+			"moments": ["downgrade"],
+			"words": "Only some changes have an exact day from a filing. For the rest we know the rating on two dates and not when it moved between them. S&P refused our request, Moody's page needs a browser, and Fitch's asks for one too."
+		},
+		"wallContent": {
+			"title": "What came over the wall",
+			"moments": ["wall"],
+			"words": "The note says that something arrived, not what. Inventing private news about a real company would be wrong, and the desk should not have it either."
+		},
+		"collateral": {
+			"title": "Collateral disputes with dealers",
+			"moments": ["markChallenge", "endOfDay"],
+			"words": "No margin calls are modelled, so the outside sign that a mark is wrong is missing."
+		},
+		"capital": {
+			"title": "Capital, funding and income",
+			"moments": ["srtBuild", "srtUpkeep", "hedgeLoss", "newLoan"],
+			"words": "The bag counts amounts, limits and the result of the hedges. It has no capital rules, no cost of funds and no client revenue."
+		},
+		"intraday": {
+			"title": "Anything within the day",
+			"moments": ["endOfDay", "morning"],
+			"words": "Prices are one per evening. Notes, quotes and decisions have a time; levels do not. Asia's morning is missing."
+		},
+		"history": {
+			"title": "Before July 2025",
+			"moments": ["hedgeLoss", "modelChange"],
+			"words": "The book starts on 1 July 2025. What protection cost before that is invented, and there is no older loss to compare with."
+		},
+		"systems": {
+			"title": "What systems really look like",
+			"moments": ["drawdown", "endOfDay"],
+			"words": "Treasury and risk now differ from the loan system, for reasons that follow from the book. There are still no screens, no feeds that fail for a morning and no fourth system that nobody remembers. How often a real bank's systems disagree is unknown to us."
+		},
+		"policy26": {
+			"title": "Trade orders and wars after November 2025",
+			"moments": ["eventSweep"],
+			"words": "No government document after 20 November 2025 was collected. The oil shock of March 2026 is in the book as companies reported it and as prices moved, not as an event with its own source."
+		},
+		"lenders": {
+			"title": "Who lent how much on most lines",
+			"moments": ["newLoan", "loanSale", "limitBreach"],
+			"words": "The size of our share is copied from a real agreement for 20 loans. For the rest it is estimated or invented. The SEC's search failed for 30 companies, among them IBM, Dell, Broadcom, Delta, Boeing and Dow: running the download again may fill them."
+		}
+	},
+	"moments": {
+		"morning": {
+			"t": "Before the market opens: what changed, and is any of it ours?",
+			"need": "Overnight moves in names we have, the size beside each, protection, restrictions, open orders, the age of each price.",
+			"wrong": "Prices that stand still look like calm. Company news after half past five counts for the next day.",
+			"d": ["mornings", "spreads", "book", "filings", "restrictions", "dealing", "notes", "market"],
+			"day": "2025-11-14",
+			"look": "The morning after Sealed Air tripled without a word from the company.",
+			"q": [
+				[
+					"What came up, and what did we have?",
+					"select place,company,why,spread_bp,change_bp,committed_m,protection_m,restricted,picked from morning_name where day='2025-11-14' order by place"
+				]
+			]
+		},
+		"downgrade": {
+			"t": "A borrower is downgraded overnight. It is 7:30.",
+			"need": "All loans and protection for the name, price before and after, whether we may trade, what we said last time.",
+			"wrong": "The market has often moved first. Most rating changes reach us without an exact day.",
+			"d": ["ratings", "book", "spreads", "filings", "decisions", "restrictions", "dealing", "limits"],
+			"day": "2025-07-08",
+			"look": "Dow, the morning after Moody's.",
+			"q": [
+				[
+					"What did the agencies say about Dow, and when could we know?",
+					"select agency,rating,outlook,what,about_on,known_on,note from rating where company='DOW' order by known_on"
+				]
+			]
+		},
+		"merger": {
+			"t": "Two borrowers announce a merger over the weekend",
+			"need": "Both names side by side, the legal name each hedge follows, what signing and closing trigger, the dates.",
+			"wrong": "Two names stay two in the system until somebody joins them.",
+			"d": ["deals", "book", "filings", "decisions", "notes", "limits", "restrictions", "spreads"],
+			"day": "2025-12-08",
+			"look": "Paramount's offer for Warner Bros. Discovery. We lend to both.",
+			"q": [
+				[
+					"Both names, added up, the evening before",
+					"select company,committed_m,drawn_m,protection_m,net_m,limit_m,spread_bp from position_day where day='2025-12-05' and company in ('PSKY','WBD')"
+				]
+			]
+		},
+		"eventSweep": {
+			"t": "A war starts, a tariff lands: who in our book is hit?",
+			"need": "The names, why each is there, how sure, exposure, protection, price move.",
+			"wrong": "Sector codes miss links one step away; a list of guesses looks like a list of facts.",
+			"d": ["lists", "policy", "companies", "book", "spreads", "filings"],
+			"day": "2025-08-04",
+			"look": "The new tariff rates signed on 31 July 2025.",
+			"q": [
+				[
+					"Who was on the list, and how sure were we?",
+					"select place,company,link,why,how_sure,mentions,committed_m,protection_m,change_5d_bp from sweep_name where sweep=1 order by place"
+				],
+				[
+					"The oil shock of March 2026: who burns it, who sells it?",
+					"select place,company,link,why,how_sure,mentions,committed_m,protection_m,change_5d_bp from sweep_name where sweep=4 order by place"
+				]
+			]
+		},
+		"newLoan": {
+			"t": "A banker needs the bank to lend a very large amount",
+			"need": "Exposure after the loan against the limit, what the market charges, how much could be hedged and how fast.",
+			"wrong": "The desk gives a view and somebody else decides.",
+			"d": ["loanRequests", "facilities", "limits", "book", "spreads", "financials", "decisions"],
+			"day": "2025-10-14",
+			"look": "AT&T asks for 200 on top of the main line.",
+			"q": [
+				[
+					"Every request: size, room, price and answer",
+					"select company,asked_at,asked_m,net_before_m,limit_m,net_after_m,market_spread_bp,loan_pays_bp,outcome,given_m,why from loan_request order by asked_at"
+				]
+			]
+		},
+		"hedge": {
+			"t": "Putting on a hedge, from idea to a position everyone agrees on",
+			"need": "Loan and hedge in one line, what already protects the name, cost, size wanted against size possible.",
+			"wrong": "Orders fill in pieces. A trade entered a day late is missing from tonight's report.",
+			"d": ["dealing", "book", "decisions", "spreads", "limits", "restrictions", "results"],
+			"day": "2025-10-08",
+			"look": "Oracle, 40 million over a few days.",
+			"q": [
+				[
+					"From decision to fills",
+					"select o.trade_order,o.company,o.wanted_m,o.filled_m,o.status,f.traded_on,f.booked_on,f.dealer,f.amount_m,f.spread_bp,d.why from trade_order o join decision d using(decision) left join fill f using(trade_order) where o.company='ORCL' order by f.traded_on"
+				]
+			]
+		},
+		"loanSale": {
+			"t": "Selling a loan: agreed in a call, finished weeks later",
+			"need": "Price, who must agree, every open sale with its age and whose turn it is. Risk left and loan still on the books are two numbers.",
+			"wrong": "The sale is treated as done, or the hedge on it is forgotten.",
+			"d": ["loanSales", "book", "decisions", "notes", "fundPrices", "limits"],
+			"day": "2025-11-20",
+			"look": "Newell: the agent sends the request back, not approved for this buyer.",
+			"q": [
+				[
+					"Sales not finished at the end of 2025",
+					"select s.sale,s.company,s.agreed_on,s.amount_m,julianday('2025-12-31')-julianday(s.agreed_on) as age_days,(select waiting_for||', '||whose_turn from sale_step t where t.sale=s.sale and t.on_day<='2025-12-31' order by on_day desc,rowid desc limit 1) as waiting from sale s where s.agreed_on<='2025-12-31' and (settled_on is null or settled_on>'2025-12-31') order by agreed_on"
+				]
+			]
+		},
+		"hedgeOrphan": {
+			"t": "The loan went away and the hedge did not",
+			"need": "Loan events beside hedges, protection that ends before the loan, cost to close.",
+			"wrong": "Neither event is a trade, so nobody is prompted.",
+			"d": ["book", "decisions", "notes", "loanSales", "deals"],
+			"day": "2025-07-31",
+			"look": "Broadcom repaid on 11 July; the match of loans to hedges found it on 31 July 2025.",
+			"q": [
+				[
+					"Protection ending before the loan it covers, on 30 September 2025",
+					"select h.hedge,h.company,h.notional_m,h.end_date,l.loan,(select ends_on from loan_term t where t.loan=l.loan and t.from_on<='2025-09-30' order by from_on desc limit 1) as loan_ends from hedge h join loan_day l on l.company=h.company and l.day='2025-09-30' and l.committed_m>0 where h.booked_on<='2025-09-30' and (h.ended_on is null or h.ended_on>'2025-09-30') and h.end_date<'2026-12-31' order by h.end_date"
+				]
+			]
+		},
+		"limitBreach": {
+			"t": "A limit email arrives",
+			"need": "Limit, value, how far over, days in a row, what changed since the last day inside, as-of time.",
+			"wrong": "Sometimes the number is wrong. On 11 August 2025 one loan was in the system twice.",
+			"d": ["limits", "book", "notes", "decisions", "loanSales", "systems"],
+			"day": "2025-08-12",
+			"look": "Lufthansa, 110 over because of a typing error.",
+			"q": [
+				[
+					"Every notice, its cause and the answer",
+					"select sent_at,scope,name,measure,value_m,limit_m,over_m,cause,answer,closed_on from limit_notice order by sent_at"
+				]
+			]
+		},
+		"drawdown": {
+			"t": "Everyone draws on their credit lines at once",
+			"need": "Commitment, drawn yesterday and today, left to draw, protection, limits that would be passed.",
+			"wrong": "Limits on commitments do not move. Some drawings are entered days late.",
+			"d": ["book", "lists", "limits", "facilities", "systems"],
+			"day": "2025-10-13",
+			"look": "The page asked for after the market fell on Friday 10 October.",
+			"q": [
+				[
+					"Who drew since yesterday, 15 August 2025",
+					"select l.company,c.sector,l.kind,l.d_drawn,l.about_on,p.drawn_m,p.undrawn_m,p.protection_m from ledger l join company c using(company) join position_day p on p.day=l.booked_on and p.company=l.company where l.booked_on='2025-08-15' and l.d_drawn<>0 order by l.d_drawn desc"
+				],
+				[
+					"Drawings treasury saw before the loan system did",
+					"select b.company,b.opened_on,b.fixed_on,b.biggest_m,b.words from system_break b where b.cause='typed in late' order by b.biggest_m desc"
+				]
+			]
+		},
+		"wall": {
+			"t": "Something private reaches the wrong side of the wall",
+			"need": "May we trade, yes or no; what was in progress; who was told and when.",
+			"wrong": "Protection can run out during a freeze. A blank must not explain itself.",
+			"d": ["restrictions", "notes", "dealing", "book", "decisions"],
+			"day": "2025-10-09",
+			"look": "Eastman Chemical: a half-filled order is stopped.",
+			"q": [
+				[
+					"Every freeze and what was in progress",
+					"select r.company,r.from_at,r.until_at,r.told_how,(select group_concat(o.trade_order||': '||o.filled_m||' of '||o.wanted_m||' '||o.status) from trade_order o where o.company=r.company and o.placed_at<=r.from_at and (o.closed_on is null or o.closed_on>=substr(r.from_at,1,10))) as orders from restriction r order by from_at"
+				]
+			]
+		},
+		"endOfDay": {
+			"t": "End of the day: signing for numbers someone else produced",
+			"need": "The trader's figure, the official one, the gap by cause and name, today's trades and whether they are in, marks changed by hand.",
+			"wrong": "The report is right and out of date.",
+			"d": ["results", "marks", "dealing", "book", "notes", "systems"],
+			"day": "2025-10-20",
+			"look": "The day the marking method changed.",
+			"q": [
+				[
+					"The gap and its causes",
+					"select r.day,r.trader_estimate_m,r.official_m,r.gap_m,g.cause,g.company,g.amount_m,g.words from report_day r join report_gap g using(day) where r.day='2025-10-20'"
+				],
+				[
+					"Every loan on which risk had another number on 7 April 2026",
+					"select d.loan,d.item,d.loan_system,d.other_system,d.difference_m,b.cause,b.words from system_difference d join system_break b using(break) where d.day='2026-04-07' and d.system='risk'"
+				]
+			]
+		},
+		"markChallenge": {
+			"t": "Month end: someone doubts a mark",
+			"need": "Mark, independent price, where it came from, its age, the same over several months.",
+			"wrong": "A quote that came through the trader is not independent. Each line can pass while the total leans.",
+			"d": ["marks", "swapTrades", "fundPrices", "spreads", "decisions", "notes", "market"],
+			"day": "2025-08-29",
+			"look": "The check in which some sources were not independent.",
+			"q": [
+				[
+					"Do the differences lean one way?",
+					"select month_end,names,outside,adjustment_m,all_differences_m,leaning_one_way,words from mark_month order by 1"
+				]
+			]
+		},
+		"hedgeLoss": {
+			"t": "The hedge lost money and someone upstairs wants to know why",
+			"need": "Hedge result by cause, the loans' estimated change marked as such, what the hedges would pay.",
+			"wrong": "The two numbers get added together or quoted without their label.",
+			"d": ["results", "book", "decisions", "notes", "spreads", "market"],
+			"day": "2025-09-05",
+			"look": "Kohl's got better and the hedge lost.",
+			"q": [
+				[
+					"Result by month and cause",
+					"select month,market_m,time_m,premium_m,trading_m,hedge_pnl_m,estimated_change_of_hedged_loans_m,would_pay_if_all_failed_m,biggest_loss,question,answer from hedge_review order by 1"
+				]
+			]
+		},
+		"modelChange": {
+			"t": "The desk wants a new tool, or a changed model, this month",
+			"need": "What it is for, what it replaces, whether it is approved, old and new on the same day.",
+			"wrong": "A change that lowers a risk number while the desk is over its limit.",
+			"d": ["models", "marks", "limits", "results", "decisions"],
+			"day": "2025-12-18",
+			"look": "The trader wants the new recovery rate before year end.",
+			"q": [
+				[
+					"Old and new for the marking method",
+					"select company,old_bp,new_bp,old_value_m,new_value_m,round(new_value_m-old_value_m,4) as change from model_compare where model=1 order by abs(new_value_m-old_value_m) desc limit 15"
+				]
+			]
+		},
+		"srtBuild": {
+			"t": "Selling the risk on a pool of loans: a year to one signature",
+			"need": "Where the deal is, open questions and who owes an answer, the pool against its rules.",
+			"wrong": "Slow answers lose the deal.",
+			"d": ["pools", "book", "limits", "decisions"],
+			"day": "2025-10-23",
+			"look": "An investor steps back.",
+			"q": [
+				[
+					"Questions without an answer on 31 December 2025",
+					"select question,asked_on,asked,owner from pool_question where asked_on<='2025-12-31' and (answered_on is null or answered_on>'2025-12-31') order by asked_on"
+				]
+			]
+		},
+		"srtUpkeep": {
+			"t": "The pool needs topping up, every month",
+			"need": "What left, room to refill, candidates with the rule each passes or fails, loans already hedged or being sold.",
+			"wrong": "A loan in the pool is also hedged or being sold.",
+			"d": ["pools", "book", "loanSales", "limits", "decisions"],
+			"day": "2025-10-07",
+			"look": "Loans leave because protection was bought on them; replacements have to pass seven rules.",
+			"q": [
+				[
+					"Candidates looked at and why some failed",
+					"select company,amount_m,grade,ends_on,already_hedged_m,being_sold_m,sector_share_pct,passes,fails_on,taken from pool_candidate where round_on='2025-10-07'"
+				]
+			]
+		}
+	},
+	"closed": [
+		{
+			"site": "S&P Global Ratings, rating histories",
+			"how": "refused with 403",
+			"would": "Exact days of every S&P action in the period. The best single thing to add."
+		},
+		{
+			"site": "Moody's, rule 17g-7 page",
+			"how": "runs only in a browser",
+			"would": "Exact days of Moody's actions."
+		},
+		{
+			"site": "Fitch Ratings, ratings history disclosure",
+			"how": "runs only in a browser. Two of its data files that its robots file asks machines not to read were opened once before that was noticed; nothing from them was kept",
+			"would": "Exact days of Fitch actions."
+		},
+		{
+			"site": "ratingshistory.info",
+			"how": "unavailable, 403",
+			"would": "All agencies' files in one place."
+		},
+		{
+			"site": "KBRA rating histories",
+			"how": "page not found without a sign-in",
+			"would": "Little for these companies."
+		}
+	]
+}

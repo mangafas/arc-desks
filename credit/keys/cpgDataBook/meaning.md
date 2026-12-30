@@ -1,0 +1,1 @@
+The book on the morning of a day, as the bank had it: totals, sectors, each company with our mark and the market's, names restricted, limits passed, orders and loan sales still open, protection about to end. Args `{day, when='morning'|'evening', company?, sector?}`. With a company also its loans, contracts and trades not yet entered.

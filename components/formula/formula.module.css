@@ -1,0 +1,66 @@
+.formula {
+	display: grid;
+	gap: 14px;
+	padding: 4px 2px 6px;
+}
+.line {
+	border-collapse: collapse;
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+}
+.line td,
+.line th {
+	padding: 3px 7px;
+	text-align: center;
+	font-weight: inherit;
+}
+.line th:first-child,
+.line td:first-child {
+	padding-inline-start: 0;
+	text-align: start;
+}
+.letters {
+	font-size: 18px;
+}
+.letters th:first-child {
+	font-weight: 600;
+}
+.numbers {
+	font-size: 16px;
+	color: var(--semantic-color-text-secondary);
+}
+.numbers td:first-child {
+	font-weight: 600;
+	color: var(--semantic-color-text-primary);
+}
+.unit {
+	font-size: 13px;
+	font-weight: 400;
+	color: var(--semantic-color-text-secondary);
+}
+.line .op {
+	padding-inline: 2px;
+	color: var(--semantic-color-text-secondary);
+}
+.parts {
+	display: grid;
+	gap: 5px;
+	margin: 0;
+	font-size: 13px;
+	line-height: 1.45;
+}
+.parts > div {
+	display: grid;
+	grid-template-columns: minmax(90px, 190px) 1fr;
+	gap: 14px;
+}
+.parts dt {
+	font-weight: 600;
+}
+.parts dd {
+	margin: 0;
+	max-inline-size: 92ch;
+}
+.parts p {
+	margin: 0;
+}

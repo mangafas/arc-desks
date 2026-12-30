@@ -1,0 +1,79 @@
+{
+	"name": "Expected loss",
+	"symbol": "EL",
+	"question": "What does the loan book lose on average, and what allowance does that need?",
+	"definition": "EL = PD × LGD × EAD, summed over obligors. Correlation does not change it.",
+	"term": "expected loss",
+	"pages": [23, 32],
+	"ideas": ["expected-loss-and-unexpected-loss"],
+	"methods": [
+		{
+			"id": "net",
+			"name": "One-year, net of CDS",
+			"term": "expected loss",
+			"pages": [23, 32],
+			"ideas": ["expected-loss-and-unexpected-loss"],
+			"how": "One-year PD. The CDS payout comes off each obligor's loss, down to zero.",
+			"when": "Risk management: the EL behind economic capital and RAROC."
+		},
+		{
+			"id": "gross",
+			"name": "One-year, unhedged",
+			"ideas": ["expected-loss-and-unexpected-loss"],
+			"how": "One-year PD, with no credit for CDS.",
+			"when": "The loans on their own."
+		},
+		{
+			"id": "ifrs9",
+			"name": "IFRS 9 ECL",
+			"uses": ["allowance"],
+			"ideas": [],
+			"how": "Twelve-month ECL in stage 1. Lifetime ECL in stage 2, once credit risk has increased significantly since the first day of the book. Discounted, loan by loan to its maturity, with no credit for CDS.",
+			"when": "Allowance outside the US."
+		},
+		{
+			"id": "cecl",
+			"name": "CECL",
+			"uses": ["allowance"],
+			"ideas": [],
+			"how": "Lifetime ECL for every loan, discounted, loan by loan to its maturity, with no credit for CDS.",
+			"when": "Allowance under US GAAP (ASC 326)."
+		}
+	],
+	"measures": [
+		{
+			"id": "physical",
+			"name": "Physical",
+			"for": "Expected loss and allowances",
+			"term": "physical PD",
+			"pages": [34, 35]
+		},
+		{
+			"id": "riskNeutral",
+			"name": "Risk-neutral",
+			"for": "The market price of the same loss. Includes the default risk premium",
+			"term": "risk-neutral PD",
+			"pages": [34, 35]
+		}
+	],
+	"exposure": {
+		"how": "EAD is drawn plus CCF × undrawn, with letters of credit in full, less the share sold. PD comes from Probability of default, by the method chosen. Where that method has none, the CDS-implied PD stands in.",
+		"term": "exposure at default",
+		"pages": [91, 94],
+		"uses": ["cpgData loan book"],
+		"ideas": ["physical-and-risk-neutral-pd"]
+	},
+	"limits": [
+		"The loans, their amounts and the hedges are invented. Obligors, prices and accounts are real.",
+		"LGD and CCF are one assumption for every loan, not estimates.",
+		"Allowances use one scenario. IFRS 9 and CECL ask for reasonable and supportable forecasts, and IFRS 9 for several weighted scenarios."
+	],
+	"leftOut": [
+		{
+			"what": "Quantile loss of a single loan",
+			"why": "Below the PD it is zero and above it the LGD quantile. The LGD distribution is in Loss given default.",
+			"ideas": []
+		},
+		{ "what": "Stage 3", "why": "No obligor in the book has defaulted.", "ideas": [] }
+	]
+}

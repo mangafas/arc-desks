@@ -1,0 +1,22 @@
+{
+	"name": "CS01 and JTD",
+	"question": "What does the hedged loan book lose if a spread widens by 1 bp, or if an obligor defaults now?",
+	"definition": "CS01 is the change in mark-to-market when the CDS spread widens by 1 bp. JTD is the P&L if the obligor defaults now.",
+	"uses": ["ISDA standard model", "cpg-desk loan pricing"],
+	"ideas": ["credit-risk-as-change-in-value", "marking-loans-to-market"],
+	"measures": [
+		{ "id": "cs01", "name": "CS01", "for": "Small moves in spread. Full revaluation, not a duration." },
+		{ "id": "jtd", "name": "JTD", "for": "A default today, at today's marks." }
+	],
+	"jump": {
+		"how": "Loan JTD = −LGD × EAD − mark-to-market. CDS JTD = notional × (1 − recovery rate) − upfront value.",
+		"term": "loss given default",
+		"pages": [455, 465],
+		"ideas": ["expected-and-extreme-loss-of-single-loans"]
+	},
+	"limits": [
+		"The loans and the hedges are invented. Obligors and spreads are real.",
+		"A large move is not a multiple of CS01: the P&L is convex in the spread.",
+		"Obligors' JTDs do not add up to a scenario, because all of them would have to default."
+	]
+}

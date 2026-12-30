@@ -1,0 +1,225 @@
+{
+	"backings": {
+		"cpgDataBank": {
+			"location": "cpgData"
+		},
+		"cpgQuantLibrary": {
+			"location": "cpgQuant"
+		}
+	},
+	"keys": {
+		"bookView": {
+			"type": "code",
+			"backing": "cpgDataBank"
+		},
+		"cpgDataBook": {
+			"type": "code",
+			"backing": "cpgDataBank"
+		},
+		"cpgDataChanges": {
+			"type": "code",
+			"backing": "cpgDataBank"
+		},
+		"cpgDataCompanies": {
+			"type": "graph",
+			"backing": "links"
+		},
+		"cpgDataCompany": {
+			"type": "code",
+			"backing": "cpgDataBank"
+		},
+		"cpgDataFor": {
+			"type": "graph",
+			"backing": "links"
+		},
+		"cpgDataFrom": {
+			"type": "code",
+			"backing": "cpgDataBank"
+		},
+		"cpgDataGuide": {
+			"type": "code",
+			"backing": "cpgDataBank"
+		},
+		"cpgDataKnown": {
+			"type": "code",
+			"backing": "cpgDataBank"
+		},
+		"cpgDataMembers": {
+			"type": "graph",
+			"backing": "links"
+		},
+		"cpgDataPage": {
+			"type": "code",
+			"backing": "cpgDataBank"
+		},
+		"cpgDataQuery": {
+			"type": "code",
+			"backing": "cpgDataBank"
+		},
+		"cpgDataServes": {
+			"type": "graph",
+			"backing": "links"
+		},
+		"cpgDataTables": {
+			"type": "code",
+			"backing": "cpgDataBank"
+		},
+		"cpgDataTrace": {
+			"type": "code",
+			"backing": "cpgDataBank"
+		},
+		"cpgQuantCard": {
+			"type": "code",
+			"backing": "cpgQuantLibrary"
+		},
+		"cpgQuantCatalogue": {
+			"type": "code",
+			"backing": "cpgQuantLibrary"
+		},
+		"cpgQuantCompany": {
+			"type": "code",
+			"backing": "cpgQuantLibrary"
+		},
+		"cpgQuantData": {
+			"type": "code",
+			"backing": "cpgQuantLibrary"
+		},
+		"cpgQuantDesk": {
+			"type": "code",
+			"backing": "cpgQuantLibrary"
+		},
+		"cpgQuantDraw": {
+			"type": "code",
+			"backing": "cpgQuantLibrary"
+		},
+		"cpgQuantExample": {
+			"type": "code",
+			"backing": "cpgQuantLibrary"
+		},
+		"cpgQuantFind": {
+			"type": "code",
+			"backing": "cpgQuantLibrary"
+		},
+		"cpgQuantGuide": {
+			"type": "markdown",
+			"backing": "cpgQuantLibrary"
+		},
+		"cpgQuantMake": {
+			"type": "code",
+			"backing": "cpgQuantLibrary"
+		},
+		"cpgQuantMeasures": {
+			"type": "graph",
+			"backing": "links"
+		},
+		"cpgQuantMine": {
+			"type": "code",
+			"backing": "cpgQuantLibrary"
+		},
+		"cpgQuantPage": {
+			"type": "code",
+			"backing": "cpgQuantLibrary"
+		},
+		"cpgQuantRun": {
+			"type": "code",
+			"backing": "cpgQuantLibrary"
+		},
+		"cpgQuantSettings": {
+			"type": "code",
+			"backing": "cpgQuantLibrary"
+		},
+		"cpgQuantTile": {
+			"type": "code",
+			"backing": "cpgQuantLibrary"
+		},
+		"cpgQuantViewRows": {
+			"type": "code",
+			"backing": "cpgQuantLibrary"
+		},
+		"cpgQuantViewSave": {
+			"type": "code",
+			"backing": "cpgQuantLibrary"
+		},
+		"cpgQuantViews": {
+			"type": "code",
+			"backing": "cpgQuantLibrary"
+		},
+		"cpgQuantVisuals": {
+			"type": "code",
+			"backing": "cpgQuantLibrary"
+		},
+		"deskHedges": {
+			"type": "code",
+			"backing": "cpgDataBank"
+		},
+		"deskLimits": {
+			"type": "code",
+			"backing": "cpgDataBank"
+		},
+		"deskMarks": {
+			"type": "code",
+			"backing": "cpgDataBank"
+		},
+		"deskMeasure": {
+			"type": "code",
+			"backing": "cpgDataBank"
+		},
+		"deskMorning": {
+			"type": "code",
+			"backing": "cpgDataBank"
+		},
+		"deskName": {
+			"type": "code",
+			"backing": "cpgDataBank"
+		},
+		"deskNames": {
+			"type": "code",
+			"backing": "cpgDataBank"
+		},
+		"deskPools": {
+			"type": "code",
+			"backing": "cpgDataBank"
+		},
+		"deskRequests": {
+			"type": "code",
+			"backing": "cpgDataBank"
+		},
+		"deskSales": {
+			"type": "code",
+			"backing": "cpgDataBank"
+		},
+		"deskSearch": {
+			"type": "code",
+			"backing": "cpgDataBank"
+		},
+		"deskSettings": {
+			"type": "code",
+			"backing": "cpgDataBank"
+		},
+		"deskSources": {
+			"type": "code",
+			"backing": "cpgDataBank"
+		},
+		"deskState": {
+			"type": "code",
+			"backing": "cpgDataBank"
+		},
+		"deskStress": {
+			"type": "code",
+			"backing": "cpgDataBank"
+		},
+		"deskTables": {
+			"type": "code",
+			"backing": "cpgDataBank"
+		},
+		"deskTry": {
+			"type": "code",
+			"backing": "cpgDataBank"
+		},
+		"deskWaiting": {
+			"type": "code",
+			"backing": "cpgDataBank"
+		}
+	},
+	"populations": {}
+}

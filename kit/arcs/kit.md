@@ -36,7 +36,7 @@ The components, by what they are for:
 
 | | |
 |---|---|
-| Numbers | `kit.figures` `kit.chart` `kit.multiples` `kit.slope` `kit.ranges` `kit.distribution` `kit.limits` |
+| Numbers | `kit.figures` `kit.formula` `kit.chart` `kit.multiples` `kit.slope` `kit.ranges` `kit.distribution` `kit.limits` |
 | Parts of a whole | `kit.members` `kit.stack` `kit.treemap` `kit.bridge` `kit.flow` |
 | Two sets of names | `kit.heatmap` `kit.outcomes` `kit.cells` |
 | Time | `kit.timeline` `kit.calendar` `kit.activity` `kit.lanes` `kit.trace` |

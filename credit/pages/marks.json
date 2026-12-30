@@ -1,0 +1,343 @@
+{
+	"title": "Marks and P&L",
+	"full": true,
+	"tiles": [
+		{
+			"title": "Settings",
+			"component": "settings",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskSettings",
+				"args": {
+					"page": "marks"
+				}
+			},
+			"options": {
+				"effect": {
+					"arc": "portfolio",
+					"key": "deskTry",
+					"label": "Gaps in 20 days",
+					"args": {
+						"figure": "gaps",
+						"day": "$day",
+						"gap": "$gap"
+					}
+				}
+			},
+			"sets": {
+				"day": "day",
+				"gap": "gap"
+			}
+		},
+		{
+			"title": "Evening in short",
+			"component": "figures",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskMarks",
+				"args": {
+					"view": "figures",
+					"day": "$day",
+					"gap": "$gap"
+				}
+			},
+			"options": {
+				"boxes": "plain"
+			},
+			"wide": true,
+			"bare": true
+		},
+		{
+			"title": "Trader's estimate less the signed report",
+			"component": "chart",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskMarks",
+				"args": {
+					"view": "gaps",
+					"day": "$day"
+				}
+			},
+			"options": {
+				"mark": "line",
+				"x": {
+					"id": "day",
+					"label": "Day",
+					"scale": "date"
+				},
+				"y": {
+					"id": "gap",
+					"label": "Gap",
+					"kind": "number",
+					"unit": "$m",
+					"digits": 2
+				},
+				"window": [
+					{
+						"label": "3 months",
+						"steps": 63
+					},
+					{
+						"label": "6 months",
+						"steps": 126
+					}
+				]
+			},
+			"wide": true
+		},
+		{
+			"title": "How marks were made, share of the month",
+			"component": "stack",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskMarks",
+				"args": {
+					"view": "how",
+					"day": "$day"
+				}
+			},
+			"options": {
+				"at": "month",
+				"part": "how",
+				"value": {
+					"id": "share",
+					"label": "Share",
+					"kind": "number",
+					"digits": 0,
+					"unit": "%"
+				}
+			},
+			"wide": true
+		},
+		{
+			"title": "What gaps came from, $m in all",
+			"component": "chart",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskMarks",
+				"args": {
+					"view": "causes",
+					"day": "$day"
+				}
+			},
+			"options": {
+				"mark": "bar",
+				"x": {
+					"id": "cause",
+					"label": "Cause",
+					"scale": "category"
+				},
+				"y": {
+					"id": "amount",
+					"label": "Gap",
+					"kind": "number",
+					"digits": 2,
+					"unit": "$m"
+				},
+				"across": true,
+				"sort": "down",
+				"also": [
+					{
+						"id": "days",
+						"label": "Times",
+						"kind": "number",
+						"digits": 0
+					}
+				]
+			},
+			"wide": true
+		},
+		{
+			"title": "Month-end checks",
+			"component": "grid",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskMarks",
+				"args": {
+					"view": "checks",
+					"day": "$day"
+				}
+			},
+			"options": {
+				"columns": [
+					{
+						"id": "month",
+						"label": "Month end",
+						"kind": "date"
+					},
+					{
+						"id": "names",
+						"label": "Names checked",
+						"kind": "number",
+						"digits": 0
+					},
+					{
+						"id": "outside",
+						"label": "Outside tolerance",
+						"kind": "number",
+						"digits": 0
+					},
+					{
+						"id": "adjusted",
+						"label": "Adjustment",
+						"kind": "number",
+						"digits": 3,
+						"unit": "$m",
+						"red": false
+					},
+					{
+						"id": "leaning",
+						"label": "Leaning one way",
+						"kind": "number",
+						"digits": 0,
+						"red": false,
+						"help": "Names whose mark stood on the same side of the check for months"
+					},
+					{
+						"id": "words",
+						"label": "Note"
+					}
+				]
+			},
+			"wide": true,
+			"empty": "Checks 0"
+		},
+		{
+			"title": "Marks outside tolerance",
+			"component": "grid",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskMarks",
+				"args": {
+					"view": "outside",
+					"day": "$day"
+				}
+			},
+			"options": {
+				"columns": [
+					{
+						"id": "name",
+						"label": "Borrower",
+						"opens": {
+							"page": "borrower",
+							"sets": {
+								"company": "company",
+								"day": "day"
+							}
+						}
+					},
+					{
+						"id": "month",
+						"label": "Month end",
+						"kind": "date"
+					},
+					{
+						"id": "desk",
+						"label": "Desk",
+						"kind": "number",
+						"digits": 1,
+						"unit": "bp"
+					},
+					{
+						"id": "independent",
+						"label": "Independent",
+						"kind": "number",
+						"digits": 1,
+						"unit": "bp"
+					},
+					{
+						"id": "apart",
+						"label": "Apart",
+						"kind": "number",
+						"digits": 1,
+						"unit": "bp",
+						"signed": true,
+						"red": false
+					},
+					{
+						"id": "tolerance",
+						"label": "Tolerance",
+						"kind": "number",
+						"digits": 1,
+						"unit": "bp"
+					},
+					{
+						"id": "from",
+						"label": "Independent price from"
+					},
+					{
+						"id": "oldest",
+						"label": "Oldest quote",
+						"kind": "number",
+						"digits": 0,
+						"unit": "days"
+					}
+				]
+			},
+			"wide": true,
+			"empty": "Outside tolerance 0"
+		},
+		{
+			"title": "Treasury and risk against the loan system",
+			"component": "grid",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskMarks",
+				"args": {
+					"view": "breaks",
+					"day": "$day"
+				}
+			},
+			"options": {
+				"columns": [
+					{
+						"id": "cause",
+						"label": "Cause"
+					},
+					{
+						"id": "name",
+						"label": "Borrower",
+						"opens": {
+							"page": "borrower",
+							"sets": {
+								"company": "company",
+								"day": "day"
+							}
+						}
+					},
+					{
+						"id": "opened",
+						"label": "Since",
+						"kind": "date"
+					},
+					{
+						"id": "unseen",
+						"label": "Unseen for",
+						"kind": "number",
+						"digits": 0,
+						"unit": "days",
+						"help": "Business days until somebody noticed"
+					},
+					{
+						"id": "fixed",
+						"label": "Fixed",
+						"kind": "date"
+					},
+					{
+						"id": "biggest",
+						"label": "Largest difference",
+						"kind": "number",
+						"digits": 1,
+						"unit": "$m"
+					},
+					{
+						"id": "words",
+						"label": "Note"
+					}
+				]
+			},
+			"wide": true,
+			"empty": "Differences 0"
+		}
+	]
+}

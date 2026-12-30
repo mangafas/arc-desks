@@ -1,0 +1,1 @@
+The example data that serves this moment, and the gaps, as arc ids of the cpgData bag. Ask each for `cpgDataPage`; `cpgDataFrom` on `cpgData` with this moment's id gives a query that runs. Takes no args.

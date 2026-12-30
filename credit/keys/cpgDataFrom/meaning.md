@@ -1,0 +1,1 @@
+From what you have to the data. Args `{id}`: a moment of the workflows bag (`limitBreach` or `wf.moment.limitBreach`), a company (`Oracle` or `ORCL`), a table, a dataset, or a few words to search in notes, decisions and announcements. A moment gives what must be on hand, what arrives late or wrong, a day to start from and a query with its result.

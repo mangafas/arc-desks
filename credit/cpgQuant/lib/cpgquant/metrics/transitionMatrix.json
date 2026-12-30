@@ -1,0 +1,81 @@
+{
+	"name": "Transition matrix",
+	"question": "How likely is a move from one rating to another, and what does migration cost a loan?",
+	"definition": "Each cell is the probability that an issuer in the row's rating is in the column's rating at the horizon.",
+	"term": "transition matrix",
+	"pages": [329, 340],
+	"uses": ["transitions"],
+	"ideas": ["transition-matrix-and-generator"],
+	"methods": [
+		{
+			"id": "moodysUs",
+			"name": "Moody's, United States",
+			"term": "transition",
+			"pages": [354, 358],
+			"uses": ["transitions"],
+			"ideas": ["transition-matrix-and-generator"],
+			"how": "One-year matrix for 1986-2005 (Table 6.2, p. 357), raised to the power of the horizon.",
+			"when": "The default. The only source here with defaults in it."
+		},
+		{
+			"id": "moodysEurope",
+			"name": "Moody's, Europe",
+			"term": "transition",
+			"pages": [354, 358],
+			"uses": ["transitions"],
+			"ideas": ["transition-matrix-and-generator"],
+			"how": "One-year matrix for 1986-2005 (Table 6.2, p. 357), raised to the power of the horizon.",
+			"when": "European issuers. Few in the low ratings."
+		},
+		{
+			"id": "moodysJapan",
+			"name": "Moody's, Japan",
+			"term": "transition",
+			"pages": [354, 358],
+			"uses": ["transitions"],
+			"ideas": ["transition-matrix-and-generator"],
+			"how": "One-year matrix for 1986-2005 (Table 6.2, p. 357), raised to the power of the horizon.",
+			"when": "Japanese issuers. Few in the low ratings."
+		},
+		{
+			"id": "generator",
+			"name": "Generator, Egan-Jones",
+			"term": "generator",
+			"pages": [329, 340],
+			"uses": ["transitions", "ratings"],
+			"ideas": ["transition-matrix-and-generator"],
+			"how": "Moves out of each rating over the time spent in it, 2019 to 2024, for the companies here. The matrix is the exponential of the generator times the horizon.",
+			"when": "Uses every move, including two in one year."
+		},
+		{
+			"id": "cohort",
+			"name": "Cohort, Egan-Jones",
+			"term": "cohort",
+			"pages": [329, 340],
+			"uses": ["ratings"],
+			"ideas": ["empirical-rating-transition-matrix"],
+			"how": "Ratings each 1 January against a year later, 2020 to 2024 starts pooled. A withdrawn rating counts as half an issuer.",
+			"when": "The agencies' own way. Misses round trips within a year."
+		}
+	],
+	"migration": {
+		"how": "Migration risk: a par loan pays today's index spread for its rating. In a year it is repriced at the spread of its new rating, or is in default and worth the recovery rate.",
+		"term": "credit migration",
+		"pages": [470, 498],
+		"uses": ["migrationValue"],
+		"ideas": ["credit-migration-in-loan-valuation"]
+	},
+	"limits": [
+		"Ratings have momentum: a downgrade makes another more likely. A Markov matrix leaves that out (p. 331).",
+		"Agency ratings move slowly. Grades cut from PDs keep the same grade about half as often (p. 337), so migration risk is understated.",
+		"The Moody's matrices end in 2005, before the financial crisis. A zero means none was seen.",
+		"The Egan-Jones sample holds only companies with CDS today. None defaulted."
+	],
+	"leftOut": [
+		{
+			"what": "Jarrow-Lando-Turnbull risk premia",
+			"why": "Fitted premia go negative or push probabilities past one, and change with the sample.",
+			"ideas": ["jarrow-lando-turnbull"]
+		}
+	]
+}

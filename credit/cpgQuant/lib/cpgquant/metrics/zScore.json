@@ -1,0 +1,62 @@
+{
+	"name": "Altman Z-score",
+	"symbol": "Z",
+	"question": "Which zone do the company's accounts put it in: distress, grey or safe?",
+	"definition": "Z = Σ weight × ratio, over working capital, retained earnings, EBIT and sales on total assets, and equity on total liabilities.",
+	"term": "Z-score",
+	"pages": [191, 194],
+	"uses": ["zScore"],
+	"ideas": ["altman-z-score"],
+	"methods": [
+		{
+			"id": "z1968",
+			"name": "Z (1968, listed manufacturers)",
+			"term": "Z-score",
+			"pages": [249, 252],
+			"uses": ["zScore"],
+			"ideas": ["altman-z-score"],
+			"how": "Z = 1.2 WC/TA + 1.4 RE/TA + 3.3 EBIT/TA + 0.6 market equity/TL + 0.999 sales/TA. Distress is below 1.81, safe is above 2.99.",
+			"when": "The default, for listed names. Market equity makes it move daily."
+		},
+		{
+			"id": "z1993",
+			"name": "Z′ (private firms)",
+			"term": "Z-score",
+			"pages": [249, 252],
+			"uses": ["zScore"],
+			"ideas": ["altman-z-score"],
+			"how": "Z′ = 0.717 WC/TA + 0.847 RE/TA + 3.107 EBIT/TA + 0.420 book equity/TL + 0.998 sales/TA. Distress is below 1.23, safe is above 2.90.",
+			"when": "No market equity needed."
+		},
+		{
+			"id": "z1995",
+			"name": "Z″ (non-manufacturers)",
+			"term": "Z-score",
+			"pages": [249, 252],
+			"uses": ["zScore"],
+			"ideas": ["altman-z-score"],
+			"how": "Z″ = 3.25 + 6.56 WC/TA + 3.26 RE/TA + 6.72 EBIT/TA + 1.05 book equity/TL. Distress is below 4.35, safe is above 5.85.",
+			"when": "Drops sales/TA, which differs by industry. Use it for services, utilities and retail."
+		}
+	],
+	"inputs": {
+		"how": "Balances are the latest filed. EBIT and sales are the last twelve months. EBIT is operating income, or pretax income plus interest where a filer gives none."
+	},
+	"limits": [
+		"A ranking, not a PD. Models built for one market segment beat it (p. 196).",
+		"Airlines, utilities and telecoms sit in the distress zone in normal times. Compare within a sector.",
+		"The 1.81 and 2.99 cutoffs are the book's. Those of Z′ and Z″ are from Altman's own papers."
+	],
+	"leftOut": [
+		{
+			"what": "2004 logit version",
+			"why": "The printed formula gives the chance of surviving, not of default, and its average scores by rating are not printed.",
+			"ideas": ["altman-z-score"]
+		},
+		{
+			"what": "Wilcox gambler's ruin",
+			"why": "No horizon, and a handful of annual cash flows.",
+			"ideas": ["wilcox-gamblers-ruin"]
+		}
+	]
+}

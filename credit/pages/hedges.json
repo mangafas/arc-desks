@@ -1,0 +1,433 @@
+{
+	"title": "Hedges",
+	"full": true,
+	"tiles": [
+		{
+			"title": "Settings",
+			"component": "settings",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskSettings",
+				"args": {
+					"page": "hedges"
+				}
+			},
+			"options": {
+				"effect": {
+					"arc": "portfolio",
+					"key": "deskTry",
+					"label": "Protection ending",
+					"unit": "$m",
+					"args": {
+						"figure": "ending",
+						"day": "$day",
+						"months": "$months",
+						"sector": "$sector"
+					}
+				}
+			},
+			"sets": {
+				"day": "day",
+				"months": "months"
+			}
+		},
+		{
+			"title": "Filters",
+			"component": "filters",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskNames",
+				"args": {
+					"day": "$day"
+				}
+			},
+			"options": {
+				"filters": [
+					{
+						"id": "sector",
+						"label": "Sector"
+					}
+				]
+			},
+			"wide": true,
+			"sets": {
+				"sector": "sector"
+			},
+			"bare": true
+		},
+		{
+			"title": "Protection in short",
+			"component": "figures",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskHedges",
+				"args": {
+					"view": "figures",
+					"day": "$day",
+					"months": "$months",
+					"sector": "$sector"
+				}
+			},
+			"options": {
+				"boxes": "plain"
+			},
+			"wide": true,
+			"bare": true
+		},
+		{
+			"title": "Most protected, 15 borrowers",
+			"component": "chart",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskHedges",
+				"args": {
+					"view": "names",
+					"day": "$day",
+					"months": "$months",
+					"sector": "$sector"
+				}
+			},
+			"options": {
+				"mark": "bar",
+				"x": {
+					"id": "name",
+					"label": "Borrower",
+					"scale": "category"
+				},
+				"y": {
+					"id": "protection",
+					"label": "Protection",
+					"kind": "number",
+					"digits": 0,
+					"unit": "$m"
+				},
+				"across": true,
+				"also": [
+					{
+						"id": "lent",
+						"label": "Commitments",
+						"kind": "number",
+						"digits": 0,
+						"unit": "$m"
+					},
+					{
+						"id": "share",
+						"label": "Covered",
+						"kind": "number",
+						"digits": 0,
+						"unit": "%"
+					}
+				]
+			},
+			"empty": "Protection 0",
+			"sets": {
+				"company": "id",
+				"day": "day"
+			},
+			"opensPage": "borrower"
+		},
+		{
+			"title": "Protection by the year it ends",
+			"component": "chart",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskHedges",
+				"args": {
+					"view": "ends",
+					"day": "$day",
+					"months": "$months",
+					"sector": "$sector"
+				}
+			},
+			"options": {
+				"mark": "bar",
+				"x": {
+					"id": "year",
+					"label": "Ends in",
+					"scale": "category"
+				},
+				"y": {
+					"id": "notional",
+					"label": "Protection",
+					"kind": "number",
+					"digits": 0,
+					"unit": "$m"
+				}
+			}
+		},
+		{
+			"title": "Hedge P&L by month and cause, $m",
+			"component": "heatmap",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskHedges",
+				"args": {
+					"view": "result",
+					"day": "$day",
+					"months": "$months",
+					"sector": "$sector"
+				}
+			},
+			"options": {
+				"row": "part",
+				"column": "month",
+				"value": {
+					"id": "value",
+					"label": "P&L",
+					"kind": "number",
+					"digits": 1,
+					"unit": "$m"
+				},
+				"diverging": true
+			},
+			"wide": true
+		},
+		{
+			"title": "Ends before the loan",
+			"component": "grid",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskHedges",
+				"args": {
+					"view": "early",
+					"day": "$day",
+					"months": "$months",
+					"sector": "$sector"
+				}
+			},
+			"options": {
+				"columns": [
+					{
+						"id": "name",
+						"label": "Borrower",
+						"opens": {
+							"page": "borrower",
+							"sets": {
+								"company": "company",
+								"day": "day"
+							}
+						}
+					},
+					{
+						"id": "hedge",
+						"label": "Contract"
+					},
+					{
+						"id": "notional",
+						"label": "Notional",
+						"kind": "number",
+						"digits": 0,
+						"unit": "$m",
+						"total": true
+					},
+					{
+						"id": "ends",
+						"label": "Ends",
+						"kind": "date"
+					},
+					{
+						"id": "loanEnds",
+						"label": "Loan ends",
+						"kind": "date"
+					},
+					{
+						"id": "gap",
+						"label": "Uncovered for",
+						"kind": "number",
+						"digits": 1,
+						"unit": "years",
+						"flag": "none"
+					},
+					{
+						"id": "value",
+						"label": "Value",
+						"kind": "number",
+						"digits": 2,
+						"unit": "$m",
+						"total": true
+					},
+					{
+						"id": "mark",
+						"label": "Spread",
+						"kind": "number",
+						"digits": 0,
+						"unit": "bp"
+					}
+				]
+			},
+			"wide": true,
+			"empty": "Hedges ending early 0",
+			"sets": {
+				"company": "company",
+				"day": "day"
+			},
+			"opensPage": "borrower"
+		},
+		{
+			"title": "Latest orders, 20",
+			"component": "grid",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskHedges",
+				"args": {
+					"view": "orders",
+					"day": "$day",
+					"months": "$months",
+					"sector": "$sector"
+				}
+			},
+			"options": {
+				"columns": [
+					{
+						"id": "name",
+						"label": "Borrower",
+						"opens": {
+							"page": "borrower",
+							"sets": {
+								"company": "company",
+								"day": "day"
+							}
+						}
+					},
+					{
+						"id": "placed",
+						"label": "Placed",
+						"kind": "date"
+					},
+					{
+						"id": "side",
+						"label": "Side"
+					},
+					{
+						"id": "wanted",
+						"label": "Wanted",
+						"kind": "number",
+						"digits": 0,
+						"unit": "$m"
+					},
+					{
+						"id": "filled",
+						"label": "Filled",
+						"kind": "number",
+						"digits": 0,
+						"unit": "$m"
+					},
+					{
+						"id": "status",
+						"label": "State",
+						"kind": "tag"
+					},
+					{
+						"id": "words",
+						"label": "Note"
+					}
+				]
+			},
+			"wide": true,
+			"empty": "Orders 0"
+		},
+		{
+			"title": "Every contract",
+			"component": "grid",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskHedges",
+				"args": {
+					"view": "all",
+					"day": "$day",
+					"months": "$months",
+					"sector": "$sector"
+				}
+			},
+			"options": {
+				"columns": [
+					{
+						"id": "name",
+						"label": "Borrower",
+						"opens": {
+							"page": "borrower",
+							"sets": {
+								"company": "company",
+								"day": "day"
+							}
+						}
+					},
+					{
+						"id": "hedge",
+						"label": "Contract"
+					},
+					{
+						"id": "notional",
+						"label": "Notional",
+						"kind": "number",
+						"digits": 0,
+						"unit": "$m",
+						"total": true
+					},
+					{
+						"id": "ends",
+						"label": "Ends",
+						"kind": "date"
+					},
+					{
+						"id": "loanEnds",
+						"label": "Loan ends",
+						"kind": "date"
+					},
+					{
+						"id": "bought",
+						"label": "Bought",
+						"kind": "date",
+						"hidden": true
+					},
+					{
+						"id": "paid",
+						"label": "Spread paid",
+						"kind": "number",
+						"digits": 0,
+						"unit": "bp"
+					},
+					{
+						"id": "mark",
+						"label": "Spread now",
+						"kind": "number",
+						"digits": 0,
+						"unit": "bp"
+					},
+					{
+						"id": "value",
+						"label": "Value",
+						"kind": "number",
+						"digits": 2,
+						"unit": "$m",
+						"total": true
+					},
+					{
+						"id": "perBp",
+						"label": "Per bp",
+						"kind": "number",
+						"digits": 1,
+						"unit": "$k",
+						"total": true,
+						"help": "Gain if the spread widens by one basis point"
+					},
+					{
+						"id": "dealer",
+						"label": "Dealer"
+					},
+					{
+						"id": "why",
+						"label": "Why",
+						"hidden": true
+					}
+				],
+				"toolbar": true,
+				"groups": ["name", "dealer"],
+				"view": {
+					"groupBy": ["name"]
+				}
+			},
+			"wide": true
+		}
+	]
+}

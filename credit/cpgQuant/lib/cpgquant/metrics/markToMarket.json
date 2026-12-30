@@ -1,0 +1,22 @@
+{
+	"name": "Mark-to-market",
+	"symbol": "MTM",
+	"question": "What are the loans and the CDS worth at today's spreads, against par?",
+	"definition": "The loan's risky present value less its drawn balance, clean of accrued interest, plus the upfront value of the CDS bought on the obligor.",
+	"term": "mark-to-market",
+	"pages": [17, 19],
+	"uses": ["ISDA standard model", "cpg-desk loan pricing"],
+	"ideas": ["marking-loans-to-market", "credit-risk-as-change-in-value"],
+	"loans": {
+		"how": "Margin, undrawn fee and principal are weighted by survival. On default the LGD is lost on the drawn balance and on the CCF share of the undrawn commitment. The hazard rate comes from the CDS spread.",
+		"term": "mark-to-market",
+		"pages": [481, 484],
+		"ideas": ["marking-loans-to-market", "loan-yield-components"]
+	},
+	"limits": [
+		"The loans and the hedges are invented. Obligors and market spreads are real.",
+		"Spreads are those of the CDS market. From late October 2025 the desk's own marks are the same.",
+		"Loans have prepayment and repricing options, and trade less than CDS. Neither is priced.",
+		"Loans are carried at amortised cost, so this gap does not reach reported profit."
+	]
+}

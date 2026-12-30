@@ -1,0 +1,84 @@
+{
+	"name": "Credit spread",
+	"symbol": "s",
+	"question": "What does the market pay for this name's credit risk, and is it wide or tight?",
+	"definition": "The yearly premium over the risk-free rate for bearing the obligor's credit risk, in basis points. The reference is the 5-year CDS.",
+	"term": "credit spread",
+	"pages": [11, 38],
+	"ideas": ["credit-spread-definitions"],
+	"methods": [
+		{
+			"id": "cds",
+			"name": "CDS",
+			"term": "CDS spread",
+			"pages": [63, 68],
+			"uses": ["cpgData swap trades"],
+			"ideas": ["credit-spread-definitions"],
+			"how": "The median spread of the day's reported trades of about 5 years, each carried to exactly 5. Between trades the last level moves with the bond index of its rating class.",
+			"when": "The benchmark. Check when it last traded."
+		},
+		{
+			"id": "bond",
+			"name": "Bond over Treasuries",
+			"term": "Treasury",
+			"pages": [34, 38],
+			"uses": ["fund bond prices"],
+			"ideas": ["credit-spread-definitions", "liquidity-spread-as-a-residual"],
+			"how": "The constant spread over the Treasury curve that prices the bond, a Z-spread. The issuer's median bond with 3 to 7 years left.",
+			"when": "No liquid CDS. Includes a liquidity premium."
+		},
+		{
+			"id": "equity",
+			"name": "Equity-implied (Merton)",
+			"term": "Merton",
+			"pages": [100, 113],
+			"uses": ["distanceToDefault", "riskNeutral"],
+			"ideas": ["black-scholes-merton", "physical-and-risk-neutral-pd"],
+			"how": "−ln(1 − LGD × cumulative risk-neutral PD) / 5, with the 5-year Black-Scholes-Merton PD.",
+			"when": "Ranking, and large moves in equity. Too tight for investment-grade names."
+		}
+	],
+	"decomposition": {
+		"how": "The expected loss part is the spread that pays for the physical PD alone. The rest is the risk premium, set by λ and R. No part is split out for liquidity.",
+		"term": "risk premium",
+		"pages": [107, 113],
+		"uses": ["riskNeutral"],
+		"ideas": ["market-price-of-risk", "liquidity-spread-as-a-residual"]
+	},
+	"curves": {
+		"how": "Generic curves are the median bond spread of each rating class and maturity bucket. Where a better class is wider than a worse one, the two are averaged.",
+		"term": "generic credit curve",
+		"pages": [340, 353],
+		"uses": ["creditCurve"],
+		"ideas": ["generic-credit-curves"]
+	},
+	"filter": {
+		"how": "The Kalman filter reads each day's log spread as a random walk seen with noise. The share of noise is the one that makes the history most likely.",
+		"term": "Kalman filter",
+		"pages": [354, 357],
+		"uses": ["kalman"],
+		"ideas": []
+	},
+	"limits": [
+		"A name that has not traded for weeks shows its bond index's move, not its own.",
+		"Bond prices are what registered funds report for a month end, public about two months later. Do not set them against today's CDS.",
+		"An index roll every six months can move an index spread by a few basis points."
+	],
+	"leftOut": [
+		{
+			"what": "Option-adjusted spread",
+			"why": "Call schedules are not in the free bond data.",
+			"ideas": ["credit-spread-definitions"]
+		},
+		{
+			"what": "Spreads tied to interest rates (linked CIR factors)",
+			"why": "One CDS maturity cannot identify the factor's mean reversion, volatility and loading.",
+			"ideas": []
+		},
+		{
+			"what": "Shrinkage and winsorizing",
+			"why": "They clean model inputs. A quoted spread is shown as it is, and its gap to the sector median is in Relative value.",
+			"ideas": []
+		}
+	]
+}

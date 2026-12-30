@@ -1,0 +1,29 @@
+{
+	"name": "CDS upfront",
+	"question": "What does a standard CDS contract cost upfront, and what are its CS01 and JTD?",
+	"definition": "Upfront = protection leg − coupon × RPV01, per unit of notional, by the ISDA standard model. Positive means the protection buyer pays.",
+	"term": "credit default swap",
+	"pages": [57, 68],
+	"uses": ["ISDA standard model"],
+	"ideas": ["credit-spread-definitions", "cds-implied-default-probabilities"],
+	"contract": {
+		"how": "The coupon is 100 or 500 bp and the contract ends on 20 June or 20 December. One hazard rate, the one that makes the contract worth nothing at the quoted spread, prices both legs."
+	},
+	"settlement": { "how": "Cash settlement is the upfront less the coupon accrued since the last payment date." },
+	"sensitivities": {
+		"how": "CS01, IR01 and Rec01 reprice the contract with the spread or the zero curve 1 bp higher, or the recovery rate 1 point higher. JTD = notional × (1 − recovery rate) − upfront."
+	},
+	"limits": [
+		"Only a five-year CDS spread is known for each obligor, so other maturities use it too.",
+		"The discount curve is the Treasury curve, not the ISDA swap curve. The difference in upfront is small.",
+		"Counterparty risk is left out."
+	],
+	"leftOut": [
+		{ "what": "Bootstrapped hazard curve", "why": "It needs quotes at several maturities.", "ideas": [] },
+		{
+			"what": "Counterparty risk (CVA)",
+			"why": "No data on dealers' collateral or correlation.",
+			"ideas": ["counterparty-risk-in-cds"]
+		}
+	]
+}

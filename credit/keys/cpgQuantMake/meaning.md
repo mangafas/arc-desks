@@ -1,0 +1,1 @@
+A page for people: make a view, ask an agent for one, or change those there are. Put it in a kit sidebar as `cpgQuant/cpgQuantMake`. Without args the whole page. With `part` it answers one part of it: the view as it stands, or the settings beside it.

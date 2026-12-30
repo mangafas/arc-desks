@@ -1,0 +1,33 @@
+{
+	"name": "Concentration",
+	"question": "How concentrated is the loan book by obligor and sector, and how full are the limits?",
+	"definition": "HHI = Σ share², where share is each obligor's or sector's part of the total. 1 / HHI is the number of equal positions as concentrated as these.",
+	"term": "concentration",
+	"pages": [455, 460],
+	"uses": ["concentration"],
+	"ideas": [
+		"capital-concentration-by-exposure",
+		"concentration-risk-from-origination",
+		"bank-valuation-and-concentration-risk"
+	],
+	"measures": [
+		{ "id": "capital", "name": "EC", "for": "Concentration of risk, as Economic capital allocates it." },
+		{ "id": "ead", "name": "EAD", "for": "Concentration of lending, before CDS." },
+		{ "id": "loss", "name": "Net LGD × EAD", "for": "Concentration of loss given default, after CDS." }
+	],
+	"nameConcentration": {
+		"how": "Name concentration is EC in the one-factor model less EC in the infinitely granular portfolio of Vasicek.",
+		"term": "tail risk contribution",
+		"pages": [491, 498],
+		"uses": ["lossDistribution"],
+		"ideas": ["tail-risk-contribution-of-large-exposures", "vasicek-loss-distribution"]
+	},
+	"utilisation": {
+		"how": "Limit utilisation = exposure / limit, from the bank's daily limit records. Net exposure is commitment less loans sold and CDS notional.",
+		"ideas": ["single-name-concentration-limits"]
+	},
+	"limits": [
+		"The loans, their amounts, the hedges and the limits are invented. Obligors and prices are real.",
+		"EC here has one systematic factor, so it does not count sector concentration. Economic capital has a multi-factor method."
+	]
+}

@@ -1,0 +1,1 @@
+Which calculation answers this? Args {words, topic}, both optional: words from the question, or one of market, credit, implied, shares, ratings, models, lgd, portfolio, desk, signals. Returns [{id, name, question, kind, basis, page}], the best match first. Its rows also suit a kit sidebar's search.

@@ -1,0 +1,1 @@
+This calculation as a page for people: its settings, its charts and tables, and how far to trust it. Open it from a kit sidebar or a press as `<this arc>/cpgQuantCard`. Takes no args. For the numbers alone ask cpgQuantRun.

@@ -1,0 +1,298 @@
+{
+	"title": "Evaluated CDS spread",
+	"full": true,
+	"tiles": [
+		{
+			"title": "Settings",
+			"component": "settings",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskMeasure",
+				"args": {
+					"calculation": "evaluatedSpread",
+					"view": "settings"
+				}
+			},
+			"options": {},
+			"sets": {
+				"company": "company",
+				"confidence": "confidence",
+				"penalty": "penalty",
+				"days": "days",
+				"day": "day"
+			}
+		},
+		{
+			"title": "Formula",
+			"component": "formula",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskMeasure",
+				"args": {
+					"calculation": "evaluatedSpread",
+					"company": "$company",
+					"confidence": "$confidence",
+					"penalty": "$penalty",
+					"days": "$days",
+					"day": "$day"
+				}
+			},
+			"options": {},
+			"wide": true
+		},
+		{
+			"ask": {
+				"arc": "cpgQuant.evaluatedSpread",
+				"args": {
+					"view": "steps",
+					"company": "$company",
+					"confidence": "$confidence",
+					"penalty": "$penalty",
+					"days": "$days",
+					"day": "$day"
+				},
+				"key": "cpgQuantDraw"
+			},
+			"component": "bridge",
+			"empty": "Not known for this company",
+			"options": {
+				"value": {
+					"digits": 1,
+					"kind": "number",
+					"unit": "bp"
+				}
+			},
+			"title": "1. Estimate: from the last trade to now"
+		},
+		{
+			"ask": {
+				"arc": "cpgQuant.evaluatedSpread",
+				"args": {
+					"view": "line",
+					"company": "$company",
+					"confidence": "$confidence",
+					"penalty": "$penalty",
+					"days": "$days",
+					"day": "$day"
+				},
+				"key": "cpgQuantDraw"
+			},
+			"component": "chart",
+			"empty": "Not known for this company",
+			"options": {
+				"mark": "line",
+				"series": "series",
+				"x": {
+					"id": "day",
+					"label": "Day",
+					"scale": "date"
+				},
+				"y": {
+					"digits": 0,
+					"id": "value",
+					"kind": "number",
+					"label": "Spread",
+					"unit": "bp"
+				}
+			},
+			"title": "1. Estimate: day by day"
+		},
+		{
+			"ask": {
+				"arc": "cpgQuant.evaluatedSpread",
+				"args": {
+					"view": "silence",
+					"company": "$company",
+					"confidence": "$confidence",
+					"penalty": "$penalty",
+					"days": "$days",
+					"day": "$day"
+				},
+				"key": "cpgQuantDraw"
+			},
+			"component": "chart",
+			"empty": "Not known for this company",
+			"options": {
+				"mark": "bar",
+				"x": {
+					"id": "age",
+					"label": "Trading days since the last trade",
+					"scale": "category"
+				},
+				"y": {
+					"digits": 0,
+					"id": "share",
+					"kind": "number",
+					"label": "Share of company-days",
+					"unit": "%"
+				}
+			},
+			"title": "2. Data: days without a trade"
+		},
+		{
+			"ask": {
+				"arc": "cpgQuant.evaluatedSpread",
+				"args": {
+					"view": "inputs",
+					"company": "$company",
+					"confidence": "$confidence",
+					"penalty": "$penalty",
+					"days": "$days",
+					"day": "$day"
+				},
+				"key": "cpgQuantDraw"
+			},
+			"component": "chart",
+			"empty": "Not known for this company",
+			"options": {
+				"mark": "line",
+				"series": "input",
+				"x": {
+					"digits": 1,
+					"id": "move",
+					"kind": "number",
+					"label": "Change of the input",
+					"signed": true,
+					"unit": "%"
+				},
+				"y": {
+					"digits": 1,
+					"id": "change",
+					"kind": "number",
+					"label": "Change of the spread",
+					"signed": true,
+					"unit": "%"
+				}
+			},
+			"title": "2. Data: spread change by input"
+		},
+		{
+			"ask": {
+				"arc": "cpgQuant.evaluatedSpread",
+				"args": {
+					"view": "refits",
+					"company": "$company",
+					"confidence": "$confidence",
+					"penalty": "$penalty",
+					"days": "$days",
+					"day": "$day"
+				},
+				"key": "cpgQuantDraw"
+			},
+			"component": "chart",
+			"empty": "Not known for this company",
+			"options": {
+				"mark": "line",
+				"series": "input",
+				"x": {
+					"id": "month",
+					"label": "Month",
+					"scale": "category"
+				},
+				"y": {
+					"digits": 2,
+					"id": "coefficient",
+					"kind": "number",
+					"label": "Coefficient"
+				}
+			},
+			"title": "3. Fit: coefficients by month"
+		},
+		{
+			"ask": {
+				"arc": "cpgQuant.evaluatedSpread",
+				"args": {
+					"view": "fit",
+					"company": "$company",
+					"confidence": "$confidence",
+					"penalty": "$penalty",
+					"days": "$days",
+					"day": "$day"
+				},
+				"key": "cpgQuantDraw"
+			},
+			"component": "chart",
+			"empty": "Not known for this company",
+			"options": {
+				"mark": "line",
+				"series": "series",
+				"x": {
+					"digits": 1,
+					"id": "expected",
+					"kind": "number",
+					"label": "Expected change",
+					"signed": true,
+					"unit": "%"
+				},
+				"y": {
+					"digits": 1,
+					"id": "actual",
+					"kind": "number",
+					"label": "Average change that came",
+					"signed": true,
+					"unit": "%"
+				}
+			},
+			"title": "4. Test: expected and actual change"
+		},
+		{
+			"ask": {
+				"arc": "cpgQuant.evaluatedSpread",
+				"args": {
+					"view": "months",
+					"company": "$company",
+					"confidence": "$confidence",
+					"penalty": "$penalty",
+					"days": "$days",
+					"day": "$day"
+				},
+				"key": "cpgQuantDraw"
+			},
+			"component": "chart",
+			"empty": "Not known for this company",
+			"options": {
+				"mark": "line",
+				"series": "series",
+				"x": {
+					"id": "month",
+					"label": "Month",
+					"scale": "category"
+				},
+				"y": {
+					"digits": 1,
+					"id": "value",
+					"kind": "number",
+					"label": "Average error",
+					"unit": "%"
+				}
+			},
+			"title": "4. Test: error by month"
+		},
+		{
+			"ask": {
+				"arc": "cpgQuant.evaluatedSpread",
+				"args": {
+					"view": "range",
+					"company": "$company",
+					"confidence": "$confidence",
+					"penalty": "$penalty",
+					"days": "$days",
+					"day": "$day"
+				},
+				"key": "cpgQuantDraw"
+			},
+			"component": "ranges",
+			"empty": "Not known for this company",
+			"options": {
+				"value": {
+					"digits": 1,
+					"kind": "number",
+					"label": "Test error",
+					"signed": true,
+					"unit": "%"
+				}
+			},
+			"title": "5. Range: error by days since the last trade"
+		}
+	]
+}

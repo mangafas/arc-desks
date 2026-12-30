@@ -1,0 +1,17 @@
+{
+	"name": "CDS liquidity",
+	"question": "How often does this CDS trade, in what size, and how far do trades of the same day disagree?",
+	"definition": "Trading frequency is the share of trading days with at least one reported single-name trade. Dispersion is the gap between the highest and lowest spread of a day, median over days with two or more 5-year trades.",
+	"term": "liquidity",
+	"pages": [17, 19],
+	"uses": ["cpgData swap trades"],
+	"ideas": ["quotes-trades-and-vendor-prices", "cds-trace-and-credit-indexes"],
+	"trades": {
+		"how": "Trades are the public reports to the SEC and CFTC repositories, less cancelled ones, legs of index and basket trades, and repeats. A 5-year trade counts towards the CDS spread when its coupon, upfront payment and maturity are clean."
+	},
+	"limits": [
+		"Trades between two parties outside the United States are not reported there, so European names look less liquid than they are.",
+		"Sizes over the reporting cap are cut to it, so median size is a lower bound. Sizes are converted at the latest exchange rate. The few trades in CHF and ZAR have none here.",
+		"Trades are not quotes. There is no free bid-ask spread."
+	]
+}

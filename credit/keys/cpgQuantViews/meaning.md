@@ -1,0 +1,1 @@
+What can stand in a view, and what does. With {calculation}: the rows it can show, the ways each can be drawn, its measures, its settings and an example for cpgQuantViewSave. Without: the pages made on this desk and their views.

@@ -1,0 +1,225 @@
+{
+	"title": "Credit portfolio",
+	"search": {
+		"arc": "portfolio",
+		"key": "deskSearch"
+	},
+	"foot": {
+		"arc": "portfolio",
+		"key": "deskState"
+	},
+	"intro": "intro.html",
+	"areas": [
+		{
+			"title": "Home",
+			"warm": true,
+			"items": [
+				{
+					"page": "start",
+					"title": "Home",
+					"icon": "home"
+				}
+			]
+		},
+		{
+			"title": "Book",
+			"groups": [
+				{
+					"items": [
+						{
+							"page": "overview",
+							"title": "Overview",
+							"icon": "overview"
+						},
+						{
+							"page": "morning",
+							"title": "Morning",
+							"icon": "calendar"
+						}
+					]
+				},
+				{
+					"title": "Names",
+					"items": [
+						{
+							"page": "borrowers",
+							"title": "Borrowers",
+							"icon": "building",
+							"under": ["borrower"]
+						},
+						{
+							"page": "sectors",
+							"title": "Sectors",
+							"icon": "pie",
+							"under": ["sector"]
+						}
+					]
+				},
+				{
+					"title": "Topics",
+					"items": [
+						{
+							"page": "limits",
+							"title": "Limits",
+							"icon": "gauge"
+						},
+						{
+							"page": "hedges",
+							"title": "Hedges",
+							"icon": "shield"
+						},
+						{
+							"page": "sales",
+							"title": "Loan sales",
+							"icon": "money"
+						},
+						{
+							"page": "marks",
+							"title": "Marks and P&L",
+							"icon": "scales"
+						},
+						{
+							"page": "pools",
+							"title": "Risk transfers",
+							"icon": "layers"
+						}
+					]
+				}
+			]
+		},
+		{
+			"title": "Calculations",
+			"groups": [
+				{
+					"title": "Loss and capital",
+					"items": [
+						{
+							"page": "calcEl",
+							"title": "Expected loss",
+							"icon": "formula"
+						},
+						{
+							"page": "calcEc",
+							"title": "Economic capital",
+							"icon": "formula"
+						},
+						{
+							"page": "calcRwa",
+							"title": "Risk-weighted assets",
+							"icon": "formula"
+						},
+						{
+							"page": "calcRaroc",
+							"title": "RAROC and SVA",
+							"icon": "formula"
+						},
+						{
+							"page": "calcStress",
+							"title": "Drawdown stress",
+							"icon": "formula"
+						}
+					]
+				},
+				{
+					"title": "Default and hedging",
+					"items": [
+						{
+							"page": "calcPd",
+							"title": "Probability of default",
+							"icon": "formula"
+						},
+						{
+							"page": "calcSpread",
+							"title": "Evaluated CDS spread",
+							"icon": "formula"
+						},
+						{
+							"page": "calcHedge",
+							"title": "Hedge ratio",
+							"icon": "formula"
+						},
+						{
+							"page": "calcCs01",
+							"title": "CS01 and JTD",
+							"icon": "formula"
+						}
+					]
+				},
+				{
+					"title": "More",
+					"items": [
+						{
+							"page": "cpgQuant/cpgQuantCatalogue",
+							"title": "All measures",
+							"icon": "list",
+							"lists": {
+								"arc": "cpgQuant",
+								"key": "cpgQuantFind"
+							}
+						},
+						{
+							"page": "cpgQuant/cpgQuantMake",
+							"title": "New view",
+							"icon": "edit",
+							"warm": true
+						},
+						{
+							"page": "cpgQuant/cpgQuantMine",
+							"title": "Views",
+							"icon": "page"
+						}
+					]
+				}
+			]
+		},
+		{
+			"title": "Work",
+			"open": {
+				"arc": "portfolio",
+				"key": "deskRequests",
+				"args": {
+					"view": "count"
+				}
+			},
+			"items": [
+				{
+					"page": "requests",
+					"title": "Requests",
+					"icon": "inbox",
+					"count": {
+						"arc": "portfolio",
+						"key": "deskRequests",
+						"args": {
+							"view": "count"
+						}
+					}
+				},
+				{
+					"page": "chats",
+					"title": "Chats",
+					"icon": "chat"
+				}
+			]
+		},
+		{
+			"title": "Data",
+			"items": [
+				{
+					"page": "data",
+					"title": "Data",
+					"icon": "data"
+				},
+				{
+					"page": "kit/world",
+					"title": "Arc",
+					"icon": "arcs"
+				},
+				{
+					"page": "kit.scripts/example",
+					"title": "Scripts",
+					"icon": "kit"
+				}
+			]
+		}
+	]
+}

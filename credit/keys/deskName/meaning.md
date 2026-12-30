@@ -1,0 +1,1 @@
+One borrower on the morning of a day: `view` is facts, exposure (against its limit), spread (the desk's mark and the trades), alike (same sector, nearest spread), asks, loans (with what is real about each), hedges, history or notes. Args `company`, `day`, `days`. Without a company, the one with the largest net exposure.

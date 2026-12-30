@@ -1,0 +1,82 @@
+{
+	"title": "Chats",
+	"full": true,
+	"layout": {
+		"columns": "30fr 70fr",
+		"areas": ["list chat", "new chat"],
+		"gap": 16
+	},
+	"tiles": [
+		{
+			"title": "Chats",
+			"component": "grid",
+			"options": {
+				"columns": [
+					{
+						"id": "title",
+						"label": "Asked"
+					},
+					{
+						"id": "state",
+						"label": "State",
+						"kind": "tag"
+					},
+					{
+						"id": "by",
+						"label": "By"
+					},
+					{
+						"id": "at",
+						"label": "Started",
+						"kind": "time"
+					}
+				]
+			},
+			"ask": {
+				"arc": "work",
+				"key": "workRuns",
+				"args": {
+					"kind": "lasting"
+				}
+			},
+			"area": "list",
+			"sets": {
+				"run": "id"
+			},
+			"empty": "Chats 0"
+		},
+		{
+			"title": "New chat",
+			"component": "send",
+			"options": {
+				"kinds": ["lasting"]
+			},
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskRequests",
+				"args": {
+					"view": "draft"
+				}
+			},
+			"area": "new",
+			"sets": {
+				"run": "id"
+			}
+		},
+		{
+			"title": "Conversation",
+			"component": "chat",
+			"options": {},
+			"ask": {
+				"arc": "work",
+				"key": "workRuns",
+				"args": {
+					"kind": "lasting",
+					"run": "$run"
+				}
+			},
+			"area": "chat",
+			"empty": "Chats 0"
+		}
+	]
+}

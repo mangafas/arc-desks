@@ -1,0 +1,1 @@
+Where the data comes from and whether it can be trusted: `view` is figures, sources, feeds, missing, note, boxes, register, controls (checks that code runs now), exceptions (the ones that failed), exceptionRows, run or map. Args `of`, `part`, `exception`.

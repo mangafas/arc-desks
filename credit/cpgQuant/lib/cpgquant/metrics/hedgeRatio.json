@@ -1,0 +1,59 @@
+{
+	"name": "Hedge ratio",
+	"question": "How much CDS, index or equity hedges a loan, and what risk is left?",
+	"definition": "The hedge notional that offsets the loan's P&L: hedge = −loan sensitivity / hedge sensitivity per unit of notional.",
+	"term": "hedging",
+	"pages": [48, 68],
+	"uses": ["ISDA standard model", "cpg-desk loan pricing"],
+	"ideas": ["cost-of-hedging-credit-risk", "marking-loans-to-market"],
+	"methods": [
+		{
+			"id": "jtd",
+			"name": "JTD-neutral, single-name CDS",
+			"how": "The CDS pays what the loan loses if the obligor defaults now.",
+			"when": "The default for a loan book. It is over- or under-hedged for spread moves."
+		},
+		{
+			"id": "cs01",
+			"name": "CS01-neutral, single-name CDS",
+			"how": "The CS01s of loan and CDS cancel.",
+			"when": "To hold mark-to-market steady. Leaves a loss on default when little is drawn."
+		},
+		{
+			"id": "index",
+			"name": "Beta-weighted CDS index",
+			"how": "The loan's CS01 times the beta of its spread to the index, over the CS01 of the index.",
+			"when": "No liquid single-name CDS. Hedges systematic risk only."
+		},
+		{
+			"id": "proxy",
+			"name": "Beta-weighted proxy CDS",
+			"how": "As for the index, with the CDS of another obligor.",
+			"when": "A close peer trades and the obligor does not."
+		},
+		{
+			"id": "equity",
+			"name": "Short equity",
+			"how": "The loan's CS01 times the change in spread for a 100% equity return, from the same kind of regression. The hedge is the value of shares to short.",
+			"when": "Capital structure arbitrage, or no CDS at all.",
+			"term": "capital structure arbitrage",
+			"pages": [100, 107],
+			"ideas": ["capital-structure-arbitrage"]
+		}
+	],
+	"effectiveness": {
+		"how": "Hedge effectiveness = 1 − variance of the hedged weekly P&L / variance of the unhedged, over the window of the regression. In sample, so it flatters the regression hedges."
+	},
+	"regression": {
+		"how": "Betas come from five-day changes ending on every day of the window. Changes across an index roll are left out."
+	},
+	"accounting": {
+		"how": "The loan is at amortised cost, so only its IFRS 9 allowance reaches reported P&L. The CDS is at fair value, so all of it does."
+	},
+	"limits": [
+		"An index or proxy hedge pays almost nothing if this obligor alone defaults.",
+		"Betas are unstable. Spreads that were interpolated between trades weaken them.",
+		"Residual JTD of the equity hedge assumes the shares fall to zero.",
+		"Only a five-year CDS spread is known, so the loan and the hedge move by the same number of bp whatever their maturities."
+	]
+}

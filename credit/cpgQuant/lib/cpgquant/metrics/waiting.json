@@ -1,0 +1,4 @@
+{
+	"note": "Entries built before their metric was defined. Define the metric in metrics/, fold into it the entries that are only a method, scope, period or chart of it, and take them off this list. Nothing joins it.",
+	"entries": []
+}

@@ -1,0 +1,1 @@
+Loans sold or being sold, on the morning of a day: `view` is figures, days (business days from agreement to cash), steps (average wait at each step), buyers or all. Args `day`, `sector`, `buyer`. Money in millions of dollars, prices of 100. Buyers, prices and steps are invented.

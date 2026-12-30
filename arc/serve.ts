@@ -22,8 +22,9 @@ import { closeWorld, declare, type World } from "arc-object/src/core/world.ts";
 import { ownPython } from "./python.ts";
 import { directory, entry, rooms } from "./rooms.ts";
 import { type Decision, decide } from "./scripts.ts";
+import { install } from "./shipped.ts";
 import { type Reply, type Run, type RunState, type Sent, Work } from "./work.ts";
-import { open, shipped, syncRoam, syncScripts } from "./world.ts";
+import { open, ROOT, shipped, syncRoam, syncScripts } from "./world.ts";
 
 export interface Caller {
 	/** Who asks: a person, or a session's agent. */
@@ -247,6 +248,7 @@ async function prepare(place: string): Promise<void> {
 	for (const folder of ["keys", "pages"]) mkdirSync(join(place, folder), { recursive: true });
 	const home = join(place, "home.json");
 	if (!existsSync(home)) writeFileSync(home, '{ "backings": {}, "keys": {}, "populations": {} }\n');
+	await install(join(ROOT, "credit"), place); // before Python, as it says which packages it needs
 	process.env.ARC_PYTHON ??= await ownPython(place);
 }
 

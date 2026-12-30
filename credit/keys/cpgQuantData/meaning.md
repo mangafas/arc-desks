@@ -1,0 +1,1 @@
+Read the market history itself: swap trades and daily spreads, indexes, rates, shares and company accounts since 2024. Args {sql, limit=200}: one SELECT, at most 5,000 rows. Without sql it lists the tables, their columns, how far they reach and where they are from.

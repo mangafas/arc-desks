@@ -1,0 +1,1 @@
+What the bank knew about one company at a moment, newest first, and nothing later: position, last known ratings, announcements, trades, notes, decisions, entries. Args `{company, at, days=30, limit=80}`, at as 2025-07-29 09:55 New York time.

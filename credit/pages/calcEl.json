@@ -1,0 +1,206 @@
+{
+	"title": "Expected loss",
+	"full": true,
+	"tiles": [
+		{
+			"title": "Settings",
+			"component": "settings",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskMeasure",
+				"args": {
+					"calculation": "expectedLoss",
+					"view": "settings"
+				}
+			},
+			"options": {
+				"effect": {
+					"label": "EL",
+					"unit": "$m",
+					"digits": 1,
+					"arc": "portfolio",
+					"key": "deskMeasure",
+					"args": {
+						"calculation": "expectedLoss",
+						"method": "$method",
+						"pdMethod": "$pdMethod",
+						"measure": "$measure",
+						"lgd": "$lgd",
+						"ccf": "$ccf",
+						"recovery": "$recovery",
+						"sicr": "$sicr",
+						"day": "$day"
+					}
+				}
+			},
+			"sets": {
+				"method": "method",
+				"pdMethod": "pdMethod",
+				"measure": "measure",
+				"lgd": "lgd",
+				"ccf": "ccf",
+				"recovery": "recovery",
+				"sicr": "sicr",
+				"day": "day"
+			}
+		},
+		{
+			"title": "Formula",
+			"component": "formula",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskMeasure",
+				"args": {
+					"calculation": "expectedLoss",
+					"method": "$method",
+					"pdMethod": "$pdMethod",
+					"measure": "$measure",
+					"lgd": "$lgd",
+					"ccf": "$ccf",
+					"recovery": "$recovery",
+					"sicr": "$sicr",
+					"day": "$day"
+				}
+			},
+			"options": {},
+			"wide": true
+		},
+		{
+			"ask": {
+				"arc": "cpgQuant.expectedLoss",
+				"args": {
+					"view": "sectors",
+					"method": "$method",
+					"pdMethod": "$pdMethod",
+					"measure": "$measure",
+					"lgd": "$lgd",
+					"ccf": "$ccf",
+					"recovery": "$recovery",
+					"sicr": "$sicr",
+					"day": "$day"
+				},
+				"key": "cpgQuantDraw"
+			},
+			"component": "chart",
+			"empty": "No answer with these settings",
+			"options": {
+				"across": true,
+				"mark": "bar",
+				"sort": "down",
+				"x": {
+					"id": "sector",
+					"label": "Sector",
+					"scale": "category"
+				},
+				"y": {
+					"digits": 1,
+					"id": "expectedLoss",
+					"kind": "number",
+					"label": "EL",
+					"unit": "$m"
+				}
+			},
+			"title": "1. Estimate: by sector"
+		},
+		{
+			"ask": {
+				"arc": "cpgQuant.expectedLoss",
+				"args": {
+					"view": "flow",
+					"method": "$method",
+					"pdMethod": "$pdMethod",
+					"measure": "$measure",
+					"lgd": "$lgd",
+					"ccf": "$ccf",
+					"recovery": "$recovery",
+					"sicr": "$sicr",
+					"day": "$day"
+				},
+				"key": "cpgQuantDraw"
+			},
+			"component": "flow",
+			"empty": "No answer with these settings",
+			"options": {
+				"stages": ["Commitment", "EAD", "Outcome"],
+				"value": {
+					"digits": 0,
+					"kind": "number",
+					"unit": "$m"
+				}
+			},
+			"title": "2. Data: from drawn to loss"
+		},
+		{
+			"ask": {
+				"arc": "cpgQuant.expectedLoss",
+				"args": {
+					"view": "methods",
+					"method": "$method",
+					"pdMethod": "$pdMethod",
+					"measure": "$measure",
+					"lgd": "$lgd",
+					"ccf": "$ccf",
+					"recovery": "$recovery",
+					"sicr": "$sicr",
+					"day": "$day"
+				},
+				"key": "cpgQuantDraw"
+			},
+			"component": "chart",
+			"empty": "No answer with these settings",
+			"options": {
+				"across": true,
+				"mark": "bar",
+				"x": {
+					"id": "label",
+					"label": "Method",
+					"scale": "category"
+				},
+				"y": {
+					"digits": 1,
+					"id": "expectedLoss",
+					"kind": "number",
+					"label": "EL",
+					"unit": "$m"
+				}
+			},
+			"title": "3. Range: by method"
+		},
+		{
+			"ask": {
+				"arc": "cpgQuant.expectedLoss",
+				"args": {
+					"view": "pds",
+					"method": "$method",
+					"pdMethod": "$pdMethod",
+					"measure": "$measure",
+					"lgd": "$lgd",
+					"ccf": "$ccf",
+					"recovery": "$recovery",
+					"sicr": "$sicr",
+					"day": "$day"
+				},
+				"key": "cpgQuantDraw"
+			},
+			"component": "chart",
+			"empty": "No answer with these settings",
+			"options": {
+				"across": true,
+				"mark": "bar",
+				"x": {
+					"id": "label",
+					"label": "PD method",
+					"scale": "category"
+				},
+				"y": {
+					"digits": 1,
+					"id": "expectedLoss",
+					"kind": "number",
+					"label": "EL",
+					"unit": "$m"
+				}
+			},
+			"title": "3. Range: by PD method"
+		}
+	]
+}

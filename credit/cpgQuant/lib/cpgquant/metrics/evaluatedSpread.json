@@ -1,0 +1,71 @@
+{
+	"name": "Evaluated CDS spread",
+	"question": "Where would this CDS trade now, when its last trade is days old?",
+	"definition": "An estimate of the 5-year CDS spread on a day without a trade: the last traded spread, moved by what markets have done since. On a day with a trade it is that trade.",
+	"term": "evaluated prices",
+	"pages": [563, 566],
+	"uses": ["cpgData swap trades"],
+	"ideas": ["quotes-trades-and-vendor-prices"],
+	"model": {
+		"how": "A ridge regression of the log change between two trades on four log changes over the same days: the CDS index of its class (CDX.NA.HY above 200 bp, else CDX.NA.IG), the average CDS of all other companies, the average CDS of its sector, and its share price with dividends. No constant, so when nothing moves the estimate stays at the last trade. Changes above 30% are cut to 30% in the fit.",
+		"term": "matrix or evaluated pric",
+		"pages": [296, 303],
+		"uses": ["swap indexes", "share prices"],
+		"ideas": ["quotes-trades-and-vendor-prices", "robust-estimation"]
+	},
+	"benchmarks": [
+		{
+			"id": "fill",
+			"name": "Index fill",
+			"how": "The last trade moved with the bond index of its rating class, as published by that evening. The index comes out a day late."
+		},
+		{ "id": "last", "name": "Last trade", "how": "The last trade, unchanged." }
+	],
+	"test": {
+		"how": "The model is fitted again at the start of each month, on trades before it. It then estimates each trade of the month from the company's trade before. The error is the average absolute log difference from the trade that came.",
+		"term": "walk-forward",
+		"pages": [431, 437],
+		"uses": [],
+		"ideas": ["walk-forward-testing"]
+	},
+	"range": {
+		"how": "The range holds the chosen share of past test errors of names that had gone as long without a trade: 1 day, 2 to 4, 5 to 9, or 10 and more. A name silent for longer than the test covers has no range."
+	},
+	"charts": {
+		"silence": "A company-day counts from its last trade. On most days there is none, so a level must be estimated.",
+		"inputs": "All changes from one trade to the next, in ten groups by each input's change. The slope is what the model learns from.",
+		"refits": "The model is fitted again at the start of each month, on trades before it. Steady lines mean a stable relation.",
+		"trace": "The same fit from a strong penalty λ to none. The inputs move together, and the penalty keeps one from standing in for another.",
+		"steps": "Each coefficient times its input's change since the last trade, in basis points.",
+		"line": "Both start again from each trade. They differ only on the days between.",
+		"fit": "Test trades in ten groups by the change the model expected. On the diagonal, what came is what was expected.",
+		"ages": "Average absolute log difference from the trade that came, by the length of the silence before it.",
+		"months": "The same error by month. Each month is estimated by a model that has not seen it.",
+		"range": "The range that holds the chosen share of test errors, and the middle one. It is put around the estimate of a name as long silent.",
+		"held": "The range known before each month, against that month's trades. Bars of equal height mean the range can be believed."
+	},
+	"limits": [
+		"It is tested only on days when a trade came. Names that stay silent may behave differently.",
+		"The build of the traded history sees later trades when it decides which side paid. Every method in the test gains from that.",
+		"It does not see news about one company that has not reached its shares. Five companies have no share price here and use the other three inputs.",
+		"One trade is noisy: even a day after the last one, the next is about 3% away.",
+		"No other calculation uses it yet. They keep the index fill."
+	],
+	"leftOut": [
+		{
+			"what": "Gradient boosted trees",
+			"why": "On the same trades they were about as accurate as the regression, and they are harder to explain.",
+			"ideas": []
+		},
+		{
+			"what": "The bond index",
+			"why": "It added nothing once the CDS index was in, and it is a day late.",
+			"ideas": []
+		},
+		{
+			"what": "A pull back to the median of recent trades",
+			"why": "It hardly changed the error, and would move a spread on a day when no market moved.",
+			"ideas": []
+		}
+	]
+}

@@ -1,0 +1,44 @@
+{
+	"title": "formula",
+	"note": "Made up: a garden",
+	"tiles": [
+		{
+			"title": "Harvest",
+			"component": "formula",
+			"wide": true,
+			"data": {
+				"result": { "label": "Harvest", "value": 126, "unit": "kg", "digits": 0 },
+				"terms": [
+					{
+						"id": "plants",
+						"symbol": "plants",
+						"op": "=",
+						"value": 90,
+						"digits": 0,
+						"means": "Standing in the beds on the day."
+					},
+					{
+						"id": "each",
+						"symbol": "weight",
+						"op": "×",
+						"value": 1.75,
+						"unit": "kg",
+						"digits": 2,
+						"means": "Of one plant, from last year."
+					},
+					{
+						"id": "left",
+						"symbol": "share left",
+						"op": "×",
+						"value": 80,
+						"unit": "%",
+						"digits": 0,
+						"means": "Not eaten by snails."
+					}
+				],
+				"test": "Off by 6% on average over three years it had not seen.",
+				"assumes": ["Snails eat small and large plants alike."]
+			}
+		}
+	]
+}

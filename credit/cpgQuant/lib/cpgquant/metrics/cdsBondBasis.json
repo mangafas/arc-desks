@@ -1,0 +1,35 @@
+{
+	"name": "CDS-bond basis",
+	"question": "Where does CDS trade wide or tight of the same issuer's bonds?",
+	"definition": "Basis = CDS spread − bond spread, in basis points. Negative: the bond pays more than its CDS costs, so buying both earns the difference.",
+	"term": "CDS spread",
+	"pages": [160, 161],
+	"ideas": ["liquidity-premium-from-bond-and-cds-spreads", "liquidity-spread-as-a-residual"],
+	"methods": [
+		{
+			"id": "zspread",
+			"name": "Z-spread",
+			"uses": ["fund bond prices"],
+			"ideas": ["credit-spread-definitions"],
+			"how": "The bond spread is the constant spread over the zero curve that prices the bond.",
+			"when": "The quickest measure. Biased for bonds far from par."
+		},
+		{
+			"id": "pecs",
+			"name": "Par-equivalent CDS spread",
+			"uses": ["cpg-desk bond pricing", "riskyBond"],
+			"ideas": ["risky-bond-valuation", "recovery-of-face-market-value-and-treasury"],
+			"how": "The bond spread is the flat CDS spread whose default intensity, with recovery of face, prices the bond.",
+			"when": "Bonds away from par, and wide names."
+		}
+	],
+	"sample": {
+		"how": "An issuer's bond spread is the median of its bonds in the maturity range. Bond and CDS are of the same day."
+	},
+	"limits": [
+		"Bond prices are what registered funds report for a month end, public about two months later. The CDS spread is of the same day.",
+		"The curve is Treasuries. Where SOFR swap rates are below Treasury yields, as in October 2025, the basis against swaps is lower than shown. Enter the difference if you have it.",
+		"Call features, small issues and few holders move a bond's spread for reasons other than default.",
+		"The 5-year CDS stands for every maturity."
+	]
+}

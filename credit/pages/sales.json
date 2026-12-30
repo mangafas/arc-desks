@@ -1,0 +1,292 @@
+{
+	"title": "Loan sales",
+	"full": true,
+	"tiles": [
+		{
+			"title": "Settings",
+			"component": "settings",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskSettings",
+				"args": {
+					"page": "sales"
+				}
+			},
+			"options": {},
+			"sets": {
+				"day": "day"
+			}
+		},
+		{
+			"title": "Filters",
+			"component": "filters",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskSales",
+				"args": {
+					"view": "all",
+					"day": "$day"
+				}
+			},
+			"options": {
+				"filters": [
+					{
+						"id": "sector",
+						"label": "Sector"
+					},
+					{
+						"id": "buyer",
+						"label": "Buyer"
+					}
+				]
+			},
+			"wide": true,
+			"sets": {
+				"sector": "sector",
+				"buyer": "buyer"
+			},
+			"bare": true
+		},
+		{
+			"title": "Sales in short",
+			"component": "figures",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskSales",
+				"args": {
+					"view": "figures",
+					"day": "$day",
+					"sector": "$sector",
+					"buyer": "$buyer"
+				}
+			},
+			"options": {
+				"boxes": "plain"
+			},
+			"wide": true,
+			"bare": true
+		},
+		{
+			"title": "Business days from agreement to cash",
+			"component": "chart",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskSales",
+				"args": {
+					"view": "days",
+					"day": "$day",
+					"sector": "$sector",
+					"buyer": "$buyer"
+				}
+			},
+			"options": {
+				"mark": "scatter",
+				"x": {
+					"id": "agreed",
+					"label": "Agreed",
+					"scale": "date"
+				},
+				"y": {
+					"id": "took",
+					"label": "Days",
+					"kind": "number",
+					"digits": 0
+				},
+				"size": {
+					"id": "amount",
+					"label": "Amount",
+					"kind": "number",
+					"digits": 0,
+					"unit": "$m"
+				},
+				"also": [
+					{
+						"id": "name",
+						"label": "Borrower"
+					},
+					{
+						"id": "price",
+						"label": "Price",
+						"kind": "number",
+						"digits": 2
+					}
+				]
+			},
+			"wide": true,
+			"empty": "Sales 0",
+			"sets": {
+				"company": "company",
+				"day": "day"
+			},
+			"opensPage": "borrower"
+		},
+		{
+			"title": "Average wait by what it waits for, business days",
+			"component": "chart",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskSales",
+				"args": {
+					"view": "steps",
+					"day": "$day",
+					"sector": "$sector",
+					"buyer": "$buyer"
+				}
+			},
+			"options": {
+				"mark": "bar",
+				"x": {
+					"id": "step",
+					"label": "Waiting for",
+					"scale": "category"
+				},
+				"y": {
+					"id": "days",
+					"label": "Days",
+					"kind": "number",
+					"digits": 1
+				},
+				"across": true,
+				"also": [
+					{
+						"id": "count",
+						"label": "Times",
+						"kind": "number",
+						"digits": 0
+					}
+				]
+			}
+		},
+		{
+			"title": "Sold by kind of buyer",
+			"component": "chart",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskSales",
+				"args": {
+					"view": "buyers",
+					"day": "$day",
+					"sector": "$sector",
+					"buyer": "$buyer"
+				}
+			},
+			"options": {
+				"mark": "bar",
+				"x": {
+					"id": "buyer",
+					"label": "Buyer",
+					"scale": "category"
+				},
+				"y": {
+					"id": "amount",
+					"label": "Amount",
+					"kind": "number",
+					"digits": 0,
+					"unit": "$m"
+				},
+				"across": true,
+				"sort": "down",
+				"also": [
+					{
+						"id": "sales",
+						"label": "Sales",
+						"kind": "number",
+						"digits": 0
+					}
+				]
+			}
+		},
+		{
+			"title": "Every sale",
+			"component": "grid",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskSales",
+				"args": {
+					"view": "all",
+					"day": "$day",
+					"sector": "$sector",
+					"buyer": "$buyer"
+				}
+			},
+			"options": {
+				"columns": [
+					{
+						"id": "name",
+						"label": "Borrower",
+						"opens": {
+							"page": "borrower",
+							"sets": {
+								"company": "company",
+								"day": "day"
+							}
+						}
+					},
+					{
+						"id": "loan",
+						"label": "Loan"
+					},
+					{
+						"id": "agreed",
+						"label": "Agreed",
+						"kind": "date"
+					},
+					{
+						"id": "amount",
+						"label": "Amount",
+						"kind": "number",
+						"digits": 0,
+						"unit": "$m",
+						"total": true
+					},
+					{
+						"id": "price",
+						"label": "Price",
+						"kind": "number",
+						"digits": 2
+					},
+					{
+						"id": "lost",
+						"label": "Below par",
+						"kind": "number",
+						"digits": 2,
+						"unit": "$m",
+						"total": true,
+						"help": "Amount times what the price is under 100"
+					},
+					{
+						"id": "buyer",
+						"label": "Buyer"
+					},
+					{
+						"id": "how",
+						"label": "How"
+					},
+					{
+						"id": "state",
+						"label": "State",
+						"kind": "tag"
+					},
+					{
+						"id": "waiting",
+						"label": "Waiting for"
+					},
+					{
+						"id": "took",
+						"label": "Days",
+						"kind": "number",
+						"digits": 0,
+						"help": "Business days from agreement to cash, or to now"
+					}
+				]
+			},
+			"wide": true,
+			"empty": "Sales 0",
+			"sets": {
+				"company": "company",
+				"day": "day"
+			},
+			"opensPage": "borrower"
+		}
+	]
+}

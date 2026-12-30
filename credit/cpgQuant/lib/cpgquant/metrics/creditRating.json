@@ -1,0 +1,56 @@
+{
+	"name": "Credit rating",
+	"question": "How does the agency rate the company, and what rating does its PD imply?",
+	"definition": "The agency rating is the middle of S&P, Moody's and Fitch, or the lower where only two rate the company, as Basel has it (CRE21). The implied rating is the class that the company's five-year physical PD falls in.",
+	"term": "agency rating",
+	"pages": [227, 234],
+	"uses": ["pdToRating"],
+	"ideas": ["pd-to-rating-mapping", "agency-rating-and-pd-based-transitions"],
+	"methods": [
+		{
+			"id": "medianPd",
+			"name": "Median PD by rating",
+			"term": "median PD",
+			"pages": [227, 234],
+			"uses": ["pdToRating"],
+			"ideas": ["pd-to-rating-mapping", "bucketing-pds-into-grades"],
+			"how": "Take the median PD of the companies the agency puts in each class. Cutoffs are the geometric means between neighboring medians.",
+			"when": "The default. Puts the implied rating on the agency's own scale."
+		},
+		{
+			"id": "defaultRates",
+			"name": "Historical default rates",
+			"term": "default rates",
+			"pages": [227, 234],
+			"uses": ["pdToRating", "transitions"],
+			"ideas": ["pd-to-rating-mapping"],
+			"how": "Cutoffs are the geometric means between the five-year default rates of neighboring ratings, from Moody's 1986-2005 transition matrix.",
+			"when": "For absolute risk. In a recession it downgrades everyone at once."
+		},
+		{
+			"id": "population",
+			"name": "Population",
+			"term": "population",
+			"pages": [227, 234],
+			"uses": ["pdToRating"],
+			"ideas": ["pd-to-rating-mapping"],
+			"how": "Rank by PD, then fill the classes with the same share of companies as the agency has.",
+			"when": "For relative rank only. Doubling every PD changes nothing."
+		}
+	],
+	"history": {
+		"how": "Ratings of S&P, Moody's and Fitch are those the company's own filings state. A company whose filings name none keeps its last Egan-Jones rating. Withdrawn ratings, ratings of other issuers under the same name and ratings of junior notes alone are left out."
+	},
+	"limits": [
+		"A filing gives the rating on its date. A change since the last filing is not seen, so a rating may be months old.",
+		"Egan-Jones publishes its history two years late, so its ratings stop in December 2024. They often differ from the others by a notch or two.",
+		"A mapping loses information. Price and measure risk with the PD itself (p. 227)."
+	],
+	"leftOut": [
+		{
+			"what": "Full histories of S&P, Moody's and Fitch",
+			"why": "They are not free. Filings give single days, too few for transition matrices, which stay on Egan-Jones.",
+			"ideas": []
+		}
+	]
+}

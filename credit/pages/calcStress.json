@@ -1,0 +1,267 @@
+{
+	"title": "Drawdown stress",
+	"full": true,
+	"tiles": [
+		{
+			"title": "Settings",
+			"component": "settings",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskSettings",
+				"args": {
+					"page": "stress"
+				}
+			},
+			"options": {
+				"presets": [
+					{
+						"label": "Everyone draws",
+						"values": {
+							"others": 1
+						}
+					},
+					{
+						"label": "Weak borrowers only",
+						"values": {
+							"others": 0
+						}
+					}
+				],
+				"effect": {
+					"label": "Drawn after",
+					"unit": "$m",
+					"digits": 0,
+					"arc": "portfolio",
+					"key": "deskStress",
+					"args": {
+						"day": "$day",
+						"weak": "$weak",
+						"full": "$full",
+						"others": "$others"
+					}
+				}
+			},
+			"sets": {
+				"day": "day",
+				"weak": "weak",
+				"full": "full",
+				"others": "others"
+			}
+		},
+		{
+			"title": "Formula",
+			"component": "formula",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskStress",
+				"args": {
+					"view": "formula",
+					"day": "$day",
+					"weak": "$weak",
+					"full": "$full",
+					"others": "$others"
+				}
+			},
+			"options": {},
+			"wide": true
+		},
+		{
+			"title": "1. Estimate: over time",
+			"component": "chart",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskStress",
+				"args": {
+					"view": "history",
+					"day": "$day",
+					"weak": "$weak",
+					"full": "$full",
+					"others": "$others"
+				}
+			},
+			"options": {
+				"mark": "line",
+				"x": {
+					"id": "day",
+					"label": "Day",
+					"scale": "date"
+				},
+				"y": {
+					"id": "value",
+					"label": "Amount",
+					"kind": "number",
+					"unit": "$m",
+					"digits": 0
+				},
+				"series": "series",
+				"highlight": ["Drawn after"]
+			}
+		},
+		{
+			"title": "1. Estimate: by sector",
+			"component": "chart",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskStress",
+				"args": {
+					"view": "sectors",
+					"day": "$day",
+					"weak": "$weak",
+					"full": "$full",
+					"others": "$others"
+				}
+			},
+			"options": {
+				"mark": "bar",
+				"x": {
+					"id": "sector",
+					"label": "Sector",
+					"scale": "category"
+				},
+				"y": {
+					"id": "after",
+					"label": "Drawn after",
+					"kind": "number",
+					"digits": 0,
+					"unit": "$m"
+				},
+				"across": true,
+				"also": [
+					{
+						"id": "now",
+						"label": "Drawn now",
+						"kind": "number",
+						"digits": 0,
+						"unit": "$m"
+					},
+					{
+						"id": "added",
+						"label": "Drawn in the stress",
+						"kind": "number",
+						"digits": 0,
+						"unit": "$m"
+					}
+				]
+			}
+		},
+		{
+			"title": "2. Data: undrawn by internal grade",
+			"component": "chart",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskStress",
+				"args": {
+					"view": "grades",
+					"day": "$day",
+					"weak": "$weak",
+					"full": "$full",
+					"others": "$others"
+				}
+			},
+			"options": {
+				"mark": "bar",
+				"x": {
+					"id": "grade",
+					"label": "Grade",
+					"scale": "category"
+				},
+				"y": {
+					"id": "undrawn",
+					"label": "Undrawn",
+					"kind": "number",
+					"digits": 0,
+					"unit": "$m"
+				},
+				"series": "side",
+				"highlight": ["Weak"]
+			},
+			"wide": true
+		},
+		{
+			"title": "3. Test: drawn after, against recorded runs",
+			"component": "chart",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskStress",
+				"args": {
+					"view": "test",
+					"day": "$day",
+					"weak": "$weak",
+					"full": "$full",
+					"others": "$others"
+				}
+			},
+			"options": {
+				"mark": "bar",
+				"x": {
+					"id": "day",
+					"label": "Run as of",
+					"scale": "category"
+				},
+				"y": {
+					"id": "value",
+					"label": "Drawn after",
+					"kind": "number",
+					"digits": 0,
+					"unit": "$m"
+				},
+				"series": "series"
+			}
+		},
+		{
+			"title": "3. Test: limits passed, against recorded runs",
+			"component": "chart",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskStress",
+				"args": {
+					"view": "limits",
+					"day": "$day",
+					"weak": "$weak",
+					"full": "$full",
+					"others": "$others"
+				}
+			},
+			"options": {
+				"mark": "bar",
+				"x": {
+					"id": "day",
+					"label": "Run as of",
+					"scale": "category"
+				},
+				"y": {
+					"id": "value",
+					"label": "Limits passed",
+					"kind": "number",
+					"digits": 0
+				},
+				"series": "series"
+			}
+		},
+		{
+			"title": "4. Range: drawn after, by who counts as weak and what others draw, $m",
+			"component": "heatmap",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskStress",
+				"args": {
+					"view": "range",
+					"day": "$day",
+					"full": "$full"
+				}
+			},
+			"options": {
+				"row": "weak",
+				"column": "others",
+				"value": {
+					"id": "after",
+					"label": "Drawn after",
+					"kind": "number",
+					"digits": 0,
+					"unit": "$m"
+				}
+			},
+			"wide": true
+		}
+	]
+}

@@ -1,0 +1,225 @@
+{
+	"title": "RAROC and SVA",
+	"full": true,
+	"tiles": [
+		{
+			"title": "Settings",
+			"component": "settings",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskMeasure",
+				"args": {
+					"calculation": "riskAdjustedReturn",
+					"view": "settings"
+				}
+			},
+			"options": {},
+			"sets": {
+				"hurdle": "hurdle",
+				"confidence": "confidence",
+				"correlation": "correlation",
+				"pdMethod": "pdMethod",
+				"measure": "measure",
+				"lgd": "lgd",
+				"ccf": "ccf",
+				"recovery": "recovery",
+				"maxWeight": "maxWeight",
+				"day": "day"
+			}
+		},
+		{
+			"title": "Formula",
+			"component": "formula",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskMeasure",
+				"args": {
+					"calculation": "riskAdjustedReturn",
+					"hurdle": "$hurdle",
+					"confidence": "$confidence",
+					"correlation": "$correlation",
+					"pdMethod": "$pdMethod",
+					"measure": "$measure",
+					"lgd": "$lgd",
+					"ccf": "$ccf",
+					"recovery": "$recovery",
+					"maxWeight": "$maxWeight",
+					"day": "$day"
+				}
+			},
+			"options": {},
+			"wide": true
+		},
+		{
+			"ask": {
+				"arc": "cpgQuant.riskAdjustedReturn",
+				"args": {
+					"view": "steps",
+					"hurdle": "$hurdle",
+					"confidence": "$confidence",
+					"correlation": "$correlation",
+					"pdMethod": "$pdMethod",
+					"measure": "$measure",
+					"lgd": "$lgd",
+					"ccf": "$ccf",
+					"recovery": "$recovery",
+					"maxWeight": "$maxWeight",
+					"day": "$day"
+				},
+				"key": "cpgQuantDraw"
+			},
+			"component": "bridge",
+			"empty": "No answer with these settings",
+			"options": {
+				"value": {
+					"digits": 1,
+					"kind": "number",
+					"unit": "$m"
+				}
+			},
+			"title": "1. Estimate: from income to return",
+			"wide": true
+		},
+		{
+			"ask": {
+				"arc": "cpgQuant.riskAdjustedReturn",
+				"args": {
+					"view": "sectors",
+					"hurdle": "$hurdle",
+					"confidence": "$confidence",
+					"correlation": "$correlation",
+					"pdMethod": "$pdMethod",
+					"measure": "$measure",
+					"lgd": "$lgd",
+					"ccf": "$ccf",
+					"recovery": "$recovery",
+					"maxWeight": "$maxWeight",
+					"day": "$day"
+				},
+				"key": "cpgQuantDraw"
+			},
+			"component": "chart",
+			"empty": "No answer with these settings",
+			"options": {
+				"across": true,
+				"mark": "bar",
+				"sort": "down",
+				"x": {
+					"id": "sector",
+					"label": "Sector",
+					"scale": "category"
+				},
+				"y": {
+					"digits": 1,
+					"id": "sva",
+					"kind": "number",
+					"label": "SVA",
+					"signed": true,
+					"unit": "$m"
+				}
+			},
+			"title": "2. Data: SVA by sector"
+		},
+		{
+			"ask": {
+				"arc": "cpgQuant.riskAdjustedReturn",
+				"args": {
+					"view": "dots",
+					"hurdle": "$hurdle",
+					"confidence": "$confidence",
+					"correlation": "$correlation",
+					"pdMethod": "$pdMethod",
+					"measure": "$measure",
+					"lgd": "$lgd",
+					"ccf": "$ccf",
+					"recovery": "$recovery",
+					"maxWeight": "$maxWeight",
+					"day": "$day"
+				},
+				"key": "cpgQuantDraw"
+			},
+			"component": "chart",
+			"empty": "No answer with these settings",
+			"options": {
+				"also": [
+					{
+						"id": "name",
+						"label": "Name"
+					}
+				],
+				"mark": "scatter",
+				"names": "standsOut",
+				"size": {
+					"digits": 0,
+					"id": "ead",
+					"kind": "number",
+					"label": "EAD",
+					"unit": "$m"
+				},
+				"x": {
+					"digits": 1,
+					"id": "ecRate",
+					"kind": "number",
+					"label": "EC / EAD",
+					"unit": "%"
+				},
+				"y": {
+					"digits": 0,
+					"id": "netSpread",
+					"kind": "number",
+					"label": "Net spread on EAD",
+					"signed": true,
+					"unit": "bp"
+				}
+			},
+			"title": "2. Data: net spread against EC"
+		},
+		{
+			"ask": {
+				"arc": "cpgQuant.riskAdjustedReturn",
+				"args": {
+					"view": "transfer",
+					"hurdle": "$hurdle",
+					"confidence": "$confidence",
+					"correlation": "$correlation",
+					"pdMethod": "$pdMethod",
+					"measure": "$measure",
+					"lgd": "$lgd",
+					"ccf": "$ccf",
+					"recovery": "$recovery",
+					"maxWeight": "$maxWeight",
+					"day": "$day"
+				},
+				"key": "cpgQuantDraw"
+			},
+			"component": "chart",
+			"empty": "No answer with these settings",
+			"options": {
+				"also": [
+					{
+						"id": "name",
+						"label": "Name"
+					}
+				],
+				"mark": "scatter",
+				"names": "standsOut",
+				"x": {
+					"digits": 0,
+					"id": "spread",
+					"kind": "number",
+					"label": "CDS spread",
+					"unit": "bp"
+				},
+				"y": {
+					"digits": 0,
+					"id": "loanSpread",
+					"kind": "number",
+					"label": "Income / EAD",
+					"unit": "bp"
+				}
+			},
+			"title": "3. Range: loan spread against transfer price",
+			"wide": true
+		}
+	]
+}

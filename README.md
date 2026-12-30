@@ -13,12 +13,14 @@ Ask `kit focus` to read the shared view, `kit receipts` for receipts or `kit pre
 
 ## Scripts
 
-To bring in data or a calculation Arc doesn't have, open the agent beside a desk and ask for a script. It writes one and runs nothing. Open **Scripts**, read the code and choose **Approve and run**. Any desk can then use it. Only an admin of the Roam can approve, as a script runs with full access to the computer Arc is on. It has 30 seconds each time.
+To bring in data or a calculation Arc doesn't have, open the agent beside a desk and ask for a script. It writes one and runs nothing. Open **Scripts**, read the code and choose **Approve and run**. Any desk can then use it. Only an admin of the Roam can approve, as a script runs with full access to the computer Arc is on. It has two minutes each time.
 
 ## Installed from a link
 
-In Pi Roam, open **Plugins**, choose **Add plugin** and paste `https://github.com/mangafas/arc-desks`. Connect a model of yours in Settings, then open **Arc** and **Sample: garden**. It runs on macOS and Linux.
+In Pi Roam, open **Plugins**, choose **Add plugin** and paste `https://github.com/mangafas/arc-desks`. Connect a model of yours in Settings, then open **Arc**. It opens on **Credit portfolio**, a finished desk. Press its name to reach **Sample: garden**, or to make a desk of your own. It runs on macOS and Linux.
 
-The first time Arc opens it downloads a Python of its own, about 110 MB, and more if a desk needs packages. It leaves the computer's Python alone. Desks and receipts are in `arc` in your Roam's data folder, and an update of the plugin keeps them.
+The first time Arc opens it downloads a Python of its own, about 110 MB, and the packages the credit desk calculates with. All of it takes about 600 MB on disk. It leaves the computer's Python alone. Desks and receipts are in `arc` in your Roam's data folder, and an update of the plugin keeps them.
+
+In the credit desk the companies, trades, filings and market prices are real and up to December 2026. The bank, its loans, people and decisions are invented. The prices have terms of their own, from Yahoo and from ICE through FRED; the MIT licence covers the code. An update leaves every page and key you changed as it is.
 
 A desk's keys are programs, and they run with your permissions. Install only desks you trust.

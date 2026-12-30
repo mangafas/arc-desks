@@ -2,7 +2,16 @@
  * The Arc world this repository serves: core's keys, the kit, and one `home.json`. Nothing of core's populations is
  * exposed. `ARC_WORLD` is another folder with its own `home.json`, `keys/`, `pages/` and `data/`; without it, ours.
  */
-import { existsSync, lstatSync, mkdirSync, readdirSync, readlinkSync, symlinkSync, unlinkSync } from "node:fs";
+import {
+	existsSync,
+	lstatSync,
+	mkdirSync,
+	readdirSync,
+	readFileSync,
+	readlinkSync,
+	symlinkSync,
+	unlinkSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, extname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -65,7 +74,8 @@ export function open(
 	process.env.ARC_KIT_TOOL = existsSync(built) ? built : join(ROOT, "kit/tool.ts");
 	// Each of those asks starts a node of its own. With its compiled code kept, that takes about a third less.
 	process.env.NODE_COMPILE_CACHE ??= join(tmpdir(), "arc-roam-compiled");
-	return openWorld({ root: place(), dataDir, keysDir: linkKeys(dataDir) });
+	// Reading a year of prices, or a website, takes more than core's 30 seconds.
+	return openWorld({ root: place(), dataDir, keysDir: linkKeys(dataDir), codeTimeoutMs: 120_000 });
 }
 
 /** A home holds one backing per key name, so a second `check` would leave the kit's or the world's answering nothing, unsaid. */
@@ -77,6 +87,21 @@ function refuseClash(kit: HomeFile, own: HomeFile): void {
 	];
 	if (taken.length > 0)
 		throw new Error(`the kit already uses the name ${taken.join(", ")}: call this world's own something else`);
+}
+
+/** Arcs a world names one by one, with the links between them, where no table or folder holds them: its `arcs.json`. */
+function named(world: World): void {
+	const file = join(place(), "arcs.json");
+	if (!existsSync(file)) return;
+	const { arcs = {}, links = [] } = JSON.parse(readFileSync(file, "utf8")) as {
+		arcs?: Record<string, string[]>;
+		links?: [from: string, kind: string, to: string][];
+	};
+	world.home.transaction(() => {
+		for (const id of Object.keys(arcs)) world.home.ensure(id);
+		for (const [id, keys] of Object.entries(arcs)) world.home.addKeys(id, keys);
+	});
+	for (const [from, kind, to] of links) world.links.link(from, kind, to);
 }
 
 /** The kit, then the world's own declarations. */
@@ -123,6 +148,7 @@ export function syncRoam(world: World, file?: string, library = world.dataDir): 
 	world.home.ensure("work");
 	world.home.addKeys("work", ["workRuns", "workAsks", "workReplies", "workTable", "workAnswer"]);
 	const second = sync(world, own);
+	named(world);
 	syncScripts(world);
 	const redeclared = { ...first.redeclared, ...second.redeclared };
 	return {

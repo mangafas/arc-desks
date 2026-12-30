@@ -14,6 +14,7 @@ import distribution from "./distribution/tile.tsx";
 import figures from "./figures/tile.tsx";
 import filters from "./filters/tile.tsx";
 import flow from "./flow/tile.tsx";
+import formula from "./formula/tile.tsx";
 import grid from "./grid/tile.tsx";
 import heatmap from "./heatmap/tile.tsx";
 import type { ComponentName } from "./index.ts";
@@ -73,6 +74,7 @@ export const TILES: Readonly<Record<ComponentName, Draw>> = {
 	treemap,
 	members,
 	flow,
+	formula,
 	slope,
 	ranges,
 	multiples,

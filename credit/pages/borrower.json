@@ -1,0 +1,576 @@
+{
+	"title": "$company",
+	"full": true,
+	"takes": ["company"],
+	"tabs": [
+		{
+			"id": "summary",
+			"title": "Summary",
+			"layout": {
+				"columns": "62fr 38fr",
+				"areas": ["asks asks", "main alike", "loans loans"],
+				"gap": 16
+			},
+			"tiles": [
+				{
+					"title": "Can be asked",
+					"component": "grid",
+					"ask": {
+						"arc": "portfolio",
+						"key": "deskName",
+						"args": {
+							"view": "askLine",
+							"company": "$company",
+							"day": "$day"
+						}
+					},
+					"options": {
+						"columns": [
+							{
+								"id": "calcPd",
+								"label": "Can it pay",
+								"opens": {
+									"page": "calcPd",
+									"sets": {
+										"company": "company",
+										"day": "day"
+									}
+								}
+							},
+							{
+								"id": "calcSpread",
+								"label": "What is its price today",
+								"opens": {
+									"page": "calcSpread",
+									"sets": {
+										"company": "company",
+										"day": "day"
+									}
+								}
+							},
+							{
+								"id": "calcHedge",
+								"label": "How much to hedge",
+								"opens": {
+									"page": "calcHedge",
+									"sets": {
+										"company": "company",
+										"day": "day"
+									}
+								}
+							}
+						]
+					},
+					"area": "asks"
+				},
+				{
+					"title": "Net exposure against its limit",
+					"component": "chart",
+					"ask": {
+						"arc": "portfolio",
+						"key": "deskName",
+						"args": {
+							"view": "exposure",
+							"company": "$company",
+							"day": "$day"
+						}
+					},
+					"options": {
+						"mark": "line",
+						"x": {
+							"id": "day",
+							"label": "Day",
+							"scale": "date"
+						},
+						"y": {
+							"id": "value",
+							"label": "Amount",
+							"kind": "number",
+							"unit": "$m",
+							"digits": 0
+						},
+						"series": "series",
+						"highlight": ["Net exposure", "Limit"]
+					},
+					"area": "main"
+				},
+				{
+					"title": "Same sector, nearest spread",
+					"component": "grid",
+					"ask": {
+						"arc": "portfolio",
+						"key": "deskName",
+						"args": {
+							"view": "alike",
+							"company": "$company",
+							"day": "$day"
+						}
+					},
+					"options": {
+						"columns": [
+							{
+								"id": "name",
+								"label": "Borrower",
+								"opens": {
+									"page": "borrower",
+									"sets": {
+										"company": "id",
+										"day": "day"
+									}
+								}
+							},
+							{
+								"id": "mark",
+								"label": "Spread",
+								"kind": "number",
+								"digits": 0,
+								"unit": "bp"
+							},
+							{
+								"id": "net",
+								"label": "Net",
+								"kind": "number",
+								"digits": 0,
+								"unit": "$m"
+							}
+						]
+					},
+					"area": "alike",
+					"sets": {
+						"company": "id",
+						"day": "day"
+					},
+					"opensPage": "borrower"
+				},
+				{
+					"title": "Loans",
+					"component": "grid",
+					"ask": {
+						"arc": "portfolio",
+						"key": "deskName",
+						"args": {
+							"view": "loans",
+							"company": "$company",
+							"day": "$day"
+						}
+					},
+					"options": {
+						"columns": [
+							{
+								"id": "loan",
+								"label": "Loan"
+							},
+							{
+								"id": "kind",
+								"label": "Kind"
+							},
+							{
+								"id": "ends",
+								"label": "Ends",
+								"kind": "date"
+							},
+							{
+								"id": "committed",
+								"label": "Commitments",
+								"kind": "number",
+								"digits": 1,
+								"unit": "$m",
+								"total": true
+							},
+							{
+								"id": "drawn",
+								"label": "Drawn",
+								"kind": "number",
+								"digits": 1,
+								"unit": "$m",
+								"total": true
+							},
+							{
+								"id": "margin",
+								"label": "Margin",
+								"kind": "number",
+								"digits": 0,
+								"unit": "bp"
+							},
+							{
+								"id": "secured",
+								"label": "Secured"
+							},
+							{
+								"id": "basis",
+								"label": "Real or not",
+								"help": "For each fact of the loan: read in a filing, estimated or invented"
+							}
+						]
+					},
+					"area": "loans",
+					"empty": "Loans 0"
+				}
+			]
+		},
+		{
+			"id": "hedges",
+			"title": "Hedges",
+			"tiles": [
+				{
+					"title": "Protection",
+					"component": "grid",
+					"ask": {
+						"arc": "portfolio",
+						"key": "deskName",
+						"args": {
+							"view": "hedges",
+							"company": "$company",
+							"day": "$day"
+						}
+					},
+					"options": {
+						"columns": [
+							{
+								"id": "hedge",
+								"label": "Contract"
+							},
+							{
+								"id": "notional",
+								"label": "Notional",
+								"kind": "number",
+								"digits": 0,
+								"unit": "$m",
+								"total": true
+							},
+							{
+								"id": "bought",
+								"label": "Bought",
+								"kind": "date"
+							},
+							{
+								"id": "ends",
+								"label": "Ends",
+								"kind": "date"
+							},
+							{
+								"id": "paid",
+								"label": "Spread paid",
+								"kind": "number",
+								"digits": 0,
+								"unit": "bp"
+							},
+							{
+								"id": "mark",
+								"label": "Spread now",
+								"kind": "number",
+								"digits": 0,
+								"unit": "bp"
+							},
+							{
+								"id": "value",
+								"label": "Value",
+								"kind": "number",
+								"digits": 2,
+								"unit": "$m",
+								"total": true
+							},
+							{
+								"id": "why",
+								"label": "Why"
+							}
+						]
+					},
+					"wide": true,
+					"empty": "Protection 0"
+				}
+			]
+		},
+		{
+			"id": "market",
+			"title": "Market",
+			"tiles": [
+				{
+					"title": "CDS spread",
+					"component": "chart",
+					"ask": {
+						"arc": "portfolio",
+						"key": "deskName",
+						"args": {
+							"view": "spread",
+							"company": "$company",
+							"day": "$day"
+						}
+					},
+					"options": {
+						"mark": "line",
+						"x": {
+							"id": "day",
+							"label": "Day",
+							"scale": "date"
+						},
+						"y": {
+							"id": "value",
+							"label": "Spread",
+							"kind": "number",
+							"unit": "bp",
+							"digits": 0
+						},
+						"series": "series",
+						"highlight": ["Desk mark", "Traded that day"],
+						"window": [
+							{
+								"label": "3 months",
+								"steps": 63
+							},
+							{
+								"label": "6 months",
+								"steps": 126
+							}
+						]
+					},
+					"wide": true
+				},
+				{
+					"title": "PD by method",
+					"component": "chart",
+					"ask": {
+						"arc": "cpgQuant.probabilityOfDefault",
+						"key": "cpgQuantDraw",
+						"args": {
+							"view": "methods",
+							"company": "$company",
+							"day": "$day"
+						}
+					},
+					"options": {
+						"across": true,
+						"mark": "bar",
+						"x": {
+							"id": "label",
+							"label": "Method",
+							"scale": "category"
+						},
+						"y": {
+							"digits": 2,
+							"id": "pd",
+							"kind": "number",
+							"label": "PD",
+							"unit": "%"
+						}
+					},
+					"empty": "Not known for this company"
+				},
+				{
+					"title": "Agency ratings over time",
+					"component": "chart",
+					"ask": {
+						"arc": "cpgQuant.creditRating",
+						"key": "cpgQuantDraw",
+						"args": {
+							"view": "line",
+							"company": "$company",
+							"day": "$day"
+						}
+					},
+					"options": {
+						"mark": "line",
+						"references": [
+							{
+								"at": 10.5,
+								"axis": "y",
+								"label": "Investment grade"
+							}
+						],
+						"series": "agency",
+						"x": {
+							"id": "day",
+							"label": "Day",
+							"scale": "date"
+						},
+						"y": {
+							"digits": 0,
+							"id": "level",
+							"kind": "number",
+							"label": "Notches above C"
+						}
+					},
+					"empty": "No agency rating of this company is known"
+				},
+				{
+					"title": "EBITDA, capex and interest by year",
+					"component": "chart",
+					"wide": true,
+					"ask": {
+						"arc": "cpgQuant.financialRatios",
+						"key": "cpgQuantDraw",
+						"args": {
+							"view": "flows",
+							"company": "$company",
+							"day": "$day"
+						}
+					},
+					"options": {
+						"mark": "bar",
+						"series": "series",
+						"x": {
+							"id": "period",
+							"label": "Period",
+							"scale": "category"
+						},
+						"y": {
+							"digits": 0,
+							"id": "value",
+							"kind": "number",
+							"label": "Millions"
+						}
+					},
+					"empty": "The filings do not give these amounts"
+				}
+			]
+		},
+		{
+			"id": "requests",
+			"title": "Requests",
+			"tiles": [
+				{
+					"title": "Requests about it",
+					"component": "grid",
+					"ask": {
+						"arc": "portfolio",
+						"key": "deskRequests",
+						"args": {
+							"company": "$company",
+							"day": "$day"
+						}
+					},
+					"options": {
+						"columns": [
+							{
+								"id": "text",
+								"label": "Request"
+							},
+							{
+								"id": "kind",
+								"label": "Kind",
+								"kind": "tag"
+							},
+							{
+								"id": "by",
+								"label": "From"
+							},
+							{
+								"id": "when",
+								"label": "Asked"
+							},
+							{
+								"id": "state",
+								"label": "State",
+								"kind": "tag"
+							}
+						]
+					},
+					"wide": true,
+					"empty": "Requests 0",
+					"sets": {
+						"request": "id",
+						"day": "day"
+					},
+					"opensPage": "requests"
+				}
+			]
+		},
+		{
+			"id": "history",
+			"title": "History",
+			"tiles": [
+				{
+					"title": "What happened",
+					"component": "timeline",
+					"ask": {
+						"arc": "portfolio",
+						"key": "deskName",
+						"args": {
+							"view": "history",
+							"company": "$company",
+							"day": "$day"
+						}
+					},
+					"options": {
+						"today": "now"
+					},
+					"wide": true,
+					"empty": "Events 0"
+				},
+				{
+					"title": "Notes",
+					"component": "grid",
+					"ask": {
+						"arc": "portfolio",
+						"key": "deskName",
+						"args": {
+							"view": "notes",
+							"company": "$company",
+							"day": "$day"
+						}
+					},
+					"options": {
+						"columns": [
+							{
+								"id": "words",
+								"label": "Note"
+							},
+							{
+								"id": "kind",
+								"label": "Kind",
+								"kind": "tag"
+							},
+							{
+								"id": "by",
+								"label": "By"
+							},
+							{
+								"id": "at",
+								"label": "Written"
+							}
+						]
+					},
+					"wide": true,
+					"empty": "Notes 0"
+				}
+			]
+		}
+	],
+	"tiles": [
+		{
+			"title": "Settings",
+			"component": "settings",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskSettings",
+				"args": {
+					"page": "name"
+				}
+			},
+			"options": {},
+			"sets": {
+				"day": "day",
+				"days": "days"
+			}
+		},
+		{
+			"title": "Facts",
+			"component": "figures",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskName",
+				"args": {
+					"view": "facts",
+					"company": "$company",
+					"day": "$day",
+					"days": "$days"
+				}
+			},
+			"options": {
+				"boxes": "plain"
+			},
+			"wide": true,
+			"bare": true
+		}
+	]
+}

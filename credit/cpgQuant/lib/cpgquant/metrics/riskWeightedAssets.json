@@ -1,0 +1,43 @@
+{
+	"name": "Risk-weighted assets",
+	"symbol": "RWA",
+	"question": "What are the RWA and regulatory capital of the loan book, by approach and obligor?",
+	"definition": "RWA = risk weight × EAD. Regulatory capital is 8% of RWA, before buffers.",
+	"term": "regulatory capital",
+	"pages": [23, 32],
+	"ideas": ["economic-and-regulatory-capital"],
+	"methods": [
+		{
+			"id": "foundation",
+			"name": "Foundation IRB",
+			"uses": ["Basel formula"],
+			"ideas": ["vasicek-loss-distribution"],
+			"how": "Risk weight = 12.5 × K from the bank's PD, with LGD 40% and M 2.5 years set by Basel (CRE31 and CRE32).",
+			"when": "The IRB approach open to groups with sales above €500m, as nearly all these obligors have."
+		},
+		{
+			"id": "advanced",
+			"name": "Advanced IRB",
+			"uses": ["Basel formula"],
+			"ideas": ["vasicek-loss-distribution"],
+			"how": "The same formula with the bank's own LGD, at least 25%, and each loan's remaining maturity, 1 to 5 years.",
+			"when": "Smaller corporates only, since the final Basel III standard."
+		},
+		{
+			"id": "standardised",
+			"name": "Standardised approach",
+			"how": "Risk weight by external rating: AAA to AA− 20%, A 50%, BBB 75%, BB 100%, below BB− 150%, unrated 100% (CRE20).",
+			"when": "Banks without IRB approval, and the output floor."
+		}
+	],
+	"floor": { "how": "Output floor: IRB RWA may not fall below 72.5% of standardised RWA for the bank as a whole." },
+	"cover": {
+		"how": "CDS cover by substitution: the covered part of EAD takes the protection seller's risk weight, where that is lower."
+	},
+	"limits": [
+		"The loans, their amounts and the hedges are invented. Obligors, prices and accounts are real.",
+		"CDS cover counts in full. Basel recognises only 60% of it without restructuring cover, and less when the CDS ends before the loan.",
+		"IRB PDs should be long-run averages. CDS-implied and structural PDs move with the market.",
+		"External ratings are those that company filings state, combined as in CRE21, with Egan-Jones's of December 2024 where there are none. US rules do not allow external ratings."
+	]
+}

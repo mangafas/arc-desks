@@ -1,0 +1,17 @@
+# Python 3.14.6. The versions that every check passed with on 27 December 2026.
+numpy==2.5.5
+scipy==1.18.1
+# used by the checks and some models
+pandas==3.1.2
+statsmodels==0.15.0
+QuantLib==1.44.1
+# what those bring
+formulaic==1.2.2
+interface_meta==2.0.1
+narwhals==2.31.0
+packaging==26.4
+patsy==1.0.3
+python-dateutil==4.0.0
+typing_extensions==4.16.0
+tzdata==2026.6
+wrapt==2.6.0.dev1

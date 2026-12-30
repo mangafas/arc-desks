@@ -1,0 +1,69 @@
+{
+	"name": "Economic capital",
+	"symbol": "EC",
+	"question": "How much capital covers the loan book's losses at this confidence, and which obligors use it?",
+	"definition": "EC = VaR − EL: the one-year loss at the confidence level, less the expected loss.",
+	"term": "economic capital",
+	"pages": [23, 32],
+	"ideas": ["economic-capital-from-target-pd", "var-and-expected-shortfall"],
+	"methods": [
+		{
+			"id": "exact",
+			"name": "One-factor, exact",
+			"ideas": ["factor-model-of-asset-correlation", "monte-carlo-loss-distribution"],
+			"how": "One systematic factor. Given the factor, defaults are independent, so the loss distribution is their convolution, averaged over the factor. No random numbers.",
+			"when": "The default. Counts name concentration."
+		},
+		{
+			"id": "monteCarlo",
+			"name": "Multi-factor Monte Carlo",
+			"term": "Monte Carlo",
+			"pages": [498, 506],
+			"uses": ["simulatePortfolio"],
+			"ideas": ["monte-carlo-loss-distribution", "recovery-distribution"],
+			"how": "A common factor and one for each sector, with a beta-distributed LGD at each default. 200,000 trials with a fixed seed.",
+			"when": "Sector concentration and uncertain LGDs."
+		},
+		{
+			"id": "vasicek",
+			"name": "Vasicek (ASRF)",
+			"term": "Vasicek",
+			"pages": [498, 506],
+			"uses": ["lossDistribution"],
+			"ideas": ["vasicek-loss-distribution"],
+			"how": "Each obligor's PD given the factor at the confidence level. The limit of an infinitely fine-grained portfolio, as in Basel IRB before the maturity adjustment.",
+			"when": "A closed-form check. Leaves out name concentration."
+		}
+	],
+	"allocation": {
+		"how": "EC is allocated by tail risk contribution: each obligor's share of the average loss beyond VaR. Its risk contribution to UL is beside it.",
+		"term": "risk contribution",
+		"pages": [491, 498],
+		"uses": ["allocateCapital", "portfolioVolatility"],
+		"ideas": [
+			"capital-allocation-by-tail-contribution",
+			"portfolio-unexpected-loss-and-risk-contribution",
+			"tail-risk-contribution-of-large-exposures"
+		]
+	},
+	"inputs": {
+		"how": "PD, LGD, EAD and CDS cover are those of Expected loss. Without a correlation of your own, asset correlation is the Basel formula, 12% to 24%.",
+		"term": "asset correlation",
+		"pages": [465, 479],
+		"uses": ["Basel formula"],
+		"ideas": ["factor-model-of-asset-correlation", "physical-and-risk-neutral-pd"]
+	},
+	"limits": [
+		"The loans, their amounts and the hedges are invented. Obligors, prices and accounts are real.",
+		"Default mode, one year: no migration or mark-to-market losses.",
+		"The far tail cannot be tested. At 99.9% EC rests on the correlation and copula assumed.",
+		"PD and LGD are independent here. In a downturn they rise together."
+	],
+	"leftOut": [
+		{
+			"what": "Whole-bank capital with a franchise business",
+			"why": "The invented bank has only its loan book, and no equity value or other assets.",
+			"ideas": ["economic-capital-for-franchise-businesses"]
+		}
+	]
+}

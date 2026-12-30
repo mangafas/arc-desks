@@ -1,0 +1,1 @@
+One figure of a page at other values of its settings, for the small line under each setting. `figure` is near (borrowers close to their limit), limits, ending (protection ending soon), aged (prices without a trade) or gaps. `try` holds the values.

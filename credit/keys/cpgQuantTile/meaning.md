@@ -1,0 +1,1 @@
+Ready tiles for a page of your own, with your settings fixed. Args {view, setup} and the settings of cpgQuantRun. Without view: every chart and table. Paste what it returns into a page's `tiles`. Then replace a value with "$name" to let another tile steer it.

@@ -1,0 +1,59 @@
+{
+	"name": "RAROC and SVA",
+	"question": "Which obligors earn more than the hurdle rate on the economic capital they use?",
+	"definition": "RAROC = (income − CDS cost − EL) / EC + the risk-free rate earned on that capital. SVA = (RAROC − hurdle rate) × EC.",
+	"term": "RAROC",
+	"pages": [38, 42],
+	"uses": ["sva"],
+	"ideas": ["sharpe-vasicek-rorac-and-raroc", "shareholder-value-added"],
+	"measures": [
+		{
+			"id": "raroc",
+			"name": "RAROC",
+			"for": "Return on capital against a hurdle rate. Bohn and Stein call this form RORAC."
+		},
+		{
+			"id": "sva",
+			"name": "SVA",
+			"for": "Value in dollars, so size counts.",
+			"term": "shareholder value added",
+			"pages": [38, 42]
+		},
+		{
+			"id": "vasicek",
+			"name": "Vasicek ratio",
+			"for": "Net spread over EC, without the return on the capital itself.",
+			"term": "Vasicek ratio",
+			"pages": [38, 42],
+			"uses": ["ratios"],
+			"ideas": ["sharpe-ratio-and-vasicek-ratio"]
+		},
+		{
+			"id": "sharpe",
+			"name": "Sharpe ratio",
+			"for": "Net spread over the risk contribution to UL.",
+			"term": "Sharpe ratio",
+			"pages": [38, 42],
+			"ideas": ["sharpe-ratio-and-vasicek-ratio"]
+		}
+	],
+	"transfer": {
+		"how": "Transfer price per $ of EAD: the 5-year CDS spread, or the bank's own cost of risk, which is CDS cost + EL + (hurdle rate − risk-free rate) × EC.",
+		"term": "transfer price",
+		"pages": [63, 68],
+		"uses": ["transferPrice"],
+		"ideas": ["transfer-price-from-cds-spreads", "cost-of-hedging-credit-risk"]
+	},
+	"optimal": {
+		"how": "Optimised weights have the lowest UL for at least today's net spread, with a cap on each obligor, before CDS. Loss correlations follow from the asset correlations.",
+		"term": "portfolio optimization",
+		"pages": [521, 526],
+		"uses": ["improvePortfolio"],
+		"ideas": ["portfolio-optimization", "single-name-concentration-limits"]
+	},
+	"limits": [
+		"The loans, their pricing and the hedges are invented. Obligors and CDS prices are real.",
+		"Income is loan margin and commitment fee only. Operating costs, tax and ancillary business are not in the data, and ancillary business is often why a bank lends.",
+		"The 5-year CDS stands for every maturity."
+	]
+}

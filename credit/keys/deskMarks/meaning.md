@@ -1,0 +1,1 @@
+How far the numbers of the evening can be trusted: `view` is figures, gaps (the trader's estimate against the signed report), causes, how (how marks were made, by month), checks (month-end price checks), outside (marks outside tolerance) or breaks (treasury and risk against the loan system). Args `day`, `gap` (millions from which a gap counts).

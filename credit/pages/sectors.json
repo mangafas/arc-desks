@@ -1,0 +1,161 @@
+{
+	"title": "Sectors",
+	"full": true,
+	"tiles": [
+		{
+			"title": "Settings",
+			"component": "settings",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskSettings",
+				"args": {
+					"page": "sectors"
+				}
+			},
+			"options": {},
+			"sets": {
+				"day": "day",
+				"days": "days",
+				"close": "close"
+			}
+		},
+		{
+			"title": "Net exposure against limits, $m",
+			"component": "limits",
+			"ask": {
+				"arc": "portfolio",
+				"key": "bookView",
+				"args": {
+					"view": "sectors",
+					"day": "$day",
+					"days": "$days",
+					"close": "$close"
+				}
+			},
+			"options": {
+				"value": {
+					"kind": "number",
+					"unit": "$m",
+					"digits": 0
+				}
+			},
+			"wide": true,
+			"sets": {
+				"sector": "id",
+				"day": "day"
+			},
+			"opensPage": "sector"
+		},
+		{
+			"title": "Sectors",
+			"component": "grid",
+			"ask": {
+				"arc": "portfolio",
+				"key": "bookView",
+				"args": {
+					"view": "sectors",
+					"day": "$day",
+					"days": "$days",
+					"close": "$close"
+				}
+			},
+			"options": {
+				"columns": [
+					{
+						"id": "label",
+						"label": "Sector",
+						"opens": {
+							"page": "sector",
+							"sets": {
+								"sector": "sector",
+								"day": "day"
+							}
+						}
+					},
+					{
+						"id": "companies",
+						"label": "Borrowers",
+						"kind": "number",
+						"digits": 0
+					},
+					{
+						"id": "committed",
+						"label": "Commitments",
+						"kind": "number",
+						"digits": 0,
+						"unit": "$m",
+						"total": true
+					},
+					{
+						"id": "drawn",
+						"label": "Drawn",
+						"kind": "number",
+						"digits": 0,
+						"unit": "$m",
+						"total": true
+					},
+					{
+						"id": "protection",
+						"label": "Protection",
+						"kind": "number",
+						"digits": 0,
+						"unit": "$m",
+						"total": true
+					},
+					{
+						"id": "net",
+						"label": "Net exposure",
+						"kind": "number",
+						"digits": 0,
+						"unit": "$m",
+						"total": true
+					},
+					{
+						"id": "limit",
+						"label": "Limit",
+						"kind": "number",
+						"digits": 0,
+						"unit": "$m"
+					},
+					{
+						"id": "used",
+						"label": "Of limit",
+						"kind": "number",
+						"digits": 1,
+						"unit": "%",
+						"flag": "over"
+					},
+					{
+						"id": "netChange",
+						"label": "Change",
+						"kind": "number",
+						"digits": 1,
+						"unit": "$m",
+						"signed": true,
+						"red": false
+					},
+					{
+						"id": "spread",
+						"label": "Average spread",
+						"kind": "number",
+						"digits": 0,
+						"unit": "bp",
+						"help": "Weighted by net exposure"
+					},
+					{
+						"id": "namesNear",
+						"label": "Borrowers close to a limit",
+						"kind": "number",
+						"digits": 0
+					}
+				]
+			},
+			"wide": true,
+			"sets": {
+				"sector": "id",
+				"day": "day"
+			},
+			"opensPage": "sector"
+		}
+	]
+}

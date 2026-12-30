@@ -1,0 +1,51 @@
+{
+	"name": "Accuracy ratio",
+	"symbol": "AR",
+	"question": "How well does the downgrade model rank companies, and is it better than a single factor?",
+	"definition": "AR = 2 × AUC − 1. AUC is the area under the ROC curve: the probability that a downgraded company was ranked riskier than one that was not.",
+	"term": "accuracy ratio",
+	"pages": [374, 379],
+	"uses": ["power"],
+	"ideas": ["roc-cap-and-accuracy-ratio"],
+	"methods": [
+		{
+			"id": "walkForward",
+			"name": "Walk-forward",
+			"term": "walk-forward",
+			"pages": [431, 437],
+			"uses": ["defaultModel", "walkForward"],
+			"ideas": ["walk-forward-testing"],
+			"how": "Fit on the years before, predict the next one, move on, and pool the predictions.",
+			"when": "The default. The only figure to quote."
+		},
+		{
+			"id": "inSample",
+			"name": "In-sample",
+			"term": "power",
+			"pages": [374, 379],
+			"uses": ["defaultModel", "power"],
+			"ideas": ["roc-cap-and-accuracy-ratio"],
+			"how": "Fitted and tested on the same years.",
+			"when": "To see how much of the ranking is lost out of sample."
+		}
+	],
+	"cutoff": {
+		"how": "The optimal cutoff is the point of the ROC curve that costs least, at the cost of a miss over the cost of a wrong refusal.",
+		"term": "cutoff",
+		"pages": [418, 440],
+		"uses": ["lendingCutoff", "cutoffErrors"],
+		"ideas": ["optimal-lending-cutoff"]
+	},
+	"sampleSize": {
+		"how": "Events needed is Blume's upper bound for telling the two AUCs apart at 95% confidence.",
+		"term": "area under",
+		"pages": [396, 406],
+		"uses": ["aucSample"],
+		"ideas": ["sample-size-to-compare-roc-areas", "sample-size-and-number-of-defaults"]
+	},
+	"limits": [
+		"Accuracy ratios compare only on the same companies and years.",
+		"AR measures ranking, not the level of the probabilities. See PD calibration.",
+		"Few years are tested, and one agency's downgrades."
+	]
+}

@@ -1,0 +1,1 @@
+Run this calculation. Args: its own settings, listed in cpgQuantPage, and `setup` for a named set of them. What you leave out keeps its usual value. Returns {result, assumptions, args, asOf, madeFrom}. No model: the same args always give the same numbers.

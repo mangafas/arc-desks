@@ -1,0 +1,255 @@
+{
+	"title": "Borrowers",
+	"full": true,
+	"tiles": [
+		{
+			"title": "Settings",
+			"component": "settings",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskSettings",
+				"args": {
+					"page": "names"
+				}
+			},
+			"options": {},
+			"sets": {
+				"day": "day",
+				"days": "days"
+			}
+		},
+		{
+			"title": "Filters",
+			"component": "filters",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskNames",
+				"args": {
+					"day": "$day"
+				}
+			},
+			"options": {
+				"filters": [
+					{
+						"id": "sector",
+						"label": "Sector"
+					},
+					{
+						"id": "state",
+						"label": "State"
+					}
+				]
+			},
+			"wide": true,
+			"sets": {
+				"sector": "sector",
+				"state": "state"
+			},
+			"bare": true
+		},
+		{
+			"title": "Net exposure and spread",
+			"component": "chart",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskNames",
+				"args": {
+					"day": "$day",
+					"days": "$days",
+					"sector": "$sector",
+					"state": "$state"
+				}
+			},
+			"options": {
+				"mark": "scatter",
+				"x": {
+					"id": "net",
+					"label": "Net exposure",
+					"kind": "number",
+					"unit": "$m",
+					"digits": 0
+				},
+				"y": {
+					"id": "mark",
+					"label": "Spread",
+					"kind": "number",
+					"unit": "bp",
+					"digits": 0
+				},
+				"also": [
+					{
+						"id": "name",
+						"label": "Borrower"
+					},
+					{
+						"id": "used",
+						"label": "Of limit",
+						"kind": "number",
+						"digits": 0,
+						"unit": "%"
+					}
+				]
+			},
+			"wide": true,
+			"sets": {
+				"company": "id",
+				"day": "day"
+			},
+			"opensPage": "borrower"
+		},
+		{
+			"title": "Borrowers",
+			"component": "grid",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskNames",
+				"args": {
+					"day": "$day",
+					"days": "$days",
+					"sector": "$sector",
+					"state": "$state"
+				}
+			},
+			"options": {
+				"columns": [
+					{
+						"id": "name",
+						"label": "Borrower",
+						"opens": {
+							"page": "borrower",
+							"sets": {
+								"company": "id",
+								"day": "day"
+							}
+						}
+					},
+					{
+						"id": "grade",
+						"label": "Grade",
+						"kind": "number",
+						"digits": 0,
+						"help": "Internal grade, 1 best and 10 worst"
+					},
+					{
+						"id": "rating",
+						"label": "Agency rating",
+						"help": "As a company filing last stated it, S&P before Moody's before Fitch. May be months old"
+					},
+					{
+						"id": "committed",
+						"label": "Commitments",
+						"kind": "number",
+						"digits": 0,
+						"unit": "$m",
+						"total": true
+					},
+					{
+						"id": "drawn",
+						"label": "Drawn",
+						"kind": "number",
+						"digits": 0,
+						"unit": "$m",
+						"total": true
+					},
+					{
+						"id": "protection",
+						"label": "Protection",
+						"kind": "number",
+						"digits": 0,
+						"unit": "$m",
+						"total": true
+					},
+					{
+						"id": "net",
+						"label": "Net",
+						"kind": "number",
+						"digits": 0,
+						"unit": "$m",
+						"total": true
+					},
+					{
+						"id": "limit",
+						"label": "Limit",
+						"kind": "number",
+						"digits": 0,
+						"unit": "$m"
+					},
+					{
+						"id": "used",
+						"label": "Of limit",
+						"kind": "number",
+						"digits": 0,
+						"unit": "%",
+						"flag": "over"
+					},
+					{
+						"id": "mark",
+						"label": "Spread",
+						"kind": "number",
+						"digits": 0,
+						"unit": "bp",
+						"help": "The desk's mark, five years"
+					},
+					{
+						"id": "spreadChange",
+						"label": "Change",
+						"kind": "number",
+						"digits": 1,
+						"unit": "bp",
+						"signed": true,
+						"red": false
+					},
+					{
+						"id": "age",
+						"label": "Last trade",
+						"kind": "number",
+						"digits": 0,
+						"unit": "days ago",
+						"hidden": true
+					},
+					{
+						"id": "odd",
+						"label": "State",
+						"help": "Over limit, restricted or repaid"
+					},
+					{
+						"id": "region",
+						"label": "Region",
+						"hidden": true
+					},
+					{
+						"id": "agency",
+						"label": "Agency",
+						"hidden": true
+					},
+					{
+						"id": "traded",
+						"label": "Traded on",
+						"kind": "date",
+						"hidden": true
+					},
+					{
+						"id": "gradeName",
+						"label": "Internal grade",
+						"hidden": true
+					}
+				],
+				"toolbar": true,
+				"groups": ["sector", "gradeName", "region", "state"],
+				"view": {
+					"groupBy": ["sector"],
+					"sort": {
+						"column": "net",
+						"desc": true
+					}
+				}
+			},
+			"wide": true,
+			"sets": {
+				"company": "id",
+				"day": "day"
+			},
+			"opensPage": "borrower"
+		}
+	]
+}

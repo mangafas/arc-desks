@@ -1,0 +1,66 @@
+{
+	"name": "Loss given default",
+	"symbol": "LGD",
+	"question": "What share of the exposure is lost in a default?",
+	"definition": "LGD = 1 − recovery rate, as a share of the exposure at default.",
+	"term": "loss given default",
+	"pages": [255, 273],
+	"ideas": ["loss-point"],
+	"methods": [
+		{
+			"id": "convention",
+			"name": "CDS market convention",
+			"ideas": [],
+			"how": "60%: the 40% recovery at which senior unsecured CDS are quoted.",
+			"when": "Reading PDs from CDS. Not an estimate."
+		},
+		{
+			"id": "regulatory",
+			"name": "Foundation IRB",
+			"ideas": ["economic-and-regulatory-capital"],
+			"how": "40% for senior unsecured claims on corporates, 75% if subordinated (CRE32).",
+			"when": "Regulatory capital without the bank's own estimates."
+		},
+		{
+			"id": "implied",
+			"name": "Spread-implied",
+			"term": "implied LGD",
+			"pages": [260, 265],
+			"uses": ["impliedLgd"],
+			"ideas": ["implied-lgd"],
+			"how": "(1 − e^(−sT)) / cumulative risk-neutral PD at T = 5, with a PD that does not come from the spread.",
+			"when": "Pricing. Above 100% means the PD is too low or the spread pays for more than default."
+		}
+	],
+	"distribution": {
+		"how": "A beta distribution with the mean and standard deviation chosen.",
+		"term": "beta distribution",
+		"pages": [273, 283],
+		"uses": ["beta"],
+		"ideas": ["recovery-distribution"]
+	},
+	"bases": {
+		"how": "The same cash back is a different recovery rate against face, the market price just before default, and a Treasury with the same payments. The price is the issuer's bond nearest 5 years.",
+		"term": "recovery of face",
+		"pages": [265, 273],
+		"uses": ["fund bond prices"],
+		"ideas": ["recovery-of-face-market-value-and-treasury"]
+	},
+	"limits": [
+		"No free data gives realized recoveries for these issuers. The mean and standard deviation are assumptions, not estimates.",
+		"A beta distribution has one hump or two ends. Realized recoveries are bimodal.",
+		"LGD rises when default rates do. A mean LGD understates losses in a downturn."
+	],
+	"leftOut": [
+		{
+			"what": "LGD regression (LossCalc)",
+			"why": "Needs a history of realized LGDs, which is not free.",
+			"ideas": ["lgd-regression-on-beta-transformed-losses", "lgd-factors"]
+		},
+		{
+			"what": "Lookup by seniority",
+			"why": "The loans in the book are all senior, and rating agency recovery tables are not free.",
+			"ideas": ["lgd-lookup-tables"]
+		}
+	]
+}

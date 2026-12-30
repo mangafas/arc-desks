@@ -1,0 +1,1 @@
+Risk transfers: pools of loans whose first losses an investor carries, on the morning of a day. `view` is figures, terms, sizes, rounds (monthly top-ups), rules (why loans were turned down), questions (from the investor) or members. Args `day`, `pool`. All invented, around real borrowers.

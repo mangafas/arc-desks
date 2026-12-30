@@ -1,0 +1,144 @@
+{
+	"title": "Probability of default",
+	"full": true,
+	"tiles": [
+		{
+			"title": "Settings",
+			"component": "settings",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskMeasure",
+				"args": {
+					"calculation": "probabilityOfDefault",
+					"view": "settings"
+				}
+			},
+			"options": {
+				"effect": {
+					"label": "PD",
+					"unit": "%",
+					"digits": 2,
+					"arc": "portfolio",
+					"key": "deskMeasure",
+					"args": {
+						"calculation": "probabilityOfDefault",
+						"company": "$company",
+						"method": "$method",
+						"measure": "$measure",
+						"horizon": "$horizon",
+						"recovery": "$recovery",
+						"priceOfRisk": "$priceOfRisk",
+						"correlation": "$correlation",
+						"day": "$day"
+					}
+				}
+			},
+			"sets": {
+				"company": "company",
+				"method": "method",
+				"measure": "measure",
+				"horizon": "horizon",
+				"recovery": "recovery",
+				"priceOfRisk": "priceOfRisk",
+				"correlation": "correlation",
+				"day": "day"
+			}
+		},
+		{
+			"title": "Formula",
+			"component": "formula",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskMeasure",
+				"args": {
+					"calculation": "probabilityOfDefault",
+					"company": "$company",
+					"method": "$method",
+					"measure": "$measure",
+					"horizon": "$horizon",
+					"recovery": "$recovery",
+					"priceOfRisk": "$priceOfRisk",
+					"correlation": "$correlation",
+					"day": "$day"
+				}
+			},
+			"options": {},
+			"wide": true
+		},
+		{
+			"ask": {
+				"arc": "cpgQuant.probabilityOfDefault",
+				"args": {
+					"view": "line",
+					"company": "$company",
+					"method": "$method",
+					"measure": "$measure",
+					"horizon": "$horizon",
+					"recovery": "$recovery",
+					"priceOfRisk": "$priceOfRisk",
+					"correlation": "$correlation",
+					"day": "$day"
+				},
+				"key": "cpgQuantDraw"
+			},
+			"component": "chart",
+			"empty": "Not known for this company",
+			"options": {
+				"mark": "line",
+				"series": "method",
+				"x": {
+					"digits": 0,
+					"id": "years",
+					"kind": "number",
+					"label": "Horizon, years"
+				},
+				"y": {
+					"digits": 1,
+					"id": "pd",
+					"kind": "number",
+					"label": "Cumulative PD",
+					"unit": "%"
+				}
+			},
+			"title": "1. Estimate: by horizon",
+			"wide": true
+		},
+		{
+			"ask": {
+				"arc": "cpgQuant.probabilityOfDefault",
+				"args": {
+					"view": "methods",
+					"company": "$company",
+					"method": "$method",
+					"measure": "$measure",
+					"horizon": "$horizon",
+					"recovery": "$recovery",
+					"priceOfRisk": "$priceOfRisk",
+					"correlation": "$correlation",
+					"day": "$day"
+				},
+				"key": "cpgQuantDraw"
+			},
+			"component": "chart",
+			"empty": "Not known for this company",
+			"options": {
+				"across": true,
+				"mark": "bar",
+				"x": {
+					"id": "label",
+					"label": "Method",
+					"scale": "category"
+				},
+				"y": {
+					"digits": 2,
+					"id": "pd",
+					"kind": "number",
+					"label": "PD",
+					"unit": "%"
+				}
+			},
+			"title": "2. Range: by method",
+			"wide": true
+		}
+	]
+}

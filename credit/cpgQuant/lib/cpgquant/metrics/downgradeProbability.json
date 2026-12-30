@@ -1,0 +1,71 @@
+{
+	"name": "Downgrade probability",
+	"question": "How likely is a rating downgrade within a year, and which factors drive it?",
+	"definition": "Probability of a downgrade within twelve months, from a discrete-choice model fitted to Egan-Jones ratings since 2019. Factors are as known at each year-end.",
+	"term": "econometric",
+	"pages": [183, 191],
+	"uses": ["defaultModel"],
+	"ideas": ["discrete-choice-default-models", "econometric-default-models"],
+	"methods": [
+		{
+			"id": "logit",
+			"name": "Logit",
+			"term": "logit",
+			"pages": [186, 191],
+			"uses": ["defaultModel"],
+			"ideas": ["discrete-choice-default-models"],
+			"how": "Log-odds are linear in the factors.",
+			"when": "The default."
+		},
+		{
+			"id": "probit",
+			"name": "Probit",
+			"term": "probit",
+			"pages": [186, 191],
+			"uses": ["defaultModel"],
+			"ideas": ["discrete-choice-default-models"],
+			"how": "The probability is the normal distribution of a sum linear in the factors.",
+			"when": "A check. It ranks almost as the logit does."
+		}
+	],
+	"factors": {
+		"how": "Factors are winsorized at 2% and 98%, then standardized, so coefficients compare. Standard errors count the years of one issuer as one observation (Shumway).",
+		"term": "univariate",
+		"pages": [198, 215],
+		"uses": ["factorCurve", "drivers", "likelihood"],
+		"ideas": [
+			"factor-selection",
+			"robust-estimation",
+			"dependence-between-firm-years",
+			"relative-influence-of-factors",
+			"multicollinearity"
+		]
+	},
+	"baseRate": {
+		"how": "A base rate of your own replaces the sample's by Bayes' rule on the odds.",
+		"term": "base rate",
+		"pages": [216, 227],
+		"uses": ["baseRate"],
+		"ideas": ["pd-base-rate-adjustment"]
+	},
+	"survival": {
+		"how": "Time to first downgrade is a Kaplan-Meier curve from the first rating seen, with issuers not downgraded or withdrawn censored.",
+		"term": "survival",
+		"pages": [196, 206],
+		"uses": ["survival"],
+		"ideas": ["hazard-rate-models"]
+	},
+	"limits": [
+		"The event is a downgrade, not a default. No company here has defaulted, so no default model can be fitted.",
+		"The sample holds only companies with CDS today.",
+		"The rating factor is Egan-Jones's, from December 2024 or before, while the other factors are today's. S&P, Moody's and Fitch differ from it by two notches or so, and their histories are not free to fit on.",
+		"See the Accuracy ratio card for how it did on years it had not seen."
+	],
+	"leftOut": [
+		{
+			"what": "Cox proportional hazards",
+			"why": "With one-year horizons and yearly factors it ranks as the logit does (pp. 204-206).",
+			"ideas": ["hazard-rate-or-discrete-choice"]
+		}
+	]
+}

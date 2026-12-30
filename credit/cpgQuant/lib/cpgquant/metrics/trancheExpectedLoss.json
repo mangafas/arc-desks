@@ -1,0 +1,48 @@
+{
+	"name": "Tranche expected loss",
+	"question": "What do the tranches of a CDS portfolio expect to lose, and how much does correlation move that?",
+	"definition": "Tranche EL = E[min(max(L − A, 0), D − A)] / (D − A), with L the portfolio loss, A the attachment point and D the detachment point. It is risk-neutral, from each name's CDS spread.",
+	"term": "tranche",
+	"pages": [534, 536],
+	"ideas": ["structured-credit-spvs-and-tranches", "gaussian-and-student-t-copulas"],
+	"methods": [
+		{
+			"id": "gaussian",
+			"name": "Gaussian copula",
+			"term": "copula",
+			"pages": [531, 534],
+			"uses": ["correlatedDefaults"],
+			"ideas": ["gaussian-and-student-t-copulas"],
+			"how": "One factor, each name with its own default intensity. The number of defaults is counted exactly for the names in the portfolio.",
+			"when": "The market's quoting convention."
+		},
+		{
+			"id": "studentT",
+			"name": "Student t copula",
+			"term": "copula",
+			"pages": [534, 536],
+			"uses": ["correlatedDefaults"],
+			"ideas": ["gaussian-and-student-t-copulas"],
+			"how": "The same with a common shock to all names, 4 degrees of freedom unless you set others.",
+			"when": "More joint defaults, so more loss in senior tranches."
+		},
+		{
+			"id": "largePool",
+			"name": "Large homogeneous pool",
+			"term": "Vasicek",
+			"pages": [498, 506],
+			"uses": ["cpg-desk tranche loss"],
+			"ideas": ["vasicek-loss-distribution"],
+			"how": "Infinitely many names, all with the average PD. A closed form given the factor.",
+			"when": "A quick check. Understates name concentration."
+		}
+	],
+	"spread": {
+		"how": "Fair spread is the running spread at which the premium leg equals the expected loss leg, with yearly payments on the notional still outstanding."
+	},
+	"limits": [
+		"The portfolio is equally weighted over names in this market history. It is not CDX or iTraxx, and no tranche quotes are free, so nothing here is calibrated to one.",
+		"One correlation for all tranches. The market quotes a different base correlation at each detachment point.",
+		"The same recovery rate for every name. The 5-year CDS stands for every maturity."
+	]
+}

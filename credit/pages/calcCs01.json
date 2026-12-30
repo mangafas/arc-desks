@@ -1,0 +1,159 @@
+{
+	"title": "CS01 and JTD",
+	"full": true,
+	"tiles": [
+		{
+			"title": "Settings",
+			"component": "settings",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskMeasure",
+				"args": {
+					"calculation": "cs01",
+					"view": "settings"
+				}
+			},
+			"options": {
+				"effect": {
+					"label": "Net CS01",
+					"unit": "$k",
+					"digits": 0,
+					"arc": "portfolio",
+					"key": "deskMeasure",
+					"args": {
+						"calculation": "cs01",
+						"lgd": "$lgd",
+						"ccf": "$ccf",
+						"recovery": "$recovery",
+						"day": "$day"
+					}
+				}
+			},
+			"sets": {
+				"lgd": "lgd",
+				"ccf": "ccf",
+				"recovery": "recovery",
+				"day": "day"
+			}
+		},
+		{
+			"title": "Formula",
+			"component": "formula",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskMeasure",
+				"args": {
+					"calculation": "cs01",
+					"lgd": "$lgd",
+					"ccf": "$ccf",
+					"recovery": "$recovery",
+					"day": "$day"
+				}
+			},
+			"options": {},
+			"wide": true
+		},
+		{
+			"ask": {
+				"arc": "cpgQuant.cs01",
+				"args": {
+					"view": "maturities",
+					"lgd": "$lgd",
+					"ccf": "$ccf",
+					"recovery": "$recovery",
+					"day": "$day"
+				},
+				"key": "cpgQuantDraw"
+			},
+			"component": "chart",
+			"empty": "No answer with these settings",
+			"options": {
+				"mark": "bar",
+				"series": "series",
+				"x": {
+					"id": "maturity",
+					"label": "Years to maturity",
+					"scale": "category"
+				},
+				"y": {
+					"digits": 0,
+					"id": "value",
+					"kind": "number",
+					"label": "CS01",
+					"signed": true,
+					"unit": "$k"
+				}
+			},
+			"title": "1. Estimate: by maturity"
+		},
+		{
+			"ask": {
+				"arc": "cpgQuant.cs01",
+				"args": {
+					"view": "sectors",
+					"lgd": "$lgd",
+					"ccf": "$ccf",
+					"recovery": "$recovery",
+					"day": "$day"
+				},
+				"key": "cpgQuantDraw"
+			},
+			"component": "chart",
+			"empty": "No answer with these settings",
+			"options": {
+				"across": true,
+				"mark": "bar",
+				"sort": "up",
+				"x": {
+					"id": "sector",
+					"label": "Sector",
+					"scale": "category"
+				},
+				"y": {
+					"digits": 0,
+					"id": "net",
+					"kind": "number",
+					"label": "Net CS01",
+					"signed": true,
+					"unit": "$k"
+				}
+			},
+			"title": "2. Data: by sector"
+		},
+		{
+			"ask": {
+				"arc": "cpgQuant.cs01",
+				"args": {
+					"view": "jumps",
+					"lgd": "$lgd",
+					"ccf": "$ccf",
+					"recovery": "$recovery",
+					"day": "$day"
+				},
+				"key": "cpgQuantDraw"
+			},
+			"component": "chart",
+			"empty": "No answer with these settings",
+			"options": {
+				"across": true,
+				"mark": "bar",
+				"sort": "up",
+				"x": {
+					"id": "name",
+					"label": "Company",
+					"scale": "category"
+				},
+				"y": {
+					"digits": 0,
+					"id": "jtd",
+					"kind": "number",
+					"label": "Net JTD",
+					"signed": true,
+					"unit": "$m"
+				}
+			},
+			"title": "3. Range: largest JTD",
+			"wide": true
+		}
+	]
+}

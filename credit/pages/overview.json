@@ -1,0 +1,330 @@
+{
+	"title": "Overview",
+	"full": true,
+	"layout": {
+		"columns": "64fr 36fr",
+		"areas": ["filter filter", "figures figures", "strain strain", "whole trend", "whole grades", "changes requests"],
+		"gap": 16
+	},
+	"tiles": [
+		{
+			"title": "Settings",
+			"component": "settings",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskSettings",
+				"args": {
+					"page": "overview"
+				}
+			},
+			"options": {
+				"effect": {
+					"arc": "portfolio",
+					"key": "deskTry",
+					"label": "Borrowers close to their limit",
+					"args": {
+						"figure": "near",
+						"day": "$day",
+						"sector": "$sector",
+						"days": "$days",
+						"close": "$close"
+					}
+				}
+			},
+			"sets": {
+				"day": "day",
+				"days": "days",
+				"close": "close"
+			}
+		},
+		{
+			"title": "Filters",
+			"component": "filters",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskNames",
+				"args": {
+					"day": "$day"
+				}
+			},
+			"options": {
+				"filters": [
+					{
+						"id": "sector",
+						"label": "Sector"
+					}
+				]
+			},
+			"sets": {
+				"sector": "sector"
+			},
+			"bare": true,
+			"area": "filter"
+		},
+		{
+			"title": "The book",
+			"component": "figures",
+			"ask": {
+				"arc": "portfolio",
+				"key": "bookView",
+				"args": {
+					"view": "size",
+					"day": "$day",
+					"sector": "$sector",
+					"days": "$days",
+					"close": "$close"
+				}
+			},
+			"options": {
+				"boxes": "plain"
+			},
+			"bare": true,
+			"area": "figures"
+		},
+		{
+			"title": "Limits and spread",
+			"component": "figures",
+			"ask": {
+				"arc": "portfolio",
+				"key": "bookView",
+				"args": {
+					"view": "strain",
+					"day": "$day",
+					"sector": "$sector",
+					"days": "$days",
+					"close": "$close"
+				}
+			},
+			"options": {
+				"boxes": "plain"
+			},
+			"bare": true,
+			"area": "strain"
+		},
+		{
+			"title": "Net exposure by sector and borrower",
+			"component": "members",
+			"ask": {
+				"arc": "portfolio",
+				"key": "bookView",
+				"args": {
+					"view": "members",
+					"day": "$day",
+					"sector": "$sector"
+				}
+			},
+			"options": {
+				"name": "name",
+				"group": "sector",
+				"size": {
+					"id": "size",
+					"label": "Net exposure",
+					"kind": "number",
+					"unit": "$m",
+					"digits": 0
+				},
+				"limit": "sectorLimit",
+				"mark": {
+					"id": "odd",
+					"label": "State"
+				},
+				"opens": {
+					"page": "sector",
+					"sets": {
+						"sector": "sector",
+						"day": "day"
+					}
+				}
+			},
+			"area": "whole",
+			"sets": {
+				"company": "id",
+				"day": "day"
+			},
+			"opensPage": "borrower"
+		},
+		{
+			"title": "Commitments and net exposure",
+			"component": "chart",
+			"ask": {
+				"arc": "portfolio",
+				"key": "bookView",
+				"args": {
+					"view": "trend",
+					"day": "$day",
+					"sector": "$sector"
+				}
+			},
+			"options": {
+				"mark": "line",
+				"x": {
+					"id": "day",
+					"label": "Day",
+					"scale": "date"
+				},
+				"y": {
+					"id": "value",
+					"label": "Amount",
+					"kind": "number",
+					"unit": "$m",
+					"digits": 0
+				},
+				"series": "series",
+				"highlight": ["Net exposure"]
+			},
+			"area": "trend"
+		},
+		{
+			"title": "Net exposure by internal grade",
+			"component": "chart",
+			"ask": {
+				"arc": "portfolio",
+				"key": "bookView",
+				"args": {
+					"view": "grades",
+					"day": "$day",
+					"sector": "$sector"
+				}
+			},
+			"options": {
+				"mark": "bar",
+				"x": {
+					"id": "grade",
+					"label": "Grade",
+					"scale": "category"
+				},
+				"y": {
+					"id": "net",
+					"label": "Net exposure",
+					"kind": "number",
+					"digits": 0,
+					"unit": "$m"
+				},
+				"also": [
+					{
+						"id": "names",
+						"label": "Borrowers",
+						"kind": "number",
+						"digits": 0
+					}
+				]
+			},
+			"area": "grades"
+		},
+		{
+			"title": "Largest changes",
+			"component": "grid",
+			"ask": {
+				"arc": "portfolio",
+				"key": "bookView",
+				"args": {
+					"view": "changes",
+					"day": "$day",
+					"sector": "$sector",
+					"days": "$days"
+				}
+			},
+			"options": {
+				"columns": [
+					{
+						"id": "name",
+						"label": "Borrower",
+						"opens": {
+							"page": "borrower",
+							"sets": {
+								"company": "id",
+								"day": "day"
+							}
+						}
+					},
+					{
+						"id": "netWas",
+						"label": "Net, was",
+						"kind": "number",
+						"digits": 0,
+						"unit": "$m"
+					},
+					{
+						"id": "net",
+						"label": "Net, now",
+						"kind": "number",
+						"digits": 0,
+						"unit": "$m"
+					},
+					{
+						"id": "netChange",
+						"label": "Change",
+						"kind": "number",
+						"digits": 0,
+						"unit": "$m",
+						"signed": true,
+						"red": false
+					},
+					{
+						"id": "spreadWas",
+						"label": "Spread, was",
+						"kind": "number",
+						"digits": 0,
+						"unit": "bp"
+					},
+					{
+						"id": "mark",
+						"label": "Spread, now",
+						"kind": "number",
+						"digits": 0,
+						"unit": "bp"
+					},
+					{
+						"id": "spreadChange",
+						"label": "Change",
+						"kind": "number",
+						"digits": 0,
+						"unit": "bp",
+						"signed": true,
+						"red": false
+					}
+				]
+			},
+			"area": "changes",
+			"empty": "Changes 0"
+		},
+		{
+			"title": "Requests waiting",
+			"component": "grid",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskRequests",
+				"args": {
+					"state": "Waiting",
+					"day": "$day"
+				}
+			},
+			"options": {
+				"columns": [
+					{
+						"id": "kind",
+						"label": "Request"
+					},
+					{
+						"id": "about",
+						"label": "About"
+					},
+					{
+						"id": "waited",
+						"label": "Waited",
+						"kind": "number",
+						"digits": 0,
+						"unit": "days",
+						"help": "Business days"
+					}
+				]
+			},
+			"area": "requests",
+			"sets": {
+				"request": "id"
+			},
+			"opensPage": "requests",
+			"empty": "Requests 0"
+		}
+	]
+}

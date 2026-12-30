@@ -1,0 +1,1 @@
+What a morning starts with: `view` is figures, list (names that moved or had news, with what we have on them), open (orders, items and system differences left), news (what companies announced the day before), aged (net exposure by days since the last trade) or moves. Args `day`, `old` (business days after which a price counts as old), `sector`.

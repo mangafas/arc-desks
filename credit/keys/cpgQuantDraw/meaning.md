@@ -1,0 +1,1 @@
+The rows one chart or table of this calculation draws, with shares in percent. Args {view, setup} and the settings of cpgQuantRun. Views are in cpgQuantPage; `notes` is the text on how it was made and when not to trust it. Nothing to draw is an empty list, and `notes` says why. cpgQuantTile writes the tile that asks this.

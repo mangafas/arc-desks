@@ -1,0 +1,1 @@
+Run your own read-only SQL (SQLite) on the database. Args `{sql, params?, limit=200}`. Returns columns, rows and whether more follow. Ask `cpgDataTables` for the names. For the morning of a day take known_on before that day.

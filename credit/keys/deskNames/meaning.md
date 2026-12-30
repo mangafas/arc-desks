@@ -1,0 +1,1 @@
+Every borrower on the morning of a day: commitments, drawn, protection, net exposure and its limit, internal grade, agency rating, spread, its change over `days` business days and how old the last trade is. Args `day`, `days`, `sector`, `state`, `grade`; null means every one. Money in millions of dollars, spreads in basis points.

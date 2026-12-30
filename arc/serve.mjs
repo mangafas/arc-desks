@@ -1,8 +1,8 @@
 import { createRequire as arcRequire } from "node:module"; import { dirname as arcDirname } from "node:path"; import { fileURLToPath as arcPath } from "node:url"; const require = arcRequire(import.meta.url); const arcFolder = (url) => arcDirname(arcPath(url));
 
 // plugin/arc/serve.ts
-import { existsSync as existsSync9, mkdirSync as mkdirSync8, writeFileSync as writeFileSync4 } from "node:fs";
-import { join as join9 } from "node:path";
+import { existsSync as existsSync10, mkdirSync as mkdirSync9, writeFileSync as writeFileSync4 } from "node:fs";
+import { join as join10 } from "node:path";
 import { createInterface as createInterface2 } from "node:readline";
 
 // arc-object/src/core/ask.ts
@@ -333,10 +333,10 @@ var Receipts = class {
     const value = kept?.value ?? null;
     const insert = (table, column, last) => Number(this.db.prepare(`insert or ignore into ${table} (${LIGHT}, args, ${column}) values (${values.map(() => "?").join(", ")}, ?)`).run(...values, last).changes) > 0;
     if (!this.compact) return insert("receipts", "value", value);
-    const hash = value === null ? null : answerHash(value);
+    const hash2 = value === null ? null : answerHash(value);
     const both = () => {
-      const added = insert("receipt_rows", "answer", hash);
-      if (added && hash) this.db.prepare("insert or ignore into answers (hash, value) values (?, ?)").run(hash, value);
+      const added = insert("receipt_rows", "answer", hash2);
+      if (added && hash2) this.db.prepare("insert or ignore into answers (hash, value) values (?, ?)").run(hash2, value);
       return added;
     };
     if (this.db.isTransaction) return both();
@@ -477,8 +477,8 @@ async function runCommand(failed, { command, argv, input, cwd, env, timeoutMs, s
     child.on("close", (status2) => done({ status: status2, stdout: out, stderr: err }));
   });
   if (status !== 0) {
-    const lines = stderr.trim().split("\n");
-    throw new Error(`${failed}: ${lines[lines.length - 1] || (status === null ? `stopped before it finished (limit ${timeoutMs / 1e3}s)` : `exit ${status}`)}`);
+    const lines2 = stderr.trim().split("\n");
+    throw new Error(`${failed}: ${lines2[lines2.length - 1] || (status === null ? `stopped before it finished (limit ${timeoutMs / 1e3}s)` : `exit ${status}`)}`);
   }
   return stdout;
 }
@@ -568,7 +568,7 @@ var code = async (source, arc, args, ctx) => {
         cwd: ctx.backing?.location,
         env: ctx.dataDir ? { ...process.env, ARC_DATA_DIR: ctx.dataDir } : process.env,
         input: JSON.stringify({ source, arc, args }),
-        timeoutMs: 3e4,
+        timeoutMs: ctx.codeTimeoutMs ?? 3e4,
         signal: ctx.signal,
         serve(line) {
           const one = pythons.lend(() => answer2(line));
@@ -596,8 +596,8 @@ var graph = (source, arc, _args, ctx) => {
   }
 };
 function parseGraphSource(source) {
-  const lines = source.split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("#"));
-  const m = lines.length === 1 ? /^(out|in)\s+([A-Za-z][A-Za-z0-9_]*)$/.exec(lines[0]) : null;
+  const lines2 = source.split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("#"));
+  const m = lines2.length === 1 ? /^(out|in)\s+([A-Za-z][A-Za-z0-9_]*)$/.exec(lines2[0]) : null;
   if (!m) throw new Error("a graph key's source is one line: `out <kind>` or `in <kind>`");
   return { direction: m[1], kind: m[2] };
 }
@@ -770,7 +770,8 @@ function openWorld(options = {}) {
     root: root2,
     python: options.python ?? process.env.ARC_PYTHON ?? "python3",
     harnesses: options.harnesses ?? HARNESSES,
-    agentTimeoutMs: options.agentTimeoutMs ?? 6e5
+    agentTimeoutMs: options.agentTimeoutMs ?? 6e5,
+    codeTimeoutMs: options.codeTimeoutMs
   };
   declare(world, {
     backings: {
@@ -1106,7 +1107,7 @@ function run(world, receipt, args, options, around) {
   if (source === void 0) return null;
   receipt.source = fingerprint(source);
   const backing = decl.backing === void 0 ? void 0 : world.home.backing(decl.backing);
-  const { root: root2, dataDir, keysDir, python, harnesses, agentTimeoutMs } = world;
+  const { root: root2, dataDir, keysDir, python, harnesses, agentTimeoutMs, codeTimeoutMs } = world;
   const ctx = {
     root: root2,
     dataDir,
@@ -1114,6 +1115,7 @@ function run(world, receipt, args, options, around) {
     python,
     harnesses,
     agentTimeoutMs,
+    codeTimeoutMs,
     signal: options.signal,
     receipt: receipt.id,
     backing: backing && resolveBacking(world, backing),
@@ -1411,9 +1413,79 @@ function decide(world, { name, revision, say, source, who, by }) {
   }
 }
 
+// plugin/arc/shipped.ts
+import { createHash as createHash4 } from "node:crypto";
+import { createReadStream, createWriteStream, existsSync as existsSync8, mkdirSync as mkdirSync7, readFileSync as readFileSync6, renameSync as renameSync3 } from "node:fs";
+import { copyFile, rm, writeFile } from "node:fs/promises";
+import { dirname as dirname6, join as join7 } from "node:path";
+import { pipeline } from "node:stream/promises";
+import { isDeepStrictEqual } from "node:util";
+import { createGunzip } from "node:zlib";
+var NOTHING = { files: {}, home: {}, packages: [] };
+var read = (path, or) => existsSync8(path) ? JSON.parse(readFileSync6(path, "utf8")) : or;
+var hash = (path) => createHash4("sha256").update(readFileSync6(path)).digest("hex");
+var lines = (path) => existsSync8(path) ? readFileSync6(path, "utf8").split("\n").map((line) => line.trim()).filter((line) => line && !line.startsWith("#")) : [];
+var named = (line) => line.split(/[^A-Za-z0-9._-]/, 1)[0].toLowerCase().replaceAll("_", "-");
+function merge(own, was, now2) {
+  const out = structuredClone(own);
+  for (const section of /* @__PURE__ */ new Set([...Object.keys(was), ...Object.keys(now2)])) {
+    const have = out[section] ?? {};
+    out[section] = have;
+    for (const [name, value] of Object.entries(was[section] ?? {}))
+      if (isDeepStrictEqual(have[name], value)) delete have[name];
+    for (const [name, value] of Object.entries(now2[section] ?? {})) have[name] ??= value;
+  }
+  return out;
+}
+async function install(from, place3) {
+  const manifest = join7(from, "files.json");
+  if (!existsSync8(manifest)) return;
+  const kept = join7(place3, "data", "shipped.json");
+  const was = read(kept, NOTHING);
+  const now2 = {
+    files: read(manifest, {}),
+    home: read(join7(from, "home.json"), {}),
+    packages: lines(join7(from, "requirements.txt"))
+  };
+  if (isDeepStrictEqual(was, now2)) return;
+  mkdirSync7(join7(place3, "data"), { recursive: true });
+  for (const [name, sha] of Object.entries(now2.files)) {
+    const packed = name.endsWith(".gz");
+    const target = join7(place3, packed ? name.slice(0, -3) : name);
+    const before = was.files[name];
+    if (packed) {
+      if (before === sha && existsSync8(target)) continue;
+      mkdirSync7(dirname6(target), { recursive: true });
+      await pipeline(createReadStream(join7(from, name)), createGunzip(), createWriteStream(`${target}.part`));
+      for (const beside of ["-wal", "-shm"]) await rm(`${target}${beside}`, { force: true });
+      renameSync3(`${target}.part`, target);
+      continue;
+    }
+    if (existsSync8(target) ? hash(target) !== before : before !== void 0) continue;
+    if (before === sha) continue;
+    mkdirSync7(dirname6(target), { recursive: true });
+    await copyFile(join7(from, name), target);
+  }
+  for (const [name, sha] of Object.entries(was.files)) {
+    if (now2.files[name]) continue;
+    const target = join7(place3, name.replace(/\.gz$/, ""));
+    if (name.endsWith(".gz") || existsSync8(target) && hash(target) === sha) await rm(target, { force: true });
+  }
+  const home = join7(place3, "home.json");
+  await writeFile(home, `${JSON.stringify(merge(read(home, {}), was.home, now2.home), null, "	")}
+`);
+  const wants = join7(place3, "requirements.txt");
+  const own = lines(wants).filter((line) => !was.packages.includes(line));
+  const taken = new Set(own.map(named));
+  await writeFile(wants, `${[...own, ...now2.packages.filter((line) => !taken.has(named(line)))].join("\n")}
+`);
+  await writeFile(kept, `${JSON.stringify(now2)}
+`);
+}
+
 // plugin/arc/work.ts
 import { randomUUID as randomUUID2 } from "node:crypto";
-import { join as join7 } from "node:path";
+import { join as join8 } from "node:path";
 import { DatabaseSync as DatabaseSync8 } from "node:sqlite";
 var AT_ONCE = 4;
 var DEFAULT = { arc: "work", key: "workAnswer" };
@@ -1429,7 +1501,7 @@ var Work = class {
   constructor(world, asks, tell) {
     this.#asks = asks;
     this.#tell = tell;
-    this.#db = new DatabaseSync8(join7(world.dataDir, "work.sqlite3"), { timeout: 5e3 });
+    this.#db = new DatabaseSync8(join8(world.dataDir, "work.sqlite3"), { timeout: 5e3 });
     this.#db.exec(`
 			pragma journal_mode = wal;
 			create table if not exists runs (
@@ -1559,29 +1631,38 @@ var Work = class {
 };
 
 // plugin/arc/world.ts
-import { existsSync as existsSync8, lstatSync as lstatSync2, mkdirSync as mkdirSync7, readdirSync as readdirSync5, readlinkSync as readlinkSync2, symlinkSync as symlinkSync2, unlinkSync as unlinkSync2 } from "node:fs";
+import {
+  existsSync as existsSync9,
+  lstatSync as lstatSync2,
+  mkdirSync as mkdirSync8,
+  readdirSync as readdirSync5,
+  readFileSync as readFileSync7,
+  readlinkSync as readlinkSync2,
+  symlinkSync as symlinkSync2,
+  unlinkSync as unlinkSync2
+} from "node:fs";
 import { tmpdir as tmpdir2 } from "node:os";
-import { dirname as dirname6, extname, join as join8, resolve as resolve4 } from "node:path";
+import { dirname as dirname7, extname, join as join9, resolve as resolve4 } from "node:path";
 import { fileURLToPath as fileURLToPath2 } from "node:url";
-var ROOT = resolve4(dirname6(fileURLToPath2(new URL("world.ts", import.meta.url).href)), "..");
+var ROOT = resolve4(dirname7(fileURLToPath2(new URL("world.ts", import.meta.url).href)), "..");
 var place2 = () => process.env.ARC_WORLD ? resolve4(process.env.ARC_WORLD) : ROOT;
 function gather(target, want) {
-  mkdirSync7(target, { recursive: true });
+  mkdirSync8(target, { recursive: true });
   for (const name of readdirSync5(target)) {
-    const path = join8(target, name);
+    const path = join9(target, name);
     if (lstatSync2(path).isSymbolicLink() && readlinkSync2(path) !== want.get(name)) unlinkSync2(path);
   }
-  for (const [name, path] of want) if (!existsSync8(join8(target, name))) symlinkSync2(path, join8(target, name));
+  for (const [name, path] of want) if (!existsSync9(join9(target, name))) symlinkSync2(path, join9(target, name));
   return target;
 }
-var folders = () => /* @__PURE__ */ new Set([join8(place2(), "keys"), join8(ROOT, "keys"), join8(REPO_ROOT, "keys")]);
-var shipped = (name) => [...folders()].some((folder) => existsSync8(join8(folder, name)));
+var folders = () => /* @__PURE__ */ new Set([join9(place2(), "keys"), join9(ROOT, "keys"), join9(REPO_ROOT, "keys")]);
+var shipped = (name) => [...folders()].some((folder) => existsSync9(join9(folder, name)));
 function linkKeys2(dataDir) {
   const want = /* @__PURE__ */ new Map();
   for (const from of [...folders(), scriptFolder(dataDir)])
-    for (const name of existsSync8(from) ? readdirSync5(from) : [])
-      if (!want.has(name)) want.set(name, join8(from, name));
-  return gather(join8(dataDir, "keys"), want);
+    for (const name of existsSync9(from) ? readdirSync5(from) : [])
+      if (!want.has(name)) want.set(name, join9(from, name));
+  return gather(join9(dataDir, "keys"), want);
 }
 function syncScripts(world) {
   writeScripts(world.dataDir);
@@ -1589,23 +1670,23 @@ function syncScripts(world) {
   listScripts(world, shipped);
 }
 function linkKit(target, own, each) {
-  const want = new Map(readdirSync5(join8(ROOT, "kit", own)).map((name) => [name, join8(ROOT, "kit", own, name)]));
+  const want = new Map(readdirSync5(join9(ROOT, "kit", own)).map((name) => [name, join9(ROOT, "kit", own, name)]));
   for (const folder of ["components", "kit/designs"])
-    for (const name of readdirSync5(join8(ROOT, folder))) {
-      const file2 = join8(ROOT, folder, name, each);
-      if (existsSync8(file2)) want.set(`kit.${name}${extname(each)}`, file2);
+    for (const name of readdirSync5(join9(ROOT, folder))) {
+      const file2 = join9(ROOT, folder, name, each);
+      if (existsSync9(file2)) want.set(`kit.${name}${extname(each)}`, file2);
     }
   return gather(target, want);
 }
-function open(dataDir = process.env.ARC_DATA_DIR ?? join8(place2(), place2() === ROOT ? "../data" : "data")) {
+function open(dataDir = process.env.ARC_DATA_DIR ?? join9(place2(), place2() === ROOT ? "../data" : "data")) {
   process.env.ARC_NODE = process.execPath;
-  const built = join8(ROOT, "kit/tool.mjs");
-  process.env.ARC_KIT_TOOL = existsSync8(built) ? built : join8(ROOT, "kit/tool.ts");
-  process.env.NODE_COMPILE_CACHE ??= join8(tmpdir2(), "arc-roam-compiled");
-  return openWorld({ root: place2(), dataDir, keysDir: linkKeys2(dataDir) });
+  const built = join9(ROOT, "kit/tool.mjs");
+  process.env.ARC_KIT_TOOL = existsSync9(built) ? built : join9(ROOT, "kit/tool.ts");
+  process.env.NODE_COMPILE_CACHE ??= join9(tmpdir2(), "arc-roam-compiled");
+  return openWorld({ root: place2(), dataDir, keysDir: linkKeys2(dataDir), codeTimeoutMs: 12e4 });
 }
 function refuseClash(kit, own) {
-  const folder = (name) => place2() !== ROOT && existsSync8(join8(place2(), "keys", name));
+  const folder = (name) => place2() !== ROOT && existsSync9(join9(place2(), "keys", name));
   const taken = [
     ...Object.keys(kit.keys ?? {}).filter((name) => own.keys?.[name] || folder(name)),
     ...Object.keys(kit.backings ?? {}).filter((name) => own.backings?.[name])
@@ -1613,17 +1694,27 @@ function refuseClash(kit, own) {
   if (taken.length > 0)
     throw new Error(`the kit already uses the name ${taken.join(", ")}: call this world's own something else`);
 }
+function named2(world) {
+  const file2 = join9(place2(), "arcs.json");
+  if (!existsSync9(file2)) return;
+  const { arcs = {}, links = [] } = JSON.parse(readFileSync7(file2, "utf8"));
+  world.home.transaction(() => {
+    for (const id of Object.keys(arcs)) world.home.ensure(id);
+    for (const [id, keys] of Object.entries(arcs)) world.home.addKeys(id, keys);
+  });
+  for (const [from, kind, to] of links) world.links.link(from, kind, to);
+}
 function syncRoam(world, file2, library2 = world.dataDir) {
-  const kit = readHomeFile(join8(ROOT, "kit/home.json"));
+  const kit = readHomeFile(join9(ROOT, "kit/home.json"));
   kit.backings = {
     ...kit.backings,
-    "kit.arcs": { location: linkKit(join8(world.dataDir, "kit/arcs"), "arcs", "guide.md") },
-    "kit.examples": { location: linkKit(join8(world.dataDir, "kit/examples"), "examples", "example.json") },
+    "kit.arcs": { location: linkKit(join9(world.dataDir, "kit/arcs"), "arcs", "guide.md") },
+    "kit.examples": { location: linkKit(join9(world.dataDir, "kit/examples"), "examples", "example.json") },
     "kit.work": { location: world.dataDir },
     "kit.library": { location: library2 },
-    "kit.workRows": { location: join8(world.dataDir, "work.sqlite3"), scope: { runs: "arc" } }
+    "kit.workRows": { location: join9(world.dataDir, "work.sqlite3"), scope: { runs: "arc" } }
   };
-  const own = file2 ?? process.env.ARC_HOME_FILE ?? join8(place2(), "home.json");
+  const own = file2 ?? process.env.ARC_HOME_FILE ?? join9(place2(), "home.json");
   refuseClash(kit, readHomeFile(own));
   const first = sync(world, kit);
   world.home.setKeys("kit", [
@@ -1648,13 +1739,14 @@ function syncRoam(world, file2, library2 = world.dataDir) {
     "scripts",
     "proposeScript"
   ]);
-  for (const name of readdirSync5(join8(ROOT, "kit/designs"))) {
-    if (name.startsWith("template.") && existsSync8(join8(ROOT, "kit/designs", name, "data.ts")))
+  for (const name of readdirSync5(join9(ROOT, "kit/designs"))) {
+    if (name.startsWith("template.") && existsSync9(join9(ROOT, "kit/designs", name, "data.ts")))
       world.home.addKeys(`kit.${name}`, ["illustrate"]);
   }
   world.home.ensure("work");
   world.home.addKeys("work", ["workRuns", "workAsks", "workReplies", "workTable", "workAnswer"]);
   const second = sync(world, own);
+  named2(world);
   syncScripts(world);
   const redeclared = { ...first.redeclared, ...second.redeclared };
   return {
@@ -1809,14 +1901,15 @@ function openServed(dataDir, library2) {
   return world;
 }
 async function prepare(place3) {
-  for (const folder of ["keys", "pages"]) mkdirSync8(join9(place3, folder), { recursive: true });
-  const home = join9(place3, "home.json");
-  if (!existsSync9(home)) writeFileSync4(home, '{ "backings": {}, "keys": {}, "populations": {} }\n');
+  for (const folder of ["keys", "pages"]) mkdirSync9(join10(place3, folder), { recursive: true });
+  const home = join10(place3, "home.json");
+  if (!existsSync10(home)) writeFileSync4(home, '{ "backings": {}, "keys": {}, "populations": {} }\n');
+  await install(join10(ROOT, "credit"), place3);
   process.env.ARC_PYTHON ??= await ownPython(place3);
 }
 async function sample(world, place3) {
-  const made = join9(place3, "data", "sampled");
-  if (existsSync9(made)) return;
+  const made = join10(place3, "data", "sampled");
+  if (existsSync10(made)) return;
   const garden = { id: "sample", name: "Sample: garden", base: 0, template: "kit.template.garden" };
   const { status } = await asked(world, "kit", "saveDesk", garden, void 0, { who: "server" });
   if (status === "ok") writeFileSync4(made, "");
@@ -1830,8 +1923,8 @@ if (import.meta.main) {
   const write = (line) => process.stdout.write(`${JSON.stringify(line)}
 `);
   const work = openWork(world, (run3) => write({ changed: run3 ?? null }));
-  const lines = createInterface2({ input: process.stdin });
-  lines.on("line", async (line) => {
+  const lines2 = createInterface2({ input: process.stdin });
+  lines2.on("line", async (line) => {
     const r = JSON.parse(line);
     let out;
     try {
@@ -1844,7 +1937,7 @@ if (import.meta.main) {
     }
     write(out);
   });
-  lines.on("close", () => {
+  lines2.on("close", () => {
     work.close();
     closeWorld(world);
     process.exit(0);

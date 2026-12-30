@@ -1,0 +1,1 @@
+From one row back to where it came from: a real row to its source file and filing, a daily spread to its trades, a decision or ledger entry to what it rested on and what it led to. Args `{table, key}`: key is the value of the first column, or `{column: value}` when a table has two, such as spread_day.

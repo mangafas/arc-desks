@@ -1,0 +1,253 @@
+{
+	"title": "Economic capital",
+	"full": true,
+	"tiles": [
+		{
+			"title": "Settings",
+			"component": "settings",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskMeasure",
+				"args": {
+					"calculation": "economicCapital",
+					"view": "settings"
+				}
+			},
+			"options": {},
+			"sets": {
+				"method": "method",
+				"confidence": "confidence",
+				"correlation": "correlation",
+				"sectorShare": "sectorShare",
+				"lgdSd": "lgdSd",
+				"pdMethod": "pdMethod",
+				"measure": "measure",
+				"lgd": "lgd",
+				"ccf": "ccf",
+				"recovery": "recovery",
+				"day": "day"
+			}
+		},
+		{
+			"title": "Formula",
+			"component": "formula",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskMeasure",
+				"args": {
+					"calculation": "economicCapital",
+					"method": "$method",
+					"confidence": "$confidence",
+					"correlation": "$correlation",
+					"sectorShare": "$sectorShare",
+					"lgdSd": "$lgdSd",
+					"pdMethod": "$pdMethod",
+					"measure": "$measure",
+					"lgd": "$lgd",
+					"ccf": "$ccf",
+					"recovery": "$recovery",
+					"day": "$day"
+				}
+			},
+			"options": {},
+			"wide": true
+		},
+		{
+			"ask": {
+				"arc": "cpgQuant.economicCapital",
+				"args": {
+					"view": "history",
+					"method": "$method",
+					"confidence": "$confidence",
+					"correlation": "$correlation",
+					"sectorShare": "$sectorShare",
+					"lgdSd": "$lgdSd",
+					"pdMethod": "$pdMethod",
+					"measure": "$measure",
+					"lgd": "$lgd",
+					"ccf": "$ccf",
+					"recovery": "$recovery",
+					"day": "$day"
+				},
+				"key": "cpgQuantDraw"
+			},
+			"component": "chart",
+			"empty": "No answer with these settings",
+			"options": {
+				"mark": "line",
+				"x": {
+					"id": "day",
+					"label": "Day",
+					"scale": "date"
+				},
+				"y": {
+					"digits": 0,
+					"id": "capital",
+					"kind": "number",
+					"label": "EC",
+					"unit": "$m"
+				}
+			},
+			"title": "1. Estimate: over time",
+			"wide": true
+		},
+		{
+			"ask": {
+				"arc": "cpgQuant.economicCapital",
+				"args": {
+					"view": "sectors",
+					"method": "$method",
+					"confidence": "$confidence",
+					"correlation": "$correlation",
+					"sectorShare": "$sectorShare",
+					"lgdSd": "$lgdSd",
+					"pdMethod": "$pdMethod",
+					"measure": "$measure",
+					"lgd": "$lgd",
+					"ccf": "$ccf",
+					"recovery": "$recovery",
+					"day": "$day"
+				},
+				"key": "cpgQuantDraw"
+			},
+			"component": "chart",
+			"empty": "No answer with these settings",
+			"options": {
+				"across": true,
+				"mark": "bar",
+				"sort": "down",
+				"x": {
+					"id": "sector",
+					"label": "Sector",
+					"scale": "category"
+				},
+				"y": {
+					"digits": 0,
+					"id": "capital",
+					"kind": "number",
+					"label": "EC",
+					"unit": "$m"
+				}
+			},
+			"title": "2. Data: by sector"
+		},
+		{
+			"ask": {
+				"arc": "cpgQuant.economicCapital",
+				"args": {
+					"view": "curve",
+					"method": "$method",
+					"confidence": "$confidence",
+					"correlation": "$correlation",
+					"sectorShare": "$sectorShare",
+					"lgdSd": "$lgdSd",
+					"pdMethod": "$pdMethod",
+					"measure": "$measure",
+					"lgd": "$lgd",
+					"ccf": "$ccf",
+					"recovery": "$recovery",
+					"day": "$day"
+				},
+				"key": "cpgQuantDraw"
+			},
+			"component": "chart",
+			"empty": "No answer with these settings",
+			"options": {
+				"mark": "line",
+				"x": {
+					"id": "id",
+					"label": "Frequency",
+					"scale": "category"
+				},
+				"y": {
+					"digits": 0,
+					"id": "loss",
+					"kind": "number",
+					"label": "Loss",
+					"unit": "$m"
+				}
+			},
+			"title": "3. Fit: loss exceedance"
+		},
+		{
+			"ask": {
+				"arc": "cpgQuant.economicCapital",
+				"args": {
+					"view": "sensitivity",
+					"method": "$method",
+					"confidence": "$confidence",
+					"correlation": "$correlation",
+					"sectorShare": "$sectorShare",
+					"lgdSd": "$lgdSd",
+					"pdMethod": "$pdMethod",
+					"measure": "$measure",
+					"lgd": "$lgd",
+					"ccf": "$ccf",
+					"recovery": "$recovery",
+					"day": "$day"
+				},
+				"key": "cpgQuantDraw"
+			},
+			"component": "chart",
+			"empty": "No answer with these settings",
+			"options": {
+				"across": true,
+				"mark": "bar",
+				"sort": "down",
+				"x": {
+					"id": "label",
+					"label": "Assumption",
+					"scale": "category"
+				},
+				"y": {
+					"digits": 0,
+					"id": "change",
+					"kind": "number",
+					"label": "Change in EC",
+					"signed": true,
+					"unit": "%"
+				}
+			},
+			"title": "4. Range: one assumption at a time"
+		},
+		{
+			"ask": {
+				"arc": "cpgQuant.economicCapital",
+				"args": {
+					"view": "methods",
+					"method": "$method",
+					"confidence": "$confidence",
+					"correlation": "$correlation",
+					"sectorShare": "$sectorShare",
+					"lgdSd": "$lgdSd",
+					"pdMethod": "$pdMethod",
+					"measure": "$measure",
+					"lgd": "$lgd",
+					"ccf": "$ccf",
+					"recovery": "$recovery",
+					"day": "$day"
+				},
+				"key": "cpgQuantDraw"
+			},
+			"component": "chart",
+			"empty": "No answer with these settings",
+			"options": {
+				"across": true,
+				"mark": "bar",
+				"x": {
+					"id": "label",
+					"label": "Method",
+					"scale": "category"
+				},
+				"y": {
+					"digits": 0,
+					"id": "capital",
+					"kind": "number",
+					"label": "EC",
+					"unit": "$m"
+				}
+			},
+			"title": "4. Range: by method"
+		}
+	]
+}

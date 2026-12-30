@@ -1,0 +1,60 @@
+{
+	"name": "Relative value",
+	"question": "Which CDS trade wide or tight of fair value, and has that gap ever closed?",
+	"definition": "Residual = CDS spread / fair spread − 1. Positive is wide: sell protection. Negative is tight: buy it.",
+	"term": "relative value",
+	"pages": [418, 428],
+	"ideas": ["capital-structure-arbitrage", "spread-as-default-intensity-times-lgd"],
+	"methods": [
+		{
+			"id": "regression",
+			"name": "Factor regression",
+			"uses": ["distanceToDefault"],
+			"ideas": ["econometric-default-models"],
+			"how": "Fair spread from one cross-sectional regression of the log spread on DD, log equity volatility, one-year equity return, liabilities over assets and EBIT over assets. The backtest refits it every period.",
+			"when": "Names with listed equity and US accounts."
+		},
+		{
+			"id": "rating",
+			"name": "Rating curve",
+			"uses": ["ratings"],
+			"ideas": ["generic-credit-curves"],
+			"how": "Fair spread from a line through log spread against rating notch.",
+			"when": "Every rated name, with its rating as known on the day. Few filings before 2025 are read, so early backtest periods rest on Egan-Jones."
+		},
+		{
+			"id": "sector",
+			"name": "Sector median",
+			"ideas": [],
+			"how": "Fair spread is the sector's median CDS spread.",
+			"when": "A first look. Ignores credit quality."
+		},
+		{
+			"id": "equity",
+			"name": "Equity lead",
+			"term": "capital structure arbitrage",
+			"pages": [100, 107],
+			"uses": ["share prices"],
+			"ideas": ["capital-structure-arbitrage"],
+			"how": "Fair spread is last week's, moved against the week's equity return in excess of the S&P 500 at the elasticity set.",
+			"when": "Whether CDS has caught up with equity. Horizon of days."
+		}
+	],
+	"backtest": {
+		"how": "Each period sells protection on the widest fifth and buys it on the tightest fifth, equal notional, at the next evening's spread. Periods do not overlap, and rankings use only what was known that evening.",
+		"ideas": ["walk-forward-testing"]
+	},
+	"limits": [
+		"A residual is a question, not a trade. The market may know what the model leaves out.",
+		"About two years of history. Carry is not counted, and real bid-ask is widest for the names that move most.",
+		"'Only names that traded' also asks for a trade at the end of the period, which nobody knew at the start.",
+		"Share prices are Yahoo's, for private use only."
+	],
+	"leftOut": [
+		{
+			"what": "Spread momentum",
+			"why": "It bets that a move goes on. It does not say what fair value is.",
+			"ideas": []
+		}
+	]
+}

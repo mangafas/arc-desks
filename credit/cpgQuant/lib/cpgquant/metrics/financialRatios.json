@@ -1,0 +1,40 @@
+{
+	"name": "Financial ratios",
+	"question": "How do the company's leverage, coverage, margins and liquidity compare with its sector?",
+	"definition": "Balances at the latest filing over flows of the last twelve months, from the company's own SEC filings.",
+	"term": "financial ratios",
+	"pages": [191, 194],
+	"uses": [],
+	"ideas": ["altman-z-score", "factor-selection"],
+	"methods": [
+		{ "id": "leverage", "name": "Debt / EBITDA", "how": "Total debt over LTM EBITDA." },
+		{ "id": "netLeverage", "name": "Net debt / EBITDA", "how": "Total debt less cash, over LTM EBITDA." },
+		{ "id": "coverage", "name": "EBITDA / interest", "how": "LTM EBITDA over LTM interest expense." },
+		{ "id": "ebitCoverage", "name": "EBIT / interest", "how": "LTM EBIT over LTM interest expense." },
+		{
+			"id": "fcfToDebt",
+			"name": "FCF / debt (%)",
+			"how": "LTM cash from operations less capital expenditure, over total debt."
+		},
+		{ "id": "margin", "name": "EBITDA margin (%)", "how": "LTM EBITDA over LTM revenue." },
+		{
+			"id": "liabilities",
+			"name": "Liabilities / assets (%)",
+			"how": "Total liabilities over total assets, both at book value."
+		},
+		{ "id": "currentRatio", "name": "Current ratio", "how": "Current assets over current liabilities." }
+	],
+	"inputs": {
+		"how": "EBIT is operating income, or pretax income plus interest where a filer gives none. EBITDA adds back depreciation and amortization. Nothing is adjusted for leases, pensions or one-off charges.",
+		"term": "financial statement",
+		"pages": [198, 202],
+		"uses": [],
+		"ideas": ["definition-of-the-firm-year"]
+	},
+	"limits": [
+		"Agencies adjust debt and EBITDA, so their ratios differ from these.",
+		"Impairments count in operating income and push leverage up for a year.",
+		"Homebuilders capitalize interest, and captive finance arms carry debt that is not the manufacturer's.",
+		"Where a filer gives no gross interest expense, net or cash interest stands in."
+	]
+}

@@ -125,6 +125,9 @@
 	--ag-borders: none;
 	--ag-wrapper-border-radius: 0;
 }
+.grid :global(.ag-body-viewport) {
+	overflow: hidden;
+}
 .grid :global(.ag-cell) {
 	font-variant-numeric: tabular-nums;
 	line-height: calc(29px * var(--scale, 1));
@@ -353,6 +356,7 @@
 }
 .figures[data-boxes] > div {
 	position: relative;
+	max-inline-size: none;
 	padding: 10px 14px;
 	border: 1px solid var(--arc-edge, var(--semantic-color-border-secondary));
 	border-radius: var(--semantic-dimension-radius-medium);

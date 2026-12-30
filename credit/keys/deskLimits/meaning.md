@@ -1,0 +1,1 @@
+Every limit of the book on the morning of a day and how full it is: `view` is figures, fullest, all, months (sector use by month, its highest), notices or changed. Args `day`, `close` (share that counts as close), `scale` (limits at this share of what they are, to try another level) and `scope`. Money in millions of dollars.

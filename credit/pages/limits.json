@@ -1,0 +1,286 @@
+{
+	"title": "Limits",
+	"full": true,
+	"tiles": [
+		{
+			"title": "Settings",
+			"component": "settings",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskSettings",
+				"args": {
+					"page": "limits"
+				}
+			},
+			"options": {
+				"effect": {
+					"arc": "portfolio",
+					"key": "deskTry",
+					"label": "Limits passed or close",
+					"args": {
+						"figure": "limits",
+						"day": "$day",
+						"close": "$close",
+						"scale": "$scale"
+					}
+				}
+			},
+			"sets": {
+				"day": "day",
+				"close": "close",
+				"scale": "scale"
+			}
+		},
+		{
+			"title": "Limits in short",
+			"component": "figures",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskLimits",
+				"args": {
+					"view": "figures",
+					"day": "$day",
+					"close": "$close",
+					"scale": "$scale"
+				}
+			},
+			"options": {
+				"boxes": "plain"
+			},
+			"wide": true,
+			"bare": true
+		},
+		{
+			"title": "Fullest, 15",
+			"component": "limits",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskLimits",
+				"args": {
+					"view": "fullest",
+					"day": "$day",
+					"close": "$close",
+					"scale": "$scale"
+				}
+			},
+			"options": {
+				"value": {
+					"kind": "number",
+					"digits": 0,
+					"unit": "$m"
+				}
+			},
+			"wide": true
+		},
+		{
+			"title": "Share of sector limit used, highest of the month, %",
+			"component": "heatmap",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskLimits",
+				"args": {
+					"view": "months",
+					"day": "$day",
+					"scale": "$scale"
+				}
+			},
+			"options": {
+				"row": "sector",
+				"column": "month",
+				"value": {
+					"id": "used",
+					"label": "Of limit",
+					"kind": "number",
+					"digits": 0,
+					"unit": "%"
+				}
+			},
+			"wide": true,
+			"sets": {
+				"sector": "sector"
+			},
+			"opensPage": "sector"
+		},
+		{
+			"title": "Notices",
+			"component": "grid",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskLimits",
+				"args": {
+					"view": "notices",
+					"day": "$day"
+				}
+			},
+			"options": {
+				"columns": [
+					{
+						"id": "sent",
+						"label": "Sent",
+						"kind": "date"
+					},
+					{
+						"id": "name",
+						"label": "Limit"
+					},
+					{
+						"id": "measure",
+						"label": "Measure"
+					},
+					{
+						"id": "over",
+						"label": "Over",
+						"kind": "number",
+						"digits": 3,
+						"unit": "$m"
+					},
+					{
+						"id": "cause",
+						"label": "Cause"
+					},
+					{
+						"id": "answer",
+						"label": "Answer"
+					},
+					{
+						"id": "state",
+						"label": "State",
+						"kind": "tag"
+					}
+				]
+			},
+			"wide": true,
+			"empty": "Notices 0"
+		},
+		{
+			"title": "Limits changed last",
+			"component": "grid",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskLimits",
+				"args": {
+					"view": "changed",
+					"day": "$day"
+				}
+			},
+			"options": {
+				"columns": [
+					{
+						"id": "name",
+						"label": "Limit"
+					},
+					{
+						"id": "measure",
+						"label": "Measure"
+					},
+					{
+						"id": "from",
+						"label": "From",
+						"kind": "date"
+					},
+					{
+						"id": "was",
+						"label": "Was",
+						"kind": "number",
+						"digits": 0,
+						"unit": "$m"
+					},
+					{
+						"id": "now",
+						"label": "Now",
+						"kind": "number",
+						"digits": 0,
+						"unit": "$m"
+					},
+					{
+						"id": "until",
+						"label": "Until",
+						"kind": "date"
+					},
+					{
+						"id": "why",
+						"label": "Why"
+					}
+				]
+			},
+			"wide": true,
+			"empty": "Changes 0"
+		},
+		{
+			"title": "Every limit",
+			"component": "grid",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskLimits",
+				"args": {
+					"view": "all",
+					"day": "$day",
+					"close": "$close",
+					"scale": "$scale"
+				}
+			},
+			"options": {
+				"columns": [
+					{
+						"id": "name",
+						"label": "Limit"
+					},
+					{
+						"id": "scope",
+						"label": "Of",
+						"hidden": true
+					},
+					{
+						"id": "measure",
+						"label": "Measure"
+					},
+					{
+						"id": "value",
+						"label": "Value",
+						"kind": "number",
+						"digits": 1,
+						"unit": "$m"
+					},
+					{
+						"id": "limit",
+						"label": "Limit",
+						"kind": "number",
+						"digits": 1,
+						"unit": "$m"
+					},
+					{
+						"id": "used",
+						"label": "Used",
+						"kind": "number",
+						"digits": 1,
+						"unit": "%",
+						"flag": "over"
+					},
+					{
+						"id": "room",
+						"label": "Room",
+						"kind": "number",
+						"digits": 1,
+						"unit": "$m"
+					},
+					{
+						"id": "daysOver",
+						"label": "Days over",
+						"kind": "number",
+						"digits": 0
+					}
+				],
+				"toolbar": true,
+				"groups": ["scope", "measure"],
+				"view": {
+					"groupBy": ["scope"],
+					"sort": {
+						"column": "used",
+						"desc": true
+					}
+				}
+			},
+			"wide": true
+		}
+	]
+}

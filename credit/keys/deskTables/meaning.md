@@ -1,0 +1,1 @@
+Every table of the bank's database with its columns, what they mean, whether it is real, worked out or invented, and its links to other tables. With `rows` (table, where, group, sort, offset, limit) a page of its rows. Names of people are restricted until the team decides who may read them.

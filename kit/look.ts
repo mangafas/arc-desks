@@ -180,8 +180,11 @@ const FIND = (tile: string, what: string) => `(() => {
 /** Finds a tab by what a reader sees on it, and says where it is. */
 const FIND_TAB = (title: string) => `(() => {
 	const all = [...document.querySelectorAll("[data-arc-here] [role=tab]")];
-	const found = all.find((e) => e.innerText.trim().toLowerCase() === ${JSON.stringify(title.toLowerCase())});
-	if (!found) return { names: all.map((e) => e.innerText.trim()) };
+	// A tab may have its number before its title and a note under it.
+	const named = (e) => e.innerText.trim().split("\\n")[0].replace(/^\\d+\\s+/, "").trim();
+	const said = ${JSON.stringify(title.toLowerCase())};
+	const found = all.find((e) => [named(e), e.innerText.trim()].some((name) => name.toLowerCase() === said));
+	if (!found) return { names: all.map(named) };
 	found.scrollIntoView({ block: "nearest", inline: "center" });
 	const at = found.getBoundingClientRect();
 	return { x: at.x + at.width / 2, y: at.y + at.height / 2 };

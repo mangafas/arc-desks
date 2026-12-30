@@ -1,0 +1,149 @@
+{
+	"name": "Probability of default",
+	"symbol": "PD",
+	"question": "What is the PD at this horizon, by each method?",
+	"definition": "The probability that the obligor defaults by the horizon, seen from today: a cumulative PD. The annualized PD is the constant yearly PD that gives the same cumulative PD.",
+	"measures": [
+		{
+			"id": "riskNeutral",
+			"name": "Risk-neutral",
+			"for": "Pricing and hedging. Includes the default risk premium",
+			"term": "risk-neutral PD",
+			"pages": [34, 35]
+		},
+		{
+			"id": "physical",
+			"name": "Physical",
+			"for": "Expected loss, limits and economic capital",
+			"term": "physical PD",
+			"pages": [34, 35]
+		}
+	],
+	"conversion": {
+		"how": "Cumulative risk-neutral PD = Φ(Φ⁻¹(cumulative physical PD) + R λ √T), with λ the market price of risk and R the correlation with the market. Structural models apply the same premium through asset drift.",
+		"term": "market price of risk",
+		"pages": [110, 113],
+		"uses": ["riskNeutral"],
+		"ideas": ["physical-and-risk-neutral-pd", "market-price-of-risk"]
+	},
+	"methods": [
+		{
+			"id": "cds",
+			"name": "CDS-implied",
+			"family": "Market-implied",
+			"measure": "riskNeutral",
+			"term": "CDS spread",
+			"pages": [345, 347],
+			"uses": ["cdsCurve"],
+			"ideas": ["cds-implied-default-probabilities", "spread-as-default-intensity-times-lgd"],
+			"how": "The default intensity that prices the 5-year CDS at its spread, held flat across maturities because only the 5-year point trades enough.",
+			"when": "The benchmark for a liquid name."
+		},
+		{
+			"id": "bonds",
+			"name": "Bond-implied (Hull-White)",
+			"family": "Market-implied",
+			"measure": "riskNeutral",
+			"term": "Hull and White",
+			"pages": [341, 345],
+			"uses": ["bondDensity"],
+			"ideas": ["hull-white-default-probability-density"],
+			"how": "The default probability density that prices the issuer's bonds, solved maturity by maturity. Recovery is a share of face. The last density is held for up to a year beyond the longest bond, and no PD is given after that.",
+			"when": "No liquid CDS, or a check on the CDS basis. Liquidity and call features are read as default risk."
+		},
+		{
+			"id": "bsm",
+			"name": "Black-Scholes-Merton",
+			"family": "Structural",
+			"measure": "physical",
+			"term": "Black-Scholes-Merton",
+			"pages": [100, 110],
+			"uses": ["distanceToDefault"],
+			"ideas": ["black-scholes-merton", "distance-to-default"],
+			"how": "N(−DD): asset value below the default point at the horizon.",
+			"when": "Ranking. PDs are far too low for investment-grade names."
+		},
+		{
+			"id": "blackCox",
+			"name": "Black-Cox",
+			"family": "Structural",
+			"measure": "physical",
+			"term": "Black and Cox",
+			"pages": [119, 124],
+			"uses": ["distanceToDefault"],
+			"ideas": ["black-cox-first-passage"],
+			"how": "Asset value touches the default point at any time up to the horizon.",
+			"when": "Ranking, where default before the horizon matters. About twice the Black-Scholes-Merton PD."
+		},
+		{
+			"id": "lelandToft",
+			"name": "Leland-Toft",
+			"family": "Structural",
+			"measure": "physical",
+			"term": "Leland and Toft",
+			"pages": [151, 156],
+			"uses": ["lelandToft"],
+			"ideas": ["leland-toft-endogenous-default-barrier"],
+			"how": "First passage to the barrier at which equity holders stop servicing the debt. Debt maturity 5 years, tax 21%, payout 3%, bankruptcy costs 30%, coupon at the Treasury yield plus the CDS spread.",
+			"when": "Capital structure questions on one name. Sensitive to taxes, payout and bankruptcy costs."
+		},
+		{
+			"id": "duffieLando",
+			"name": "Duffie-Lando",
+			"family": "Structural",
+			"measure": "physical",
+			"term": "Duffie and Lando",
+			"pages": [167, 171],
+			"uses": ["duffieLando"],
+			"ideas": ["duffie-lando-incomplete-information"],
+			"how": "First passage with asset value observed with 10% error, one year after it was last known exactly.",
+			"when": "Short horizons, where the other structural models give a PD near zero. The size of the error is an assumption."
+		},
+		{
+			"id": "rating",
+			"name": "Historical default rate",
+			"family": "Historical",
+			"measure": "physical",
+			"term": "historical default rate",
+			"pages": [227, 233],
+			"uses": ["transitions"],
+			"ideas": ["empirical-rating-transition-matrix", "pd-to-rating-mapping"],
+			"how": "The agency rating of the Credit rating card, carried to the horizon on the US transition matrix of Table 6.2 (Appendix 6B).",
+			"when": "A through-the-cycle PD. Slow to move, and the matrix predates 2009."
+		}
+	],
+	"structural": {
+		"how": "Structural models take asset value and asset volatility from two years of weekly equity returns, solved iteratively as in Distance to default. The default point is current liabilities plus half of the rest.",
+		"term": "default point",
+		"pages": [126, 138],
+		"uses": ["assetsFromEquity"],
+		"ideas": ["implied-asset-value-and-volatility", "vasicek-kealhofer-model"]
+	},
+	"limits": [
+		"Compare methods only on one measure. A CDS-implied PD beside a historical default rate shows a risk premium, not a forecast error.",
+		"λ and R are one assumption for every name. Market-implied PDs also move with the recovery rate.",
+		"Captive finance debt overstates leverage, and so structural PDs, for autos and machinery."
+	],
+	"leftOut": [
+		{
+			"what": "Empirical DD-to-PD mapping (as in EDF)",
+			"why": "Needs a default database, which is not free. The structural PDs here use the normal distribution instead, and are too low for high-DD names.",
+			"ideas": ["empirical-dd-to-pd-mapping"]
+		},
+		{
+			"what": "Hazard-rate and discrete-choice models",
+			"why": "No defaults in the free data. The model of rating downgrades is not a PD.",
+			"ideas": ["hazard-rate-models", "discrete-choice-default-models"]
+		},
+		{
+			"what": "Stochastic default intensity",
+			"why": "One CDS maturity cannot identify mean reversion or volatility.",
+			"ideas": ["stochastic-default-intensity"]
+		},
+		{
+			"what": "Wilcox gambler's ruin",
+			"why": "Gives a probability of ruin without a horizon, which is not a PD.",
+			"ideas": []
+		}
+	]
+}

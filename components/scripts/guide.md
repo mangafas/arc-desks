@@ -36,7 +36,7 @@ A script is a small Python program that becomes a key. An agent writes it. A per
    `"ask": {"arc":"scripts","key":"rainByMonth","args":{"town":"$town"}}`.
 
 - Answer in the shape the component takes: see `kit.data kitGuide`. Leave what is missing `null`, never invented.
-- It has 30 seconds. Python's standard library is there, and the packages in the world's `requirements.txt`. No others.
+- It has two minutes. Python's standard library is there, and the packages in the world's `requirements.txt`. No others.
 - It runs in the world's folder, so a file there opens by its name. Read what it needs and write nothing.
 - It can ask other keys with `ask(arc, key, args)`.
 - Never write a password or an API key in it: everyone on the board can read it.

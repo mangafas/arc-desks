@@ -1,0 +1,349 @@
+{
+	"title": "Risk transfers",
+	"full": true,
+	"tiles": [
+		{
+			"title": "Settings",
+			"component": "settings",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskSettings",
+				"args": {
+					"page": "pools"
+				}
+			},
+			"options": {},
+			"sets": {
+				"day": "day"
+			}
+		},
+		{
+			"title": "Filters",
+			"component": "filters",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskPools",
+				"args": {
+					"view": "terms",
+					"day": "$day"
+				}
+			},
+			"options": {
+				"filters": [
+					{
+						"id": "pool",
+						"label": "Pool"
+					}
+				]
+			},
+			"wide": true,
+			"sets": {
+				"pool": "pool"
+			},
+			"bare": true
+		},
+		{
+			"title": "Pools in short",
+			"component": "figures",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskPools",
+				"args": {
+					"view": "figures",
+					"day": "$day",
+					"pool": "$pool"
+				}
+			},
+			"options": {
+				"boxes": "plain"
+			},
+			"wide": true,
+			"bare": true
+		},
+		{
+			"title": "Pools",
+			"component": "grid",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskPools",
+				"args": {
+					"view": "terms",
+					"day": "$day",
+					"pool": "$pool"
+				}
+			},
+			"options": {
+				"columns": [
+					{
+						"id": "pool",
+						"label": "Pool"
+					},
+					{
+						"id": "size",
+						"label": "Signed for",
+						"kind": "number",
+						"digits": 0,
+						"unit": "$m"
+					},
+					{
+						"id": "signed",
+						"label": "Signed",
+						"kind": "date"
+					},
+					{
+						"id": "ends",
+						"label": "Ends",
+						"kind": "date"
+					},
+					{
+						"id": "takes",
+						"label": "The investor takes"
+					},
+					{
+						"id": "premium",
+						"label": "Premium",
+						"kind": "number",
+						"digits": 1,
+						"unit": "%"
+					},
+					{
+						"id": "words",
+						"label": "Note"
+					}
+				]
+			},
+			"wide": true,
+			"empty": "Pools 0"
+		},
+		{
+			"title": "Loans left and replaced at each top-up",
+			"component": "chart",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskPools",
+				"args": {
+					"view": "sizes",
+					"day": "$day",
+					"pool": "$pool"
+				}
+			},
+			"options": {
+				"mark": "line",
+				"x": {
+					"id": "day",
+					"label": "Round",
+					"scale": "date"
+				},
+				"y": {
+					"id": "size",
+					"label": "Size after",
+					"kind": "number",
+					"unit": "$m",
+					"digits": 0
+				},
+				"series": "pool"
+			},
+			"empty": "Rounds 0"
+		},
+		{
+			"title": "Loans turned down, by rule",
+			"component": "chart",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskPools",
+				"args": {
+					"view": "rules",
+					"day": "$day",
+					"pool": "$pool"
+				}
+			},
+			"options": {
+				"mark": "bar",
+				"x": {
+					"id": "rule",
+					"label": "Rule",
+					"scale": "category"
+				},
+				"y": {
+					"id": "names",
+					"label": "Loans",
+					"kind": "number",
+					"digits": 0
+				},
+				"across": true,
+				"sort": "down"
+			},
+			"empty": "Turned down 0"
+		},
+		{
+			"title": "Investor questions",
+			"component": "grid",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskPools",
+				"args": {
+					"view": "questions",
+					"day": "$day",
+					"pool": "$pool"
+				}
+			},
+			"options": {
+				"columns": [
+					{
+						"id": "question",
+						"label": "Question"
+					},
+					{
+						"id": "pool",
+						"label": "Pool"
+					},
+					{
+						"id": "asked",
+						"label": "Asked",
+						"kind": "date"
+					},
+					{
+						"id": "answered",
+						"label": "Answered",
+						"kind": "date"
+					},
+					{
+						"id": "answer",
+						"label": "Answer"
+					}
+				]
+			},
+			"wide": true,
+			"empty": "Questions 0"
+		},
+		{
+			"title": "Top-ups",
+			"component": "grid",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskPools",
+				"args": {
+					"view": "rounds",
+					"day": "$day",
+					"pool": "$pool"
+				}
+			},
+			"options": {
+				"columns": [
+					{
+						"id": "round",
+						"label": "Round",
+						"kind": "date"
+					},
+					{
+						"id": "pool",
+						"label": "Pool"
+					},
+					{
+						"id": "left",
+						"label": "Left",
+						"kind": "number",
+						"digits": 0,
+						"unit": "$m"
+					},
+					{
+						"id": "added",
+						"label": "Added",
+						"kind": "number",
+						"digits": 0,
+						"unit": "$m"
+					},
+					{
+						"id": "size",
+						"label": "Size after",
+						"kind": "number",
+						"digits": 0,
+						"unit": "$m"
+					},
+					{
+						"id": "names",
+						"label": "Names",
+						"kind": "number",
+						"digits": 0
+					},
+					{
+						"id": "told",
+						"label": "Investor told",
+						"kind": "date"
+					},
+					{
+						"id": "words",
+						"label": "Note"
+					}
+				]
+			},
+			"wide": true,
+			"empty": "Rounds 0"
+		},
+		{
+			"title": "Loans in the pools",
+			"component": "grid",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskPools",
+				"args": {
+					"view": "members",
+					"day": "$day",
+					"pool": "$pool"
+				}
+			},
+			"options": {
+				"columns": [
+					{
+						"id": "name",
+						"label": "Borrower",
+						"opens": {
+							"page": "borrower",
+							"sets": {
+								"company": "company",
+								"day": "day"
+							}
+						}
+					},
+					{
+						"id": "sector",
+						"label": "Sector"
+					},
+					{
+						"id": "pool",
+						"label": "Pool"
+					},
+					{
+						"id": "loan",
+						"label": "Loan"
+					},
+					{
+						"id": "amount",
+						"label": "Amount",
+						"kind": "number",
+						"digits": 0,
+						"unit": "$m",
+						"total": true
+					},
+					{
+						"id": "from",
+						"label": "In since",
+						"kind": "date"
+					}
+				],
+				"toolbar": true,
+				"groups": ["pool", "sector"],
+				"view": {
+					"groupBy": ["pool"]
+				}
+			},
+			"wide": true,
+			"empty": "Loans 0",
+			"sets": {
+				"company": "company",
+				"day": "day"
+			},
+			"opensPage": "borrower"
+		}
+	]
+}

@@ -236,6 +236,10 @@ export function Grid(props: GridProps) {
 			defaultColDef: { resizable: true, sortable: true, suppressHeaderMenuButton: true },
 			icons: { sortAscending: "↑", sortDescending: "↓", sortUnSort: "" },
 			suppressNoRowsOverlay: true,
+			// It is as tall and as wide as what it holds. Were a scrollbar let in for a moment, as while the page's own comes,
+			// the room it takes would call for the other one, and the two would keep each other there.
+			suppressHorizontalScroll: true,
+			scrollbarWidth: 0,
 			rowClassRules: {
 				[css.groupRow!]: ({ data }) => data?.group !== undefined,
 				[css.topRow!]: ({ data }) => data?.group !== undefined && data.level === 0 && data.key !== "total",

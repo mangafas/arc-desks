@@ -1,0 +1,361 @@
+{
+	"title": "Morning",
+	"full": true,
+	"tiles": [
+		{
+			"title": "Settings",
+			"component": "settings",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskSettings",
+				"args": {
+					"page": "morning"
+				}
+			},
+			"options": {
+				"effect": {
+					"arc": "portfolio",
+					"key": "deskTry",
+					"label": "Prices without a trade",
+					"args": {
+						"figure": "aged",
+						"day": "$day",
+						"old": "$old",
+						"sector": "$sector"
+					}
+				}
+			},
+			"sets": {
+				"day": "day",
+				"old": "old"
+			}
+		},
+		{
+			"title": "Filters",
+			"component": "filters",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskNames",
+				"args": {
+					"day": "$day"
+				}
+			},
+			"options": {
+				"filters": [
+					{
+						"id": "sector",
+						"label": "Sector"
+					}
+				]
+			},
+			"wide": true,
+			"sets": {
+				"sector": "sector"
+			},
+			"bare": true
+		},
+		{
+			"title": "Morning in short",
+			"component": "figures",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskMorning",
+				"args": {
+					"view": "figures",
+					"day": "$day",
+					"old": "$old",
+					"sector": "$sector"
+				}
+			},
+			"options": {
+				"boxes": "plain"
+			},
+			"wide": true,
+			"bare": true
+		},
+		{
+			"title": "Morning list",
+			"component": "grid",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskMorning",
+				"args": {
+					"view": "list",
+					"day": "$day",
+					"old": "$old",
+					"sector": "$sector"
+				}
+			},
+			"options": {
+				"columns": [
+					{
+						"id": "name",
+						"label": "Borrower",
+						"opens": {
+							"page": "borrower",
+							"sets": {
+								"company": "id",
+								"day": "day"
+							}
+						}
+					},
+					{
+						"id": "why",
+						"label": "Why"
+					},
+					{
+						"id": "spread",
+						"label": "Spread",
+						"kind": "number",
+						"digits": 0,
+						"unit": "bp"
+					},
+					{
+						"id": "change",
+						"label": "Change",
+						"kind": "number",
+						"digits": 1,
+						"unit": "bp",
+						"signed": true,
+						"red": false
+					},
+					{
+						"id": "committed",
+						"label": "Commitments",
+						"kind": "number",
+						"digits": 0,
+						"unit": "$m"
+					},
+					{
+						"id": "drawn",
+						"label": "Drawn",
+						"kind": "number",
+						"digits": 0,
+						"unit": "$m"
+					},
+					{
+						"id": "protection",
+						"label": "Protection",
+						"kind": "number",
+						"digits": 0,
+						"unit": "$m"
+					},
+					{
+						"id": "age",
+						"label": "Last trade",
+						"kind": "number",
+						"digits": 0,
+						"unit": "days ago",
+						"flag": "stale",
+						"help": "Business days since a public trade. The price since then moved with an index"
+					},
+					{
+						"id": "restricted",
+						"label": "Trading",
+						"flag": "stop"
+					},
+					{
+						"id": "picked",
+						"label": "Picked",
+						"help": "Whether the desk chose to look at it that morning"
+					}
+				]
+			},
+			"wide": true,
+			"empty": "Names 0",
+			"sets": {
+				"company": "id",
+				"day": "day"
+			},
+			"opensPage": "borrower"
+		},
+		{
+			"title": "Largest spread moves in a day",
+			"component": "chart",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskMorning",
+				"args": {
+					"view": "moves",
+					"day": "$day",
+					"old": "$old",
+					"sector": "$sector"
+				}
+			},
+			"options": {
+				"mark": "bar",
+				"x": {
+					"id": "name",
+					"label": "Borrower",
+					"scale": "category"
+				},
+				"y": {
+					"id": "spreadChange",
+					"label": "Change",
+					"kind": "number",
+					"digits": 1,
+					"unit": "bp"
+				},
+				"across": true,
+				"also": [
+					{
+						"id": "net",
+						"label": "Net exposure",
+						"kind": "number",
+						"digits": 0,
+						"unit": "$m"
+					},
+					{
+						"id": "mark",
+						"label": "Spread",
+						"kind": "number",
+						"digits": 0,
+						"unit": "bp"
+					}
+				]
+			},
+			"empty": "Moves 0",
+			"sets": {
+				"company": "id",
+				"day": "day"
+			},
+			"opensPage": "borrower"
+		},
+		{
+			"title": "Net exposure by days since the last trade",
+			"component": "chart",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskMorning",
+				"args": {
+					"view": "aged",
+					"day": "$day",
+					"old": "$old",
+					"sector": "$sector"
+				}
+			},
+			"options": {
+				"mark": "bar",
+				"x": {
+					"id": "band",
+					"label": "Business days",
+					"scale": "category"
+				},
+				"y": {
+					"id": "net",
+					"label": "Net exposure",
+					"kind": "number",
+					"digits": 0,
+					"unit": "$m"
+				},
+				"also": [
+					{
+						"id": "names",
+						"label": "Borrowers",
+						"kind": "number",
+						"digits": 0
+					}
+				]
+			}
+		},
+		{
+			"title": "Left open",
+			"component": "grid",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskMorning",
+				"args": {
+					"view": "open",
+					"day": "$day",
+					"old": "$old",
+					"sector": "$sector"
+				}
+			},
+			"options": {
+				"columns": [
+					{
+						"id": "words",
+						"label": "What"
+					},
+					{
+						"id": "kind",
+						"label": "Kind",
+						"kind": "tag"
+					},
+					{
+						"id": "about",
+						"label": "Borrower",
+						"opens": {
+							"page": "borrower",
+							"sets": {
+								"company": "company",
+								"day": "day"
+							}
+						}
+					},
+					{
+						"id": "since",
+						"label": "Since",
+						"kind": "date"
+					},
+					{
+						"id": "waited",
+						"label": "Open for",
+						"kind": "number",
+						"digits": 0,
+						"unit": "days",
+						"help": "Business days"
+					}
+				]
+			},
+			"wide": true,
+			"empty": "Left open 0"
+		},
+		{
+			"title": "Company news of the day before",
+			"component": "grid",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskMorning",
+				"args": {
+					"view": "news",
+					"day": "$day",
+					"old": "$old",
+					"sector": "$sector"
+				}
+			},
+			"options": {
+				"columns": [
+					{
+						"id": "name",
+						"label": "Borrower",
+						"opens": {
+							"page": "borrower",
+							"sets": {
+								"company": "company",
+								"day": "day"
+							}
+						}
+					},
+					{
+						"id": "kinds",
+						"label": "Kind"
+					},
+					{
+						"id": "words",
+						"label": "From the filing"
+					},
+					{
+						"id": "net",
+						"label": "Net exposure",
+						"kind": "number",
+						"digits": 0,
+						"unit": "$m"
+					}
+				]
+			},
+			"wide": true,
+			"empty": "Announcements 0"
+		}
+	]
+}

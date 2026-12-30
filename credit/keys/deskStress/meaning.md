@@ -1,0 +1,1 @@
+What if borrowers draw on their credit lines at once: `view` is formula, sectors, grades, history, test (against the runs the bank recorded), limits or range. Args `day`, `weak` (internal grade from which a borrower counts as weak), `full` and `others` (shares of the undrawn amount taken, as fractions). `try` gives the total for other values. Money in millions of dollars.

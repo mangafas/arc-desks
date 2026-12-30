@@ -1,0 +1,334 @@
+{
+	"title": "Hedge ratio",
+	"full": true,
+	"tiles": [
+		{
+			"title": "Settings",
+			"component": "settings",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskMeasure",
+				"args": {
+					"calculation": "hedgeRatio",
+					"view": "settings"
+				}
+			},
+			"options": {
+				"effect": {
+					"label": "Hedge",
+					"unit": "$m",
+					"digits": 1,
+					"arc": "portfolio",
+					"key": "deskMeasure",
+					"args": {
+						"calculation": "hedgeRatio",
+						"company": "$company",
+						"method": "$method",
+						"index": "$index",
+						"other": "$other",
+						"amount": "$amount",
+						"drawnShare": "$drawnShare",
+						"years": "$years",
+						"margin": "$margin",
+						"fee": "$fee",
+						"lgd": "$lgd",
+						"ccf": "$ccf",
+						"recovery": "$recovery",
+						"days": "$days",
+						"move": "$move",
+						"stage2": "$stage2",
+						"day": "$day"
+					}
+				}
+			},
+			"sets": {
+				"company": "company",
+				"method": "method",
+				"index": "index",
+				"other": "other",
+				"amount": "amount",
+				"drawnShare": "drawnShare",
+				"years": "years",
+				"margin": "margin",
+				"fee": "fee",
+				"lgd": "lgd",
+				"ccf": "ccf",
+				"recovery": "recovery",
+				"days": "days",
+				"move": "move",
+				"stage2": "stage2",
+				"day": "day"
+			}
+		},
+		{
+			"title": "Formula",
+			"component": "formula",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskMeasure",
+				"args": {
+					"calculation": "hedgeRatio",
+					"company": "$company",
+					"method": "$method",
+					"index": "$index",
+					"other": "$other",
+					"amount": "$amount",
+					"drawnShare": "$drawnShare",
+					"years": "$years",
+					"margin": "$margin",
+					"fee": "$fee",
+					"lgd": "$lgd",
+					"ccf": "$ccf",
+					"recovery": "$recovery",
+					"days": "$days",
+					"move": "$move",
+					"stage2": "$stage2",
+					"day": "$day"
+				}
+			},
+			"options": {},
+			"wide": true
+		},
+		{
+			"ask": {
+				"arc": "cpgQuant.hedgeRatio",
+				"args": {
+					"view": "bars",
+					"company": "$company",
+					"method": "$method",
+					"index": "$index",
+					"other": "$other",
+					"amount": "$amount",
+					"drawnShare": "$drawnShare",
+					"years": "$years",
+					"margin": "$margin",
+					"fee": "$fee",
+					"lgd": "$lgd",
+					"ccf": "$ccf",
+					"recovery": "$recovery",
+					"days": "$days",
+					"move": "$move",
+					"stage2": "$stage2",
+					"day": "$day"
+				},
+				"key": "cpgQuantDraw"
+			},
+			"component": "chart",
+			"empty": "Not known for this company",
+			"options": {
+				"across": true,
+				"mark": "bar",
+				"x": {
+					"id": "label",
+					"label": "Method",
+					"scale": "category"
+				},
+				"y": {
+					"digits": 0,
+					"id": "notional",
+					"kind": "number",
+					"label": "Hedge",
+					"unit": "$m"
+				}
+			},
+			"title": "1. Estimate: by hedge"
+		},
+		{
+			"ask": {
+				"arc": "cpgQuant.hedgeRatio",
+				"args": {
+					"view": "dots",
+					"company": "$company",
+					"method": "$method",
+					"index": "$index",
+					"other": "$other",
+					"amount": "$amount",
+					"drawnShare": "$drawnShare",
+					"years": "$years",
+					"margin": "$margin",
+					"fee": "$fee",
+					"lgd": "$lgd",
+					"ccf": "$ccf",
+					"recovery": "$recovery",
+					"days": "$days",
+					"move": "$move",
+					"stage2": "$stage2",
+					"day": "$day"
+				},
+				"key": "cpgQuantDraw"
+			},
+			"component": "chart",
+			"empty": "Not known for this company",
+			"options": {
+				"also": [
+					{
+						"id": "id",
+						"label": "Point"
+					}
+				],
+				"mark": "scatter",
+				"names": "standsOut",
+				"x": {
+					"digits": 1,
+					"id": "hedge",
+					"kind": "number",
+					"label": "Hedge, bp (equity: %)",
+					"signed": true
+				},
+				"y": {
+					"digits": 1,
+					"id": "company",
+					"kind": "number",
+					"label": "Obligor's CDS spread",
+					"signed": true,
+					"unit": "bp"
+				}
+			},
+			"title": "2. Data: five-day changes"
+		},
+		{
+			"ask": {
+				"arc": "cpgQuant.hedgeRatio",
+				"args": {
+					"view": "line",
+					"company": "$company",
+					"method": "$method",
+					"index": "$index",
+					"other": "$other",
+					"amount": "$amount",
+					"drawnShare": "$drawnShare",
+					"years": "$years",
+					"margin": "$margin",
+					"fee": "$fee",
+					"lgd": "$lgd",
+					"ccf": "$ccf",
+					"recovery": "$recovery",
+					"days": "$days",
+					"move": "$move",
+					"stage2": "$stage2",
+					"day": "$day"
+				},
+				"key": "cpgQuantDraw"
+			},
+			"component": "chart",
+			"empty": "Not known for this company",
+			"options": {
+				"mark": "line",
+				"references": [
+					{
+						"at": 0,
+						"axis": "y",
+						"label": "Zero"
+					}
+				],
+				"series": "series",
+				"x": {
+					"digits": 0,
+					"id": "spread",
+					"kind": "number",
+					"label": "New CDS spread",
+					"unit": "bp"
+				},
+				"y": {
+					"digits": 2,
+					"id": "pnl",
+					"kind": "number",
+					"label": "P&L",
+					"signed": true,
+					"unit": "$m"
+				}
+			},
+			"title": "3. Fit: P&L by spread"
+		},
+		{
+			"ask": {
+				"arc": "cpgQuant.hedgeRatio",
+				"args": {
+					"view": "left",
+					"company": "$company",
+					"method": "$method",
+					"index": "$index",
+					"other": "$other",
+					"amount": "$amount",
+					"drawnShare": "$drawnShare",
+					"years": "$years",
+					"margin": "$margin",
+					"fee": "$fee",
+					"lgd": "$lgd",
+					"ccf": "$ccf",
+					"recovery": "$recovery",
+					"days": "$days",
+					"move": "$move",
+					"stage2": "$stage2",
+					"day": "$day"
+				},
+				"key": "cpgQuantDraw"
+			},
+			"component": "chart",
+			"empty": "Not known for this company",
+			"options": {
+				"across": true,
+				"mark": "bar",
+				"x": {
+					"id": "label",
+					"label": "Method",
+					"scale": "category"
+				},
+				"y": {
+					"digits": 0,
+					"id": "volatility",
+					"kind": "number",
+					"label": "P&L volatility",
+					"unit": "$k"
+				}
+			},
+			"title": "4. Test: volatility left after the hedge"
+		},
+		{
+			"ask": {
+				"arc": "cpgQuant.hedgeRatio",
+				"args": {
+					"view": "accounting",
+					"company": "$company",
+					"method": "$method",
+					"index": "$index",
+					"other": "$other",
+					"amount": "$amount",
+					"drawnShare": "$drawnShare",
+					"years": "$years",
+					"margin": "$margin",
+					"fee": "$fee",
+					"lgd": "$lgd",
+					"ccf": "$ccf",
+					"recovery": "$recovery",
+					"days": "$days",
+					"move": "$move",
+					"stage2": "$stage2",
+					"day": "$day"
+				},
+				"key": "cpgQuantDraw"
+			},
+			"component": "chart",
+			"empty": "Not known for this company",
+			"options": {
+				"across": true,
+				"mark": "bar",
+				"x": {
+					"id": "what",
+					"label": "P&L",
+					"scale": "category"
+				},
+				"y": {
+					"digits": 2,
+					"id": "money",
+					"kind": "number",
+					"label": "P&L",
+					"signed": true,
+					"unit": "$m"
+				}
+			},
+			"title": "5. Range: by accounting basis",
+			"wide": true
+		}
+	]
+}

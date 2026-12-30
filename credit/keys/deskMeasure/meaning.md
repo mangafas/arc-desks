@@ -1,0 +1,1 @@
+The formula of one measure with the numbers of the morning in it, what each part means and how it was tested. `calculation` is one of eight calculations of cpgQuant; every other arg is a setting of it. `view` settings answers with its settings by category, and `try` with the result at other values.

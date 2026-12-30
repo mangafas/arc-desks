@@ -1,0 +1,66 @@
+{
+	"name": "PD calibration",
+	"question": "Are the PDs of the loan book at the right level, given the defaults observed?",
+	"definition": "Observed defaults against those the PDs expect. The upper bound is the highest PD at which so few defaults would still happen with the chosen confidence.",
+	"term": "calibration",
+	"pages": [214, 227],
+	"uses": ["defaultRateTest", "zeroDefaults"],
+	"ideas": ["pd-calibration", "power-and-calibration"],
+	"methods": [
+		{
+			"id": "oneFactor",
+			"name": "One-factor (Vasicek)",
+			"term": "asset correlation",
+			"pages": [407, 415],
+			"uses": ["defaultRateTest", "zeroDefaults", "prudentPds"],
+			"ideas": [
+				"confidence-bounds-on-pds-with-correlated-defaults",
+				"pd-upper-bound-with-no-defaults",
+				"skewed-default-distribution-and-pd-levels"
+			],
+			"how": "Defaults are correlated through one systematic factor.",
+			"when": "The default. Bad years are bad for everyone, so few defaults prove little."
+		},
+		{
+			"id": "binomial",
+			"name": "Binomial (independent)",
+			"term": "independent",
+			"pages": [396, 406],
+			"uses": ["zeroDefaults", "prudentPds"],
+			"ideas": ["sample-size-and-number-of-defaults"],
+			"how": "Defaults are independent.",
+			"when": "To see how much of the bound comes from correlation."
+		}
+	],
+	"grades": {
+		"how": "By grade, the bound pools each grade with all weaker ones, so a better grade never has a higher one (Pluto-Tasche).",
+		"term": "upper bound",
+		"pages": [407, 418],
+		"uses": ["prudentPds"],
+		"ideas": ["pd-upper-bound-with-no-defaults"]
+	},
+	"shock": {
+		"how": "The implied systematic shock is the state of the economy, in standard deviations, that would explain the observed default rate.",
+		"term": "calibration",
+		"pages": [361, 389],
+		"uses": ["defaultRateTest"],
+		"ideas": ["implied-systematic-shock"]
+	},
+	"limits": [
+		"One year and under a hundred obligors. The bounds are mostly caution, not evidence.",
+		"Correlated years are not counted: more years of one economy add little.",
+		"Compare the default rate with the median year, not the mean. Most years are better than the mean."
+	],
+	"leftOut": [
+		{
+			"what": "Bayesian bound",
+			"why": "Answers another question, and the answer follows the prior.",
+			"ideas": ["pd-upper-bound-with-no-defaults"]
+		},
+		{
+			"what": "Missing defaults from two databases",
+			"why": "A one-off count correction on default lists the bank does not have.",
+			"ideas": ["missing-defaults-from-two-databases"]
+		}
+	]
+}

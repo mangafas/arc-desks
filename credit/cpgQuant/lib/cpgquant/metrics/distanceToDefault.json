@@ -1,0 +1,56 @@
+{
+	"name": "Distance to default",
+	"symbol": "DD",
+	"question": "How many standard deviations is asset value above the default point?",
+	"definition": "DD = [ln(asset value / default point) + (drift − ½ asset volatility²) T] / (asset volatility × √T).",
+	"term": "distance to default",
+	"pages": [95, 107],
+	"uses": ["distanceToDefault"],
+	"ideas": ["distance-to-default"],
+	"methods": [
+		{
+			"id": "iterative",
+			"name": "Iterative (Vasicek-Kealhofer)",
+			"term": "iterative",
+			"pages": [129, 137],
+			"uses": ["assetsFromEquity"],
+			"ideas": ["implied-asset-value-and-volatility", "vasicek-kealhofer-model"],
+			"how": "Two years of weekly equity returns. Asset value is backed out of each equity value at a trial asset volatility, and the volatility of those asset returns is the next trial, until it settles.",
+			"when": "The default. Equity volatility need not be constant, and the estimate does not swing with today's leverage."
+		},
+		{
+			"id": "simultaneous",
+			"name": "Two equations (Merton)",
+			"term": "simultaneous",
+			"pages": [7, 11],
+			"uses": ["merton"],
+			"ideas": ["black-scholes-merton", "implied-asset-value-and-volatility"],
+			"how": "Today's equity value and one-year equity volatility, solved together for asset value and asset volatility.",
+			"when": "Short equity histories. Biased when leverage has moved."
+		}
+	],
+	"structural": {
+		"how": "The default point is current liabilities plus half of the rest. Without a drift of your own, asset value drifts at the risk-free rate plus λRσ, as in the physical PD. The history holds today's asset volatility and default point, and moves equity only.",
+		"term": "default point",
+		"pages": [126, 138],
+		"uses": [],
+		"ideas": ["black-scholes-merton"]
+	},
+	"limits": [
+		"An ordinal measure. N(−DD) is far below observed default rates for high-DD names.",
+		"Captive finance debt overstates leverage, and so understates DD, for autos and machinery.",
+		"The methods can differ by more than 1 for one name. Rank names on one method."
+	],
+	"leftOut": [
+		{
+			"what": "Modeled volatility (industry, size and region)",
+			"why": "KMV's weights and cohorts are not public.",
+			"ideas": []
+		},
+		{
+			"what": "DD to an EDF",
+			"why": "Needs a default database, which is not free.",
+			"ideas": ["empirical-dd-to-pd-mapping"]
+		}
+	]
+}

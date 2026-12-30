@@ -1,0 +1,165 @@
+{
+	"title": "Credit portfolio",
+	"full": true,
+	"layout": {
+		"columns": "1fr 1fr 1fr 1fr",
+		"rows": "auto 286px",
+		"areas": ["whole whole whole waiting", "a b c d"],
+		"gap": 16
+	},
+	"tiles": [
+		{
+			"title": "Net exposure against sector limits, $m",
+			"component": "limits",
+			"ask": {
+				"arc": "portfolio",
+				"key": "bookView",
+				"args": {
+					"view": "sectors"
+				}
+			},
+			"options": {
+				"value": {
+					"kind": "number",
+					"unit": "$m",
+					"digits": 0
+				}
+			},
+			"area": "whole",
+			"sets": {
+				"sector": "id"
+			},
+			"opensPage": "sector"
+		},
+		{
+			"title": "Waiting",
+			"component": "part",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskWaiting",
+				"args": {
+					"view": "tiles"
+				}
+			},
+			"bare": true,
+			"area": "waiting"
+		},
+		{
+			"title": "Overview",
+			"component": "chart",
+			"ask": {
+				"arc": "portfolio",
+				"key": "bookView",
+				"args": {
+					"view": "trend"
+				}
+			},
+			"options": {
+				"mark": "line",
+				"x": {
+					"id": "day",
+					"label": "Day",
+					"scale": "date"
+				},
+				"y": {
+					"id": "value",
+					"label": "Net exposure",
+					"kind": "number",
+					"unit": "$m",
+					"digits": 0
+				},
+				"series": "series",
+				"highlight": ["Net exposure"]
+			},
+			"area": "a",
+			"opensPage": "overview"
+		},
+		{
+			"title": "Morning",
+			"component": "chart",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskMorning",
+				"args": {
+					"view": "list"
+				}
+			},
+			"options": {
+				"mark": "bar",
+				"x": {
+					"id": "name",
+					"label": "Borrower",
+					"scale": "category"
+				},
+				"y": {
+					"id": "change",
+					"label": "Change",
+					"kind": "number",
+					"digits": 0,
+					"unit": "bp"
+				}
+			},
+			"area": "b",
+			"opensPage": "morning",
+			"empty": "Names 0"
+		},
+		{
+			"title": "Drawdown stress",
+			"component": "chart",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskStress",
+				"args": {
+					"view": "history"
+				}
+			},
+			"options": {
+				"mark": "line",
+				"x": {
+					"id": "day",
+					"label": "Day",
+					"scale": "date"
+				},
+				"y": {
+					"id": "value",
+					"label": "Drawn after",
+					"kind": "number",
+					"unit": "$m",
+					"digits": 0
+				},
+				"series": "series",
+				"highlight": ["Drawn after"]
+			},
+			"area": "c",
+			"opensPage": "calcStress"
+		},
+		{
+			"title": "Hedges",
+			"component": "chart",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskHedges",
+				"args": {
+					"view": "ends"
+				}
+			},
+			"options": {
+				"mark": "bar",
+				"x": {
+					"id": "year",
+					"label": "Ends in",
+					"scale": "category"
+				},
+				"y": {
+					"id": "notional",
+					"label": "Protection",
+					"kind": "number",
+					"digits": 0,
+					"unit": "$m"
+				}
+			},
+			"area": "d",
+			"opensPage": "hedges"
+		}
+	]
+}

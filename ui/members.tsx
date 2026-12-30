@@ -51,7 +51,9 @@ export function Members(props: MembersProps) {
 	});
 	const furthest = Math.max(...groups.map(({ total, most }) => Math.max(total, most ?? 0))) || 1;
 	const narrow = width < 600;
-	const names = narrow ? 110 : 140;
+	// As wide as the longest name, as far as that leaves room for the lines.
+	const longest = Math.max(0, ...groups.map(({ title }) => title.length)) * 7.4 + 14;
+	const names = Math.min(Math.max(longest, narrow ? 110 : 140), narrow ? width * 0.46 : 190);
 	const ruler = Math.max(0, width - names - (narrow ? 0 : 176));
 	const along = (value: number) => (value / furthest) * ruler;
 	return (

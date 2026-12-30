@@ -1,0 +1,1 @@
+Protection the bank bought, on the morning of a day: `view` is figures, names, early (ends before the loan it stands beside, within `months`), ends (by year), result (monthly P&L by cause), orders or all. Args `day`, `months`, `sector`. Money in millions of dollars. Hedge P&L is in the accounts; the change of the loans is not, so the two are never added.

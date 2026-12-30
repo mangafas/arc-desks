@@ -1,0 +1,55 @@
+{
+	"name": "Asset correlation",
+	"question": "How closely do two companies' assets move together, and how likely is a joint default?",
+	"definition": "Correlation of the asset returns of two obligors. With both PDs it gives the joint PD and the default correlation, by a bivariate normal distribution.",
+	"term": "asset correlation",
+	"pages": [465, 479],
+	"uses": ["defaultCorrelation"],
+	"ideas": ["default-correlation-from-asset-correlation"],
+	"methods": [
+		{
+			"id": "factorModel",
+			"name": "Factor model",
+			"term": "factor model",
+			"pages": [475, 506],
+			"uses": ["factorCorrelation", "systematicShare"],
+			"ideas": ["factor-model-of-asset-correlation"],
+			"how": "Weekly equity returns are regressed on the S&P 500 and on what the sector adds to it. Two names correlate only through the factors they share.",
+			"when": "The default. Steadier than a pairwise estimate."
+		},
+		{
+			"id": "equity",
+			"name": "Pairwise equity returns",
+			"term": "pairwise",
+			"pages": [475, 479],
+			"uses": [],
+			"ideas": ["factor-model-of-asset-correlation"],
+			"how": "Correlation of the two weekly equity returns.",
+			"when": "A check. Noisy for one pair."
+		},
+		{
+			"id": "cds",
+			"name": "Pairwise CDS spread changes",
+			"how": "Correlation of weekly log changes in the two CDS spreads.",
+			"when": "What credit itself says. Too high where trades are rare, since those spreads follow bond indexes between trades."
+		},
+		{
+			"id": "basel",
+			"name": "Basel formula (CRE31)",
+			"how": "R falls from 24% to 12% as the PD rises. For a pair, the root of the product.",
+			"when": "Regulatory capital."
+		}
+	],
+	"rSquared": {
+		"how": "R² is the share of a name's variance that the factors explain: its systematic risk.",
+		"term": "systematic",
+		"pages": [475, 506],
+		"uses": ["systematicShare"],
+		"ideas": ["factor-model-of-asset-correlation"]
+	},
+	"limits": [
+		"Equity returns stand in for asset returns. Leverage that differs or moves makes the two differ.",
+		"The parts of two sectors beyond the market are taken as uncorrelated.",
+		"PDs are one-year, physical and CDS-implied."
+	]
+}

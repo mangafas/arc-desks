@@ -1,0 +1,48 @@
+{
+	"name": "Risk-free curve",
+	"question": "What is the risk-free rate at each maturity, and how has the curve moved?",
+	"definition": "The Treasury curve: constant-maturity par yields of the day, and the zero rates bootstrapped from them.",
+	"term": "Treasury",
+	"pages": [34, 38],
+	"uses": ["Federal Reserve H.15"],
+	"ideas": ["interest-rate-risk-and-credit-risk"],
+	"methods": [
+		{
+			"id": "par",
+			"name": "Par yield",
+			"how": "The yield of a Treasury priced at par, paid twice a year.",
+			"when": "Quoting."
+		},
+		{
+			"id": "zero",
+			"name": "Zero rate",
+			"how": "Bootstrapped from the par yields, continuous compounding.",
+			"when": "Discounting a single payment."
+		},
+		{
+			"id": "vasicek",
+			"name": "Vasicek",
+			"term": "Vasicek",
+			"pages": [303, 310],
+			"uses": ["discountBond"],
+			"ideas": ["interest-rate-risk-and-credit-risk"],
+			"how": "The short rate reverts to a long-run mean with constant volatility. Fitted to the day's zero rates.",
+			"when": "Closed forms. Lets rates go negative."
+		},
+		{
+			"id": "cir",
+			"name": "Cox-Ingersoll-Ross",
+			"term": "Cox, Ingersoll",
+			"pages": [303, 310],
+			"uses": ["discountBond"],
+			"ideas": ["interest-rate-risk-and-credit-risk"],
+			"how": "As Vasicek, with volatility proportional to the root of the rate. Fitted to the day's zero rates.",
+			"when": "Rates that stay above zero."
+		}
+	],
+	"limits": [
+		"Treasuries, not SOFR swaps. A CDS or a loan is discounted on swaps in the market.",
+		"One day's curve hardly separates mean reversion from volatility, so do not read the fitted parameters as forecasts. Volatility is set, not fitted.",
+		"Other calculations here use par yields as if they were zero rates. The table shows the difference."
+	]
+}

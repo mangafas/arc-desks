@@ -16,6 +16,7 @@ import distribution from "./distribution/spec.ts";
 import figures from "./figures/spec.ts";
 import filters from "./filters/spec.ts";
 import flow from "./flow/spec.ts";
+import formula from "./formula/spec.ts";
 import grid from "./grid/spec.ts";
 import heatmap from "./heatmap/spec.ts";
 import lanes from "./lanes/spec.ts";
@@ -73,6 +74,7 @@ export const COMPONENTS = {
 	treemap,
 	members,
 	flow,
+	formula,
 	slope,
 	ranges,
 	multiples,

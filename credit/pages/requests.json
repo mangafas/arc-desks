@@ -1,0 +1,92 @@
+{
+	"title": "Requests",
+	"full": true,
+	"takes": ["request", "day"],
+	"layout": {
+		"columns": "38fr 62fr",
+		"areas": ["filter filter", "inbox side"],
+		"gap": 16
+	},
+	"tiles": [
+		{
+			"title": "Filters",
+			"component": "filters",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskRequests",
+				"args": {
+					"day": "$day"
+				}
+			},
+			"options": {
+				"filters": [
+					{
+						"id": "kind",
+						"label": "Kind"
+					},
+					{
+						"id": "state",
+						"label": "State"
+					}
+				]
+			},
+			"sets": {
+				"kind": "kind",
+				"state": "state"
+			},
+			"bare": true,
+			"area": "filter"
+		},
+		{
+			"title": "Inbox",
+			"component": "grid",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskRequests",
+				"args": {
+					"day": "$day",
+					"kind": "$kind",
+					"state": "$state"
+				}
+			},
+			"options": {
+				"columns": [
+					{
+						"id": "text",
+						"label": "Request"
+					},
+					{
+						"id": "when",
+						"label": "Asked"
+					},
+					{
+						"id": "state",
+						"label": "State",
+						"kind": "tag"
+					}
+				]
+			},
+			"area": "inbox",
+			"sets": {
+				"request": "id"
+			},
+			"live": true,
+			"empty": "Requests 0"
+		},
+		{
+			"title": "Request",
+			"component": "part",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskRequests",
+				"args": {
+					"view": "side",
+					"request": "$request",
+					"day": "$day"
+				}
+			},
+			"bare": true,
+			"area": "side"
+		}
+	]
+}

@@ -1,0 +1,168 @@
+{
+	"title": "Risk-weighted assets",
+	"full": true,
+	"tiles": [
+		{
+			"title": "Settings",
+			"component": "settings",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskMeasure",
+				"args": {
+					"calculation": "riskWeightedAssets",
+					"view": "settings"
+				}
+			},
+			"options": {},
+			"sets": {
+				"method": "method",
+				"pdMethod": "pdMethod",
+				"measure": "measure",
+				"lgd": "lgd",
+				"ccf": "ccf",
+				"seller": "seller",
+				"recovery": "recovery",
+				"day": "day"
+			}
+		},
+		{
+			"title": "Formula",
+			"component": "formula",
+			"ask": {
+				"arc": "portfolio",
+				"key": "deskMeasure",
+				"args": {
+					"calculation": "riskWeightedAssets",
+					"method": "$method",
+					"pdMethod": "$pdMethod",
+					"measure": "$measure",
+					"lgd": "$lgd",
+					"ccf": "$ccf",
+					"seller": "$seller",
+					"recovery": "$recovery",
+					"day": "$day"
+				}
+			},
+			"options": {},
+			"wide": true
+		},
+		{
+			"ask": {
+				"arc": "cpgQuant.riskWeightedAssets",
+				"args": {
+					"view": "methods",
+					"method": "$method",
+					"pdMethod": "$pdMethod",
+					"measure": "$measure",
+					"lgd": "$lgd",
+					"ccf": "$ccf",
+					"seller": "$seller",
+					"recovery": "$recovery",
+					"day": "$day"
+				},
+				"key": "cpgQuantDraw"
+			},
+			"component": "chart",
+			"empty": "No answer with these settings",
+			"options": {
+				"across": true,
+				"mark": "bar",
+				"x": {
+					"id": "label",
+					"label": "Approach",
+					"scale": "category"
+				},
+				"y": {
+					"digits": 0,
+					"id": "rwa",
+					"kind": "number",
+					"label": "RWA",
+					"unit": "$m"
+				}
+			},
+			"title": "1. Estimate: by approach"
+		},
+		{
+			"ask": {
+				"arc": "cpgQuant.riskWeightedAssets",
+				"args": {
+					"view": "sectors",
+					"method": "$method",
+					"pdMethod": "$pdMethod",
+					"measure": "$measure",
+					"lgd": "$lgd",
+					"ccf": "$ccf",
+					"seller": "$seller",
+					"recovery": "$recovery",
+					"day": "$day"
+				},
+				"key": "cpgQuantDraw"
+			},
+			"component": "chart",
+			"empty": "No answer with these settings",
+			"options": {
+				"across": true,
+				"mark": "bar",
+				"sort": "down",
+				"x": {
+					"id": "sector",
+					"label": "Sector",
+					"scale": "category"
+				},
+				"y": {
+					"digits": 0,
+					"id": "rwa",
+					"kind": "number",
+					"label": "RWA",
+					"unit": "$m"
+				}
+			},
+			"title": "2. Data: by sector"
+		},
+		{
+			"ask": {
+				"arc": "cpgQuant.riskWeightedAssets",
+				"args": {
+					"view": "dots",
+					"method": "$method",
+					"pdMethod": "$pdMethod",
+					"measure": "$measure",
+					"lgd": "$lgd",
+					"ccf": "$ccf",
+					"seller": "$seller",
+					"recovery": "$recovery",
+					"day": "$day"
+				},
+				"key": "cpgQuantDraw"
+			},
+			"component": "chart",
+			"empty": "No answer with these settings",
+			"options": {
+				"also": [
+					{
+						"id": "name",
+						"label": "Name"
+					}
+				],
+				"mark": "scatter",
+				"names": "standsOut",
+				"x": {
+					"digits": 0,
+					"id": "economic",
+					"kind": "number",
+					"label": "EC at 99.9%",
+					"unit": "$m"
+				},
+				"y": {
+					"digits": 0,
+					"id": "capital",
+					"kind": "number",
+					"label": "Regulatory capital",
+					"unit": "$m"
+				}
+			},
+			"title": "3. Range: against economic capital",
+			"wide": true
+		}
+	]
+}
